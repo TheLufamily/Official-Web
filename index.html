@@ -145,7 +145,7 @@
           <!-- 組織與團隊 -->
           <div class="relative group py-2">
             <button type="button" class="inline-flex items-center gap-1.5 hover:text-orange-600 transition-colors cursor-pointer">
-              <span>組織與團隊</span>
+              <span>關於我們</span>
               <i class="fa-solid fa-chevron-down text-[11px] text-orange-500 transition-transform duration-200 group-hover:rotate-180"></i>
             </button>
             
@@ -208,7 +208,6 @@
         <div class="bg-white/90 backdrop-blur-md border border-orange-200/80 rounded-2xl px-3 py-1.5 shadow-xs flex items-center gap-2.5">
           <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100/80 text-orange-700 text-[9px] font-black tracking-widest uppercase">
             <i class="fa-solid fa-clock text-orange-600"></i>
-            <span>即時時間看板</span>
           </div>
           <div class="flex items-center gap-2">
             <span id="navDateDisplay" class="text-[11px] font-bold text-slate-600 tracking-wide">載入中...</span>
@@ -1593,99 +1592,214 @@
             </div>
           </div>
         `;
-      } else if (type === 'committee') {
+     } else if (type === 'committee') {
         subTitleEl.innerText = "FAMILY COMMITTEE";
         titleEl.innerText = "委員會專區 · 組織與評議";
         iconEl.innerHTML = '<i class="fa-solid fa-scale-balanced text-white"></i>';
         bodyEl.innerHTML = `
-          <div class="space-y-5">
-            <div class="flex md:grid md:grid-cols-2 gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar snap-x snap-mandatory">
-              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div class="space-y-6 sm:space-y-8">
+            <!-- 參考一致風格的標題與副標設計 -->
+            <div class="space-y-2 sm:space-y-3">
+              <div class="text-xs font-black text-orange-600 tracking-wider">
+                首頁 / 組織與團隊 / 委員會專區
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-500 tracking-widest uppercase">
+                家族組織與評議機制
+              </div>
+              <h3 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-2.5">
+                <span>COMMITTEE</span>
+                <span class="inline-block w-3.5 h-3.5 sm:w-5 sm:h-5 bg-orange-600 rounded-xs"></span>
+              </h3>
+            </div>
+
+            <!-- 三欄不同配置卡片 (福利、性平、紀律) -->
+            <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar snap-x snap-mandatory">
+              <!-- 福利委員會 -->
+              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-orange-100 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-500 to-amber-600"></div>
                 <div>
-                  <span class="text-[10px] font-black text-orange-600 tracking-widest uppercase block mb-1">FAMILY WELFARE COMMITTEE</span>
+                  <span class="text-[10px] font-black text-orange-600 tracking-widest uppercase block mb-1">WELFARE COMMITTEE</span>
                   <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">福利委員會</h3>
                   <p class="text-slate-600 text-sm leading-relaxed mb-5">負責規劃與推動家族成員之各項福利措施、急難救助申請、節慶賀禮發放與聚會補助。</p>
                 </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-orange-600">
+                  <span>專責服務</span>
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
               </div>
-              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+
+              <!-- 性別平等委員會 -->
+              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-rose-100 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-rose-300 transition-all">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-rose-500 to-pink-600"></div>
                 <div>
-                  <span class="text-[10px] font-black text-rose-600 tracking-widest uppercase block mb-1">GENDER EQUALITY & DISCIPLINE COMMITTEE</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">性別平等暨懲戒委員會</h3>
-                  <p class="text-slate-600 text-sm leading-relaxed mb-5">致力於維護家族內部的性別平等、互相尊重與友善互動環境；同時針對違反家族規範之行為進行評議懲戒。</p>
+                  <span class="text-[10px] font-black text-rose-600 tracking-widest uppercase block mb-1">GENDER EQUALITY</span>
+                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">性別平等委員會</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed mb-5">致力於維護家族內部的性別平等、互相尊重與友善互動環境，推動性平教育與倡導。</p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-rose-600">
+                  <span>平權共融</span>
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+              </div>
+
+              <!-- 紀律懲戒委員會 (新增) -->
+              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-slate-300 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-slate-500 transition-all">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-slate-700 to-slate-900"></div>
+                <div>
+                  <span class="text-[10px] font-black text-slate-700 tracking-widest uppercase block mb-1">DISCIPLINE COMMITTEE</span>
+                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">紀律懲戒委員會</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed mb-5">負責維護家族紀律與規範，針對違反家族重大決議或行為規範者進行公正評議與懲戒處置。</p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-slate-800">
+                  <span>規範維護</span>
+                  <i class="fa-solid fa-gavel"></i>
                 </div>
               </div>
             </div>
           </div>
         `;
-      } else if (type === 'team') {
+     } else if (type === 'team') {
         subTitleEl.innerText = "TEAM STAFF";
         titleEl.innerText = "營運團隊 · 隊職幹部";
         iconEl.innerHTML = '<i class="fa-solid fa-people-group text-white"></i>';
         bodyEl.innerHTML = `
-          <div class="space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800">
-              <i class="fa-regular fa-clock text-orange-600"></i>
-              <span>服務時間：8:30-17:00（六日及國定假日不服務）</span>
+          <div class="space-y-8 sm:space-y-10">
+            <!-- 參考截圖風格的頂部標題區塊 -->
+            <div class="space-y-3 sm:space-y-4">
+              <div class="text-xs font-black text-orange-600 tracking-wider">
+                首頁 / 組織與團隊 / 營運團隊
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-500 tracking-widest uppercase">
+               呂氏家庭幕後團隊
+              </div>
+              <h3 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-2.5 flex-wrap">
+                <span>COACHING</span>
+                <span class="text-orange-600">&</span>
+                <span>TEAM</span>
+                <span class="inline-block w-3.5 h-3.5 sm:w-5 sm:h-5 bg-orange-600 rounded-xs"></span>
+              </h3>
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-bold max-w-2xl pt-1">
+                              </p>
             </div>
 
-            <!-- 手機版滑動提示 -->
-            <div class="flex md:hidden items-center gap-1.5 text-xs font-bold text-slate-400 px-1">
-              <i class="fa-solid fa-arrows-left-right text-orange-500"></i> 提示：左右滑動檢視營運團隊幹部
-            </div>
+            <div class="space-y-6">
+              <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800">
+                  <i class="fa-regular fa-clock text-orange-600"></i>
+                  <span>服務時間：8:30-17:00（六日及國定假日不服務）</span>
+                </div>
 
-            <!-- 手機版橫式滑動 / 桌機版三欄網格 -->
-            <div id="teamContainer" class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible pb-3 md:pb-0 no-scrollbar snap-x snap-mandatory" onscroll="updateTeamProgress()">
-              <div class="w-[78vw] sm:w-[280px] md:w-auto shrink-0 snap-start bg-white rounded-[24px] p-3 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div>
-                  <img src="A6AA8149-595E-4860-908E-7C445786C5DC.jpg" class="w-full aspect-[3/4] object-cover rounded-xl mb-3" alt="呂陳英妹" loading="lazy">
-                  <span class="text-[11px] font-black text-orange-600 uppercase tracking-widest block mb-0.5">GENERAL MANAGER</span>
-                  <h4 class="text-lg font-black text-slate-900">呂陳英妹 總經理</h4>
+                <!-- 手機版滑動提示 -->
+                <div class="flex md:hidden items-center gap-1.5 text-xs font-bold text-slate-400 px-1">
+                  <i class="fa-solid fa-arrows-left-right text-orange-500"></i> 提示：左右滑動檢視營運團隊幹部
                 </div>
               </div>
-              <div class="w-[78vw] sm:w-[280px] md:w-auto shrink-0 snap-start bg-white rounded-[24px] p-3 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div>
-                  <img src="volleyball_player_style.jpg" class="w-full aspect-[3/4] object-cover rounded-xl mb-3" alt="呂佳寯" loading="lazy">
-                  <span class="text-[11px] font-black text-orange-600 uppercase tracking-widest block mb-0.5">OPERATIONS MANAGER</span>
-                  <h4 class="text-lg font-black text-slate-900">呂佳寯 營運經理</h4>
-                </div>
-              </div>
-              <div class="w-[78vw] sm:w-[280px] md:w-auto shrink-0 snap-start bg-white rounded-[24px] p-3 border border-slate-200 shadow-xs flex flex-col justify-between">
-                <div>
-                  <img src="Portrait_Placeholder.jpg" class="w-full aspect-[3/4] object-cover rounded-xl mb-3" alt="呂佳芯" loading="lazy">
-                  <span class="text-[11px] font-black text-indigo-600 uppercase tracking-widest block mb-0.5">DESIGN MANAGER</span>
-                  <h4 class="text-lg font-black text-slate-900">呂佳芯 設計副理</h4>
-                </div>
-              </div>
-            </div>
 
-            <!-- 手機版團隊進度條與左右切換按鈕 (桌機隱藏) -->
-            <div class="flex md:hidden items-center justify-between gap-4 pt-1">
-              <div class="flex items-center gap-2 shrink-0">
-                <div class="slider-indicator-num text-base font-black text-slate-900 flex items-baseline">
-                  <span id="teamCurrentNum">01</span><span class="text-xs text-slate-400 font-bold ml-1">/ 03</span>
+              <!-- 手機版橫式滑動 / 桌機版三欄網格 -->
+              <div id="teamContainer" class="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-3 md:pb-0 no-scrollbar snap-x snap-mandatory" onscroll="updateTeamProgress()">
+                <div class="w-[78vw] sm:w-[280px] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-4 border border-orange-100 shadow-sm flex flex-col justify-between group hover:border-orange-300 transition-all">
+                  <div>
+                    <img src="A6AA8149-595E-4860-908E-7C445786C5DC.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl mb-4 shadow-2xs" alt="呂陳英妹" loading="lazy">
+                    <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest block mb-1">GENERAL MANAGER</span>
+                    <h4 class="text-xl font-black text-slate-900 tracking-tight">呂陳英妹 總經理</h4>
+                  </div>
+                  <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-orange-600">
+                    <span>最高領導</span>
+                    <i class="fa-solid fa-crown"></i>
+                  </div>
+                </div>
+
+                <div class="w-[78vw] sm:w-[280px] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-4 border border-orange-100 shadow-sm flex flex-col justify-between group hover:border-orange-300 transition-all">
+                  <div>
+                    <img src="volleyball_player_style.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl mb-4 shadow-2xs" alt="呂佳寯" loading="lazy">
+                    <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest block mb-1">OPERATIONS MANAGER</span>
+                    <h4 class="text-xl font-black text-slate-900 tracking-tight">呂佳寯 營運經理</h4>
+                  </div>
+                  <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-orange-600">
+                    <span>營運與執行</span>
+                    <i class="fa-solid fa-gears"></i>
+                  </div>
+                </div>
+
+                <div class="w-[78vw] sm:w-[280px] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-4 border border-indigo-100 shadow-sm flex flex-col justify-between group hover:border-indigo-300 transition-all">
+                  <div>
+                    <img src="Portrait_Placeholder.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl mb-4 shadow-2xs" alt="呂佳芯" loading="lazy">
+                    <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest block mb-1">DESIGN MANAGER</span>
+                    <h4 class="text-xl font-black text-slate-900 tracking-tight">呂佳芯 設計副理</h4>
+                  </div>
+                  <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-indigo-600">
+                    <span>視覺與設計</span>
+                    <i class="fa-solid fa-palette"></i>
+                  </div>
                 </div>
               </div>
-              <div class="flex-grow bg-orange-200/50 h-1.5 rounded-full overflow-hidden relative">
-                <div id="teamScrollProgress" class="bg-orange-600 h-full w-1/3 transition-all duration-300"></div>
-                <div id="teamProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-700 shadow-md border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="scrollTeamContainer('left')" aria-label="上一位" class="w-9 h-9 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                <button type="button" onclick="scrollTeamContainer('right')" aria-label="下一位" class="w-9 h-9 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+
+              <!-- 手機版團隊進度條與左右切換按鈕 (桌機隱藏) -->
+              <div class="flex md:hidden items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="slider-indicator-num text-base font-black text-slate-900 flex items-baseline">
+                    <span id="teamCurrentNum">01</span><span class="text-xs text-slate-400 font-bold ml-1">/ 03</span>
+                  </div>
+                </div>
+                <div class="flex-grow bg-orange-200/50 h-1.5 rounded-full overflow-hidden relative">
+                  <div id="teamScrollProgress" class="bg-orange-600 h-full w-1/3 transition-all duration-300"></div>
+                  <div id="teamProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-700 shadow-md border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="scrollTeamContainer('left')" aria-label="上一位" class="w-9 h-9 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                  <button type="button" onclick="scrollTeamContainer('right')" aria-label="下一位" class="w-9 h-9 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
               </div>
             </div>
           </div>
         `;
-      } else if (type === 'contact') {
+ } else if (type === 'contact') {
         subTitleEl.innerText = "FAMILY SUPPORT";
         titleEl.innerText = "聯絡我們 · 聯絡窗口";
         iconEl.innerHTML = '<i class="fa-solid fa-envelope text-white"></i>';
         bodyEl.innerHTML = `
-          <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
-            <h3 class="text-2xl font-black text-slate-900">官方電子信箱</h3>
-            <a href="mailto:luteam.family@gmail.com" class="text-xl font-black text-orange-600">luteam.family@gmail.com</a>
+          <div class="space-y-6 sm:space-y-8">
+            <!-- 參考截圖風格的標題與副標設計 -->
+            <div class="space-y-2 sm:space-y-3">
+              <div class="text-xs font-black text-orange-600 tracking-wider">
+                首頁 / 組織與團隊 / 聯絡我們
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-500 tracking-widest uppercase">
+                有任何問題，都可以找我們
+              </div>
+              <h3 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-2.5">
+                <span>CONTACT</span>
+                <span class="inline-block w-3.5 h-3.5 sm:w-5 sm:h-5 bg-orange-600 rounded-xs"></span>
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium pt-1 max-w-2xl">
+                家族事務、意見回饋、聚會交流，或是想了解更多，隨時與我們聯繫，我們會在上班時間盡快回覆您。
+              </p>
+            </div>
+
+            <!-- 聯絡方式與信箱卡片 -->
+            <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-sm space-y-6">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shadow-xs">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold text-orange-600 uppercase tracking-widest block">OFFICIAL EMAIL</span>
+                  <h4 class="text-lg font-black text-slate-900">官方電子信箱</h4>
+                </div>
+              </div>
+              
+              <div class="pt-2">
+                <a href="mailto:luteam.family@gmail.com" class="text-xl sm:text-2xl font-black text-orange-600 hover:text-orange-700 hover:underline inline-flex items-center gap-2.5 transition-colors">
+                  <span>luteam.family@gmail.com</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                </a>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-orange-600"></i>
+                <span>服務時間：8:30-17:00（六日及國定假日不服務）</span>
+              </div>
+            </div>
           </div>
         `;
       }
