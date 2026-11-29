@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>呂氏家庭生活資訊網</title>
 
-  <!-- PWA Manifest 與 手機捷徑設定 -->
+  <!-- PWA Manifest 與 跨平台桌面/手機 App 安裝設定 -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ea580c">
+  
+  <!-- Apple 裝置 (iOS / iPadOS / macOS Safari) 支援 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="呂氏家庭">
   <link rel="apple-touch-icon" href="icon.jpg">
+
+  <!-- Windows / 桌面端瀏覽器 (Edge / Chrome) 支援 -->
+  <meta name="msapplication-TileImage" content="icon.jpg">
+  <meta name="msapplication-TileColor" content="#ea580c">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
@@ -198,8 +204,14 @@
         </div>
       </div>
 
-      <!-- 右側群組 (即時時間看板 + 最後更新時間) -->
+      <!-- 右側群組 (即時時間看板 + App 安裝按鈕 + 最後更新時間) -->
       <div class="hidden lg:flex items-center gap-3 shrink-0">
+        <!-- 跨平台 App 安裝按鈕 -->
+        <button type="button" id="installAppBtn" onclick="installPWAApp()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black shadow-xs transition-all cursor-pointer">
+          <i class="fa-solid fa-download"></i>
+          <span>安裝 App</span>
+        </button>
+
         <!-- 即時時間看板 -->
         <div class="bg-white/90 backdrop-blur-md border border-orange-200/80 rounded-2xl px-3 py-1.5 shadow-xs flex items-center gap-2.5">
           <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100/80 text-orange-700 text-[9px] font-black tracking-widest uppercase">
@@ -223,7 +235,10 @@
       </div>
 
       <!-- 手機版漢堡按鈕 -->
-      <div class="flex items-center lg:hidden ml-auto">
+      <div class="flex items-center lg:hidden ml-auto gap-2">
+        <button type="button" id="installAppBtnMobile" onclick="installPWAApp()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-black shadow-xs">
+          <i class="fa-solid fa-download"></i> <span>安裝</span>
+        </button>
         <button type="button" onclick="toggleMobileMenu()" aria-label="開啟選單" class="w-10 h-10 flex items-center justify-center text-xl text-slate-800 rounded-xl hover:bg-orange-50 hover:text-orange-600 transition-colors cursor-pointer">
           <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
         </button>
@@ -323,7 +338,7 @@
     </div>
   </header>
   
-  <!-- 最新統計專區 (手機版單欄垂直堆疊，無需左右滑動) -->
+  <!-- 最新統計專區 -->
   <section id="stats-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full">
     <div class="text-center mb-6 sm:mb-8">
       <span class="text-orange-600 font-black text-xs tracking-widest uppercase block mb-1">LU FAMILY STATISTICS</span>
@@ -333,7 +348,6 @@
     </div>
 
     <div id="statsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-      <!-- 統計卡片 1：家族成員總數 -->
       <div class="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
         <div class="flex items-center gap-3 mb-4 text-slate-600">
           <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shadow-xs">
@@ -350,7 +364,6 @@
         </div>
       </div>
 
-      <!-- 統計卡片 2：年度活動執行率 -->
       <div class="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
         <div class="flex items-center gap-3 mb-4 text-slate-600">
           <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shadow-xs">
@@ -367,7 +380,6 @@
         </div>
       </div>
 
-      <!-- 統計卡片 3：家族服務據點 -->
       <div class="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
         <div class="flex items-center gap-3 mb-4 text-slate-600">
           <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shadow-xs">
@@ -414,7 +426,6 @@
         </div>
 
         <div class="flex flex-col gap-5">
-          <!-- 2026 年度活動面板 -->
           <div id="panel2026" class="hidden bg-white rounded-[32px] p-8 sm:p-12 border border-orange-100 shadow-xl overflow-x-auto no-scrollbar snap-x snap-mandatory">
             <div class="min-w-[850px] relative pt-6 pb-4">
               <div class="absolute top-[35px] left-8 right-8 h-1 bg-slate-200 z-0"></div>
@@ -447,7 +458,6 @@
             </div>
           </div>
 
-          <!-- 2027 年度活動面板 -->
           <div id="panel2027" class="bg-white rounded-[32px] p-8 sm:p-12 border border-orange-100 shadow-xl flex flex-col items-center justify-center text-center relative overflow-hidden">
             <div class="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-200/80 text-orange-600 flex items-center justify-center text-2xl mb-4 shadow-xs">
               <i class="fa-solid fa-compass-drafting"></i>
@@ -464,7 +474,7 @@
         </div>
       </section>
 
-      <!-- 2. 最新消息區 (全裝置垂直列表格式，無需左右滑動，最多顯示 5 則) -->
+      <!-- 2. 最新消息區 -->
       <section id="notice" class="scroll-mt-24 pt-2">
         <div class="flex flex-row items-end justify-between mb-6 sm:mb-8 relative section-title-watermark gap-4">
           <div class="watermark-text">NEWS</div>
@@ -480,12 +490,10 @@
         </div>
 
         <div class="bg-white rounded-[28px] sm:rounded-[32px] p-5 sm:p-10 border border-orange-100 shadow-xl">
-          <!-- 垂直列表容器 (最多顯示 5 則) -->
           <div id="noticeListContainer" class="divide-y divide-orange-200/80 border-b border-orange-200/80">
             <div class="w-full text-center py-12 text-slate-400 font-bold"><i class="fa-solid fa-spinner fa-spin mr-2"></i> 載入中...請稍後</div>
           </div>
 
-          <!-- 底部查看更多按鈕 -->
           <div class="pt-6 sm:pt-8 text-center">
             <button type="button" onclick="openIndependentPage('notice')" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-orange-600 text-white text-xs sm:text-sm font-black tracking-wider shadow-md hover:shadow-orange-500/25 transition-all duration-300 cursor-pointer group">
               <span>查看更多</span>
@@ -495,7 +503,7 @@
         </div>
       </section>
 
-      <!-- 3. 活動花絮專區 (含左右切換按鈕與進度條) -->
+      <!-- 3. 活動花絮專區 -->
       <section id="highlights-section" class="scroll-mt-24 pt-2 pb-6 space-y-6 sm:space-y-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 w-full relative z-10 section-title-watermark">
           <div class="watermark-text">HIGHLIGHTS</div>
@@ -565,7 +573,6 @@
               </div>
             </div>
 
-            <!-- 生活花絮控制列：頁碼 + 進度條 + 左右按鈕 -->
             <div class="flex items-center justify-between gap-4 pt-2 border-t border-slate-100">
               <div class="flex items-center gap-2 shrink-0">
                 <div class="slider-indicator-num text-sm sm:text-base font-black text-slate-900 flex items-baseline">
@@ -589,7 +596,7 @@
         </div>
       </section>
 
-      <!-- 4. 聯絡我們與三區據點專區 (適合手機直向瀏覽，無需左右滑動) -->
+      <!-- 4. 聯絡我們與三區據點專區 -->
       <section id="contact-branches-section" class="scroll-mt-24 pt-2 pb-6 space-y-5 sm:space-y-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 w-full relative z-10 section-title-watermark">
           <div class="watermark-text">CONTACT</div>
@@ -601,7 +608,6 @@
         </div>
 
         <div class="bg-white rounded-[24px] sm:rounded-[32px] p-4 sm:p-10 border border-orange-100 shadow-xl space-y-6 sm:space-y-8">
-          <!-- 官方聯絡資訊卡 -->
           <div class="bg-gradient-to-br from-orange-50 to-[#fffaf5] rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-orange-200/80 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
             <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 w-full md:w-auto">
               <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0">
@@ -624,14 +630,12 @@
             </div>
           </div>
 
-          <!-- 三個單位圖卡片 (手機版單欄直向堆疊，無需左右滑動) -->
           <div class="space-y-3.5 sm:space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-black text-slate-400 uppercase tracking-widest"><i class="fa-solid fa-building mr-1"></i> 北桃中三區服務單位據點</span>
               <span class="text-xs font-bold text-orange-600">共 3 處據點・17 位成員</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
-              <!-- 單位 1：總部・板橋 -->
               <div onclick="openIndependentPage('family', 'hq')" class="group bg-[#fffaf5] hover:bg-orange-600 hover:text-white rounded-2xl sm:rounded-[24px] p-5 sm:p-6 border border-orange-100 transition-all text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] sm:min-h-[160px] cursor-pointer shadow-sm sm:shadow-md">
                 <div class="absolute right-3 top-2 text-5xl sm:text-6xl font-black font-mono text-orange-600/10 group-hover:text-white/20 transition-colors pointer-events-none">01</div>
                 <div>
@@ -645,7 +649,6 @@
                 </div>
               </div>
 
-              <!-- 單位 2：桃園分部・平鎮 -->
               <div onclick="openIndependentPage('family', 'taoyuan')" class="group bg-[#fffaf5] hover:bg-rose-600 hover:text-white rounded-2xl sm:rounded-[24px] p-5 sm:p-6 border border-rose-100 transition-all text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] sm:min-h-[160px] cursor-pointer shadow-sm sm:shadow-md">
                 <div class="absolute right-3 top-2 text-5xl sm:text-6xl font-black font-mono text-rose-600/10 group-hover:text-white/20 transition-colors pointer-events-none">02</div>
                 <div>
@@ -659,7 +662,6 @@
                 </div>
               </div>
 
-              <!-- 單位 3：臺中分部 -->
               <div onclick="openIndependentPage('family', 'taichung')" class="group bg-[#fffaf5] hover:bg-indigo-600 hover:text-white rounded-2xl sm:rounded-[24px] p-5 sm:p-6 border border-indigo-100 transition-all text-left relative overflow-hidden flex flex-col justify-between min-h-[140px] sm:min-h-[160px] cursor-pointer shadow-sm sm:shadow-md">
                 <div class="absolute right-3 top-2 text-5xl sm:text-6xl font-black font-mono text-indigo-600/10 group-hover:text-white/20 transition-colors pointer-events-none">03</div>
                 <div>
@@ -802,6 +804,61 @@
   </div>
 
   <script>
+    // 跨平台 App 安裝 (PWA) 邏輯
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const installBtn = document.getElementById('installAppBtn');
+      const installBtnMobile = document.getElementById('installAppBtnMobile');
+      if (installBtn) {
+        installBtn.classList.remove('hidden');
+        installBtn.classList.add('inline-flex');
+      }
+      if (installBtnMobile) {
+        installBtnMobile.classList.remove('hidden');
+        installBtnMobile.classList.add('inline-flex');
+      }
+    });
+
+    async function installPWAApp() {
+      if (!deferredPrompt) {
+        alert('若使用的是 iOS 裝置或 Safari，請點擊瀏覽器選單的「分享」並選擇「加入主畫面」；若已安裝則可直接從桌面開啟！');
+        return;
+      }
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        console.log('使用者已成功安裝 App');
+      }
+      deferredPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      const installBtnMobile = document.getElementById('installAppBtnMobile');
+      if (installBtn) {
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('inline-flex');
+      }
+      if (installBtnMobile) {
+        installBtnMobile.classList.add('hidden');
+        installBtnMobile.classList.remove('inline-flex');
+      }
+    }
+
+    window.addEventListener('appinstalled', () => {
+      console.log('App 已經成功安裝到桌面');
+      const installBtn = document.getElementById('installAppBtn');
+      const installBtnMobile = document.getElementById('installAppBtnMobile');
+      if (installBtn) {
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('inline-flex');
+      }
+      if (installBtnMobile) {
+        installBtnMobile.classList.add('hidden');
+        installBtnMobile.classList.remove('inline-flex');
+      }
+    });
+
     // 導覽列即時時間看板同步更新
     function updateNavbarDateTime() {
       const now = new Date();
@@ -1020,7 +1077,6 @@
       updateHighlightLightboxView();
     }
 
-    // 獨立專區檢視 Modal 中的營運團隊滑動邏輯
     function scrollTeamContainer(direction) {
       const container = document.getElementById('teamContainer');
       if (!container) return;
@@ -1047,9 +1103,6 @@
       if (currentNumEl) currentNumEl.innerText = String(currentIndex).padStart(2, '0');
     }
 
-    // =========================================================================
-    // 雲端最新消息與民國年日期格式處理 (全裝置垂直列表格式)
-    // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwS-5vgJfq6Prb24jbWuVIpGb6UlHT3yZpXRp4ST4siAAecvzHZ6M8MfNlD_ttlwjuMNQ/exec";
     
     const DEFAULT_NOTICES = {
@@ -1137,7 +1190,6 @@
       }
     }
 
-    // 渲染最新消息（手機與桌機皆為垂直列表格式，最多顯示 5 則）
     function renderNotices() {
       const container = document.getElementById('noticeListContainer');
       if (!container) return;
@@ -1237,9 +1289,7 @@
 
     function closeNoticeModal() { document.getElementById('noticeDetailModal').classList.add('hidden'); }
 
-    // =========================================================================
     // 獨立專區 Modal 內容邏輯
-    // =========================================================================
     function openIndependentPage(type, subType = '', page = 1) {
       const modal = document.getElementById('independentPageModal');
       const titleEl = document.getElementById('indModalTitle');
@@ -1340,7 +1390,7 @@
             </div>
           `;
         }
-       } else if (type === 'about') {
+      } else if (type === 'about') {
         subTitleEl.innerText = "FAMILY SPIRIT & ORIGIN";
         titleEl.innerText = "關於我們 · 家族理念";
         iconEl.innerHTML = '<i class="fa-solid fa-heart text-white"></i>';
