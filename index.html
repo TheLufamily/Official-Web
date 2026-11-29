@@ -55,11 +55,6 @@
       font-style: italic; 
       line-height: 1;
     }
-    @keyframes wavePulse { 0% { opacity: 0.3; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0.3; transform: scale(0.95); } }
-    .animate-wave-pulse { animation: wavePulse 2s ease-in-out infinite; }
-    @keyframes soundRing { 0% { transform: scale(0.95); opacity: 0.8; } 100% { transform: scale(1.35); opacity: 0; } }
-    .ring-wave-1 { animation: soundRing 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
-    .ring-wave-2 { animation: soundRing 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite; animation-delay: 0.6s; }
   </style>
 </head>
 
@@ -292,7 +287,9 @@
         </div>
       </div>
     </div>
-  </nav>  <!-- 首頁主視覺 HERO 區塊 -->
+  </nav>  
+
+  <!-- 首頁主視覺 HERO 區塊 -->
   <header id="home" class="max-w-7xl mx-auto w-full z-10 relative pt-24 pb-8 sm:pt-32 sm:pb-12 px-4 sm:px-6 lg:px-8 text-center">
     <div class="relative z-10 flex flex-col items-center justify-center max-w-4xl mx-auto w-full space-y-6">
       
@@ -304,19 +301,14 @@
         </div>
       </div>
       
-      <!-- 標題與文字區 (置中對齊、加大字體) -->
+      <!-- 標題與文字區 -->
       <div class="flex flex-col items-center justify-center text-center space-y-3 sm:space-y-4 w-full">
-        <!-- 上方橘色小標題 -->
         <span class="inline-block px-4 py-1.5 rounded-full bg-orange-100 text-orange-700 text-xs sm:text-sm font-black tracking-widest uppercase shadow-2xs">
           LU FAMILY OFFICIAL PORTAL
         </span>
-        
-        <!-- 主標題 (放大) -->
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-wider uppercase leading-tight drop-shadow-xs">
           歡迎蒞臨 <span class="text-orange-600 block sm:inline mt-1 sm:mt-0 font-black">呂氏家庭</span>
         </h1>
-        
-        <!-- 下方副標題 (加大間距與字體) -->
         <p class="text-sm sm:text-base font-black text-slate-600 tracking-[0.25em] uppercase pt-1">
           凝聚家族情感・共創美好未來
         </p>
@@ -325,7 +317,7 @@
     </div>
   </header>
   
-  <!-- 最新統計專區 (手機版橫式可滑動 + 數字跳動動畫) -->
+  <!-- 最新統計專區 -->
   <section id="stats-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full">
     <div class="text-center mb-6 sm:mb-8">
       <span class="text-orange-600 font-black text-xs tracking-widest uppercase block mb-1">LU FAMILY STATISTICS</span>
@@ -334,14 +326,11 @@
       </h2>
     </div>
 
-    <!-- 手機版滑動提示 -->
     <div class="flex md:hidden items-center gap-1.5 text-xs font-bold text-slate-400 px-1 mb-3">
       <i class="fa-solid fa-arrows-left-right text-orange-500"></i> 提示：左右滑動檢視統計數據
     </div>
 
-    <!-- 手機版橫式滑動容器 / 桌機版三欄網格 -->
     <div id="statsContainer" class="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-3 md:pb-0 no-scrollbar snap-x snap-mandatory">
-      <!-- 統計卡片 1：家族成員總數 -->
       <div class="w-[78vw] sm:w-[320px] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
         <div class="flex items-center gap-3 mb-4 text-slate-600">
           <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shadow-xs">
@@ -358,7 +347,6 @@
         </div>
       </div>
 
-      <!-- 統計卡片 2：年度活動執行率 -->
       <div class="w-[78vw] sm:w-[320px] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
         <div class="flex items-center gap-3 mb-4 text-slate-600">
           <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shadow-xs">
@@ -375,38 +363,21 @@
         </div>
       </div>
 
-      <!-- 統計卡片 3：雲端資料同步率 -->
+      <!-- 統計卡片 3：家族服務據點 (已替換雲端同步率) -->
       <div class="w-[78vw] sm:w-[320px] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
         <div class="flex items-center gap-3 mb-4 text-slate-600">
           <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shadow-xs">
-            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <i class="fa-solid fa-map-location-dot"></i>
           </div>
-          <span class="text-sm font-black tracking-wide text-slate-700">雲端資料同步率</span>
+          <span class="text-sm font-black tracking-wide text-slate-700">家族據點</span>
         </div>
         <div class="mb-4 flex items-baseline">
-          <span class="stat-counter text-4xl sm:text-5xl font-black font-mono text-orange-600 tracking-tight" data-target="100">0</span>
-          <span class="text-base font-black text-slate-700 ml-2">% 即時</span>
+          <span class="stat-counter text-4xl sm:text-5xl font-black font-mono text-orange-600 tracking-tight" data-target="3">0</span>
+          <span class="text-base font-black text-slate-700 ml-2">處據點</span>
         </div>
         <div class="pt-3 border-t border-slate-100 text-xs font-bold text-slate-400">
-          資料時間：115/11 (Google Sheets)
+          分布地區：板橋總部、平鎮、臺中
         </div>
-      </div>
-    </div>
-
-    <!-- 手機版統計進度條與左右切換控制列 (桌機版隱藏) -->
-    <div class="flex md:hidden items-center justify-between gap-4 pt-2">
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="slider-indicator-num text-base font-black text-slate-900 flex items-baseline">
-          <span id="statsCurrentNum">01</span><span class="text-xs text-slate-400 font-bold ml-1">/ 03</span>
-        </div>
-      </div>
-      <div class="flex-grow bg-orange-200/50 h-1.5 rounded-full overflow-hidden relative">
-        <div id="statsScrollProgress" class="bg-orange-600 h-full w-1/3 transition-all duration-300"></div>
-        <div id="statsProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-700 shadow-md border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="scrollStatsContainer('left')" aria-label="上一項統計" class="w-9 h-9 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-        <button type="button" onclick="scrollStatsContainer('right')" aria-label="下一項統計" class="w-9 h-9 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-right text-xs"></i></button>
       </div>
     </div>
   </section>
@@ -486,27 +457,10 @@
               營運團隊正在精心規劃 2027 全新年度家族活動與時程，敬請期待後續公告！
             </p>
           </div>
-
-          <div id="calendarMobileControls" class="hidden items-center justify-between gap-6 pt-1">
-            <div class="flex items-center gap-2.5 shrink-0">
-              <div class="slider-indicator-num text-lg font-black text-slate-900 flex items-baseline">
-                <span id="calendarCurrentNum">01</span><span class="text-xs text-slate-400 font-bold ml-1">/ <span id="calendarTotalNum">04</span></span>
-              </div>
-              <div class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-black"><i class="fa-solid fa-plus"></i></div>
-            </div>
-            <div class="flex-grow bg-slate-200 h-1.5 rounded-full overflow-hidden relative">
-              <div id="calendarScrollProgress" class="bg-slate-600 h-full w-1/4 transition-all duration-300"></div>
-              <div id="calendarProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-slate-700 shadow-md border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="scrollCalendarTrack('left')" aria-label="上一場活動" class="w-10 h-10 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-              <button type="button" onclick="scrollCalendarTrack('right')" aria-label="下一場活動" class="w-10 h-10 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-right text-sm"></i></button>
-            </div>
-          </div>
         </div>
       </section>
 
-      <!-- 2. 最新消息區 -->
+      <!-- 2. 最新消息區 (已改為長方形橫式列表風格，最多顯示5則) -->
       <section id="notice" class="scroll-mt-24 pt-2">
         <div class="flex flex-row items-end justify-between mb-6 sm:mb-8 relative section-title-watermark gap-4">
           <div class="watermark-text">NEWS</div>
@@ -521,28 +475,22 @@
           </div>
         </div>
 
-        <div class="flex flex-col gap-5">
-          <div class="text-xs font-bold text-slate-400 flex items-center gap-1.5 px-1">
-            <i class="fa-solid fa-arrows-left-right text-orange-500"></i> 提示：可左右滑動卡片瀏覽更多消息
+        <div class="bg-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 border border-orange-100 shadow-xl">
+          <div class="text-center mb-6 sm:mb-8">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">掌握更多即時消息</h3>
           </div>
-          <div id="noticeListContainer" class="flex gap-4 sm:gap-5 overflow-x-auto pb-3 no-scrollbar snap-x snap-mandatory min-h-[380px]">
-            <div class="w-full text-center py-16 text-slate-400 font-bold"><i class="fa-solid fa-spinner fa-spin mr-2"></i> 載入中...請稍後</div>
+
+          <!-- 橫式列表容器 (最多顯示 5 則) -->
+          <div id="noticeListContainer" class="divide-y divide-orange-200/80 border-b border-orange-200/80">
+            <div class="w-full text-center py-12 text-slate-400 font-bold"><i class="fa-solid fa-spinner fa-spin mr-2"></i> 載入中...請稍後</div>
           </div>
-          <div class="flex items-center justify-between gap-4 sm:gap-6 pt-1">
-            <div class="flex items-center gap-2.5 shrink-0">
-              <div class="slider-indicator-num text-base sm:text-lg font-black text-slate-900 flex items-baseline">
-                <span id="noticeCurrentNum">01</span><span class="text-xs text-slate-400 font-bold ml-1">/ <span id="noticeTotalNum">00</span></span>
-              </div>
-              <div class="w-5 h-5 rounded-full bg-orange-500/20 text-orange-600 flex items-center justify-center text-[10px] font-black"><i class="fa-solid fa-plus"></i></div>
-            </div>
-            <div class="flex-grow bg-orange-200/50 h-1.5 rounded-full overflow-hidden relative">
-              <div id="noticeScrollProgress" class="bg-orange-600 h-full w-1/3 transition-all duration-300"></div>
-              <div id="noticeProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-700 shadow-md border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="scrollNoticeContainer('left')" aria-label="上一則消息" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i></button>
-              <button type="button" onclick="scrollNoticeContainer('right')" aria-label="下一則消息" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i></button>
-            </div>
+
+          <!-- 底部查看更多按鈕 -->
+          <div class="pt-7 sm:pt-8 text-center">
+            <button type="button" onclick="openIndependentPage('notice')" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-orange-600 text-white text-xs sm:text-sm font-black tracking-wider shadow-md hover:shadow-orange-500/25 transition-all duration-300 cursor-pointer group">
+              <span>查看更多</span>
+              <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+            </button>
           </div>
         </div>
       </section>
@@ -581,55 +529,21 @@
             <div id="highlightsContainerBirthday" class="flex gap-4 sm:gap-5 overflow-x-auto pb-3 no-scrollbar snap-x snap-mandatory">
               <div onclick="openHighlightLightbox('birthday', 0)" class="w-[76vw] sm:w-[300px] lg:w-[320px] group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-md cursor-pointer border border-slate-200 shrink-0 snap-start">
                 <img src="331444_0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="花絮 1" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span class="text-white text-xs font-black tracking-wider"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</span>
-                </div>
               </div>
               <div onclick="openHighlightLightbox('birthday', 1)" class="w-[76vw] sm:w-[300px] lg:w-[320px] group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-md cursor-pointer border border-slate-200 shrink-0 snap-start">
                 <img src="331438_0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="花絮 2" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span class="text-white text-xs font-black tracking-wider"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</span>
-                </div>
               </div>
               <div onclick="openHighlightLightbox('birthday', 2)" class="w-[76vw] sm:w-[300px] lg:w-[320px] group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-md cursor-pointer border border-slate-200 shrink-0 snap-start">
                 <img src="331427_0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="花絮 3" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span class="text-white text-xs font-black tracking-wider"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</span>
-                </div>
               </div>
               <div onclick="openHighlightLightbox('birthday', 3)" class="w-[76vw] sm:w-[300px] lg:w-[320px] group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-md cursor-pointer border border-slate-200 shrink-0 snap-start">
                 <img src="331428_0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="花絮 4" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span class="text-white text-xs font-black tracking-wider"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</span>
-                </div>
               </div>
               <div onclick="openHighlightLightbox('birthday', 4)" class="w-[76vw] sm:w-[300px] lg:w-[320px] group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-md cursor-pointer border border-slate-200 shrink-0 snap-start">
                 <img src="331433_0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="花絮 5" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span class="text-white text-xs font-black tracking-wider"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</span>
-                </div>
               </div>
               <div onclick="openHighlightLightbox('birthday', 5)" class="w-[76vw] sm:w-[300px] lg:w-[320px] group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-md cursor-pointer border border-slate-200 shrink-0 snap-start">
                 <img src="331434_0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="花絮 6" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span class="text-white text-xs font-black tracking-wider"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-4 sm:gap-6 pt-3">
-              <div class="flex items-center gap-2.5 shrink-0">
-                <div class="slider-indicator-num text-base sm:text-lg font-black text-slate-900 flex items-baseline">
-                  <span id="highlightCurrentNumBirthday">01</span><span class="text-xs text-slate-400 font-bold ml-1">/ <span id="highlightTotalNumBirthday">06</span></span>
-                </div>
-              </div>
-              <div class="flex-grow bg-orange-200/50 h-1.5 rounded-full overflow-hidden relative">
-                <div id="highlightScrollProgressBirthday" class="bg-orange-600 h-full w-1/6 transition-all duration-300"></div>
-                <div id="highlightProgressThumbBirthday" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-700 shadow-md border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="scrollHighlightContainer('birthday', 'left')" aria-label="上一張" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i></button>
-                <button type="button" onclick="scrollHighlightContainer('birthday', 'right')" aria-label="下一張" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-sm cursor-pointer"><i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i></button>
               </div>
             </div>
           </div>
@@ -642,8 +556,9 @@
   <!-- 網頁頁尾 Footer -->
   <footer class="bg-[#fff6ee] text-slate-600 py-8 sm:py-10 border-t border-orange-200 mt-auto shadow-inner w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
-        <p class="text-xs sm:text-sm font-bold text-slate-600">&copy; 2026 呂氏家庭生活資訊網 版權所有 All Rights Reserved.</p>
+      <p class="text-xs sm:text-sm font-bold text-slate-600">&copy; 2026 呂氏家庭生活資訊網 版權所有 All Rights Reserved.</p>
+    </div>
+  </footer>
                      
   <!-- 回到頂部按鈕 -->
   <button type="button" id="scrollTopBtn" onclick="scrollToTop()" aria-label="回到頂部" class="fixed right-4 bottom-5 sm:right-6 sm:bottom-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-700 text-white shadow-2xl flex items-center justify-center text-base sm:text-lg hover:scale-110 transition-all duration-300 opacity-0 invisible cursor-pointer border-2 border-white">
@@ -694,224 +609,6 @@
           </a>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- 暗金安全登入頁面 Modal -->
-  <div id="adminLoginModal" class="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-[#1c140d]/95 backdrop-blur-md hidden" onclick="closeAdminLoginModal()">
-    <div class="w-full max-w-[420px] bg-[#211912] border border-amber-500/35 rounded-[32px] p-7 sm:p-9 shadow-[0_25px_70px_rgba(0,0,0,0.85)] relative text-center" onclick="event.stopPropagation()">
-      <button type="button" onclick="closeAdminLoginModal()" aria-label="關閉登入畫面" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-stone-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-3xl mx-auto mb-5 shadow-[0_8px_25px_rgba(245,158,11,0.45)] border border-amber-300/30">
-        <i class="fa-solid fa-shield-halved"></i>
-      </div>
-      <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#362815] border border-amber-500/40 text-amber-400 text-[11px] font-black tracking-wider mb-3">
-        <i class="fa-solid fa-lock text-[10px]"></i>
-        <span>呂氏家庭生活資訊網 · 安全管制中樞</span>
-      </div>
-      <h2 class="text-2xl sm:text-[26px] font-black text-white tracking-wide mb-1.5">呂氏家庭網站管制系統</h2>
-      <p class="text-xs text-stone-400 font-medium mb-6">本系統由管制官親自管理，請輸入授權帳號與密碼進入</p>
-
-      <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
-        <div>
-          <label class="block text-[11px] font-black text-amber-400 tracking-wider uppercase mb-1.5">管制官帳號 (ACCOUNT)</label>
-          <div class="relative flex items-center">
-            <i class="fa-solid fa-user-shield absolute left-4 text-amber-500 text-sm"></i>
-            <input type="text" id="adminAccountInput" required autocomplete="username" placeholder="請輸入管理員帳號" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#2c2219] border border-stone-700/80 focus:border-amber-500 text-white placeholder-stone-500 text-sm font-bold focus:outline-none transition-colors">
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-black text-amber-400 tracking-wider uppercase mb-1.5">安全通行密碼 (PASSWORD)</label>
-          <div class="relative flex items-center">
-            <i class="fa-solid fa-key absolute left-4 text-amber-500 text-sm"></i>
-            <input type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="請輸入安全通行密碼" class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-[#2c2219] border border-stone-700/80 focus:border-amber-500 text-white placeholder-stone-500 text-sm font-bold focus:outline-none transition-colors">
-            <button type="button" onclick="toggleAdminPasswordVisibility()" aria-label="顯示或隱藏密碼" class="absolute right-4 text-stone-400 hover:text-amber-400 transition-colors cursor-pointer">
-              <i id="adminPwdEyeIcon" class="fa-solid fa-eye text-sm"></i>
-            </button>
-          </div>
-        </div>
-        <p id="adminLoginError" class="hidden text-xs font-bold text-rose-400 bg-rose-950/60 border border-rose-500/30 rounded-xl px-3.5 py-2 text-center">
-          <i class="fa-solid fa-triangle-exclamation mr-1"></i> 帳號或安全通行密碼錯誤，請重新驗證！
-        </p>
-        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-[#1c140d] font-black text-sm tracking-wider shadow-[0_8px_25px_rgba(245,158,11,0.35)] flex items-center justify-center gap-2 transition-all cursor-pointer mt-2">
-          <i class="fa-solid fa-right-to-bracket"></i>
-          <span>驗證身分並進入管制台</span>
-        </button>
-      </form>
-
-      <div class="mt-6 pt-5 border-t border-stone-800 space-y-3">
-        <p class="text-[11px] text-stone-500">若您為一般家族成員瀏覽資訊，可直接返回前台頁面</p>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <button type="button" onclick="quickFillAdminDemo()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#2a2118] hover:bg-[#362a1e] border border-amber-500/25 text-amber-400/90 text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> 自動帶入管制官憑證
-          </button>
-          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#2a2118] hover:bg-[#362a1e] border border-stone-700/80 text-stone-300 text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-            <i class="fa-solid fa-house"></i> 返回資訊網首頁
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 暖棕白「安全管制中樞」主控制台 Modal -->
-  <div id="adminDashboardModal" class="fixed inset-0 z-[145] bg-[#f7f2ec] flex flex-col hidden overflow-hidden">
-    <div class="bg-[#3d2914] text-white px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-amber-900/50 shadow-md shrink-0">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-base shrink-0">
-          <i class="fa-solid fa-shield-halved"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-black text-base sm:text-lg tracking-wide text-white">呂氏家庭網站管制系統</span>
-            <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[10px] font-black">呂氏家庭生活資訊網</span>
-          </div>
-          <div id="adminLiveClock" class="text-[11px] text-amber-200/75 font-mono mt-0.5">--</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-        <div class="px-3 py-1.5 rounded-xl bg-[#2a1c0e] border border-amber-500/30 text-xs font-bold text-amber-200 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>管制官：RobinLu (呂佳寯)</span>
-        </div>
-        <button type="button" onclick="toggleAdminVoice()" id="adminVoiceToggleBtn" class="px-3 py-1.5 rounded-xl bg-[#543a1f] hover:bg-[#664726] border border-amber-400/30 text-amber-200 text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer">
-          <i id="adminVoiceIcon" class="fa-solid fa-volume-high text-amber-400"></i>
-          <span id="adminVoiceText">語音開啟</span>
-        </button>
-        <button type="button" onclick="logoutAdminDashboard()" class="px-3.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-black flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
-          <i class="fa-solid fa-lock"></i>
-          <span>安全登出 / 鎖定系統</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="flex-grow overflow-y-auto custom-scrollbar p-4 sm:p-7">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4 space-y-5">
-          <div class="bg-white rounded-[28px] p-6 border border-[#e8dfd5] shadow-sm space-y-5">
-            <div class="flex items-center justify-between border-b border-stone-100 pb-4">
-              <div>
-                <span class="text-[11px] font-black text-amber-700 uppercase tracking-wider block">CURRENT MODULE</span>
-                <h3 class="text-xl font-black text-stone-900 mt-0.5">最新消息發布與維護</h3>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black">連線正常</span>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#fbf8f4] border border-[#ece3d8] space-y-2 text-xs text-stone-600">
-              <div class="flex items-center justify-between font-bold">
-                <span>雲端資料庫狀態</span>
-                <span class="text-emerald-600 font-black"><i class="fa-solid fa-circle-check mr-1"></i>Google Sheets 同步中</span>
-              </div>
-              <div class="flex items-center justify-between font-bold">
-                <span>管理權限等級</span>
-                <span class="text-amber-700 font-black">最高管制官 (Level 1)</span>
-              </div>
-              <div class="flex items-center justify-between font-bold">
-                <span>總部管制據點</span>
-                <span class="text-stone-800">新北市板橋區</span>
-              </div>
-            </div>
-            <button type="button" onclick="openPublishModalFromDashboard()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer">
-              <i class="fa-solid fa-plus-circle"></i>
-              <span>發布全新家族公告</span>
-            </button>
-            <button type="button" onclick="fetchNoticesFromCloud()" class="w-full py-3 px-4 rounded-2xl bg-[#f3ece4] hover:bg-[#e8ded3] text-stone-800 font-black text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
-              <i class="fa-solid fa-rotate"></i>
-              <span>立即重新整理雲端資料</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-8 space-y-5">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="bg-white rounded-2xl p-4 border border-[#e8dfd5] shadow-xs">
-              <div class="flex items-center justify-between text-stone-400 text-xs font-bold mb-1.5">
-                <span>累計公告總數</span>
-                <i class="fa-solid fa-bullhorn text-amber-600"></i>
-              </div>
-              <div id="statTotalNotices" class="text-2xl sm:text-3xl font-black text-stone-900">0</div>
-              <div class="text-[11px] text-stone-400 font-medium mt-1">雲端有效紀錄</div>
-            </div>
-            <div class="bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200 shadow-xs">
-              <div class="flex items-center justify-between text-emerald-700 text-xs font-bold mb-1.5">
-                <span>首頁顯示中</span>
-                <i class="fa-solid fa-eye text-emerald-600"></i>
-              </div>
-              <div id="statFrontNotices" class="text-2xl sm:text-3xl font-black text-emerald-700">0</div>
-              <div class="text-[11px] text-emerald-600/80 font-medium mt-1">最新前 10 則展示</div>
-            </div>
-            <div class="bg-white rounded-2xl p-4 border border-[#e8dfd5] shadow-xs">
-              <div class="flex items-center justify-between text-stone-400 text-xs font-bold mb-1.5">
-                <span>含附件 / 圖片</span>
-                <i class="fa-solid fa-paperclip text-orange-500"></i>
-              </div>
-              <div id="statWithFiles" class="text-2xl sm:text-3xl font-black text-stone-900">0</div>
-              <div class="text-[11px] text-stone-400 font-medium mt-1">附帶多媒體檔案</div>
-            </div>
-            <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200 shadow-xs">
-              <div class="flex items-center justify-between text-amber-800 text-xs font-bold mb-1.5">
-                <span>家族成員總數</span>
-                <i class="fa-solid fa-users text-amber-600"></i>
-              </div>
-              <div class="text-2xl sm:text-3xl font-black text-amber-700">17</div>
-              <div class="text-[11px] text-amber-700/80 font-medium mt-1">北桃中三區據點</div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-[28px] p-5 sm:p-7 border border-[#e8dfd5] shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <i class="fa-solid fa-list-check text-amber-600"></i>
-                  <h3 class="text-lg sm:text-xl font-black text-stone-900">最新消息即時管制名單</h3>
-                </div>
-                <p class="text-xs text-stone-500 mt-0.5">管制官可親自執行「修改內容」、「預覽公告」與「永久刪除紀錄」</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <select id="adminSortOrderSelect" onchange="renderHistoryList()" class="px-3 py-2 rounded-xl bg-[#f7f2ec] border border-[#e2d7ca] font-black text-xs text-stone-700 focus:outline-none cursor-pointer">
-                  <option value="desc">由近而遠 (新 → 舊)</option>
-                  <option value="asc">由遠而近 (舊 → 新)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-              <input type="text" id="adminSearchInput" oninput="renderHistoryList()" placeholder="搜尋公告標題、日期或內文關鍵字..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#faf7f2] border border-[#e6dcd0] text-xs sm:text-sm font-bold text-stone-800 placeholder-stone-400 focus:outline-none focus:border-amber-500">
-            </div>
-
-            <div id="historyListContainer" class="space-y-3 max-h-[420px] overflow-y-auto custom-scrollbar pr-1"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增/修改發布 Modal -->
-  <div id="publishModal" class="fixed inset-0 z-[170] flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-sm hidden" onclick="closePublishModal()">
-    <div class="bg-white text-slate-800 rounded-[28px] sm:rounded-[40px] shadow-2xl p-5 sm:p-8 relative uniform-modal-container border border-orange-100" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center mb-4 sm:mb-6 shrink-0">
-        <h3 id="publishModalTitle" class="text-lg sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
-          <i class="fa-solid fa-pen-to-square text-orange-600"></i> 新增內容
-        </h3>
-        <button type="button" onclick="closePublishModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <form id="publishForm" onsubmit="handlePublishSubmit(event)" class="space-y-4 text-left overflow-y-auto custom-scrollbar flex-grow pr-1">
-        <input type="hidden" id="editNoticeId" value="">
-        <input type="hidden" id="pubCategory" value="最新消息">
-        <div><label class="block text-xs font-black text-slate-500 mb-1.5">標題 Title</label><input type="text" id="pubTitle" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm text-slate-800"></div>
-        <div><label class="block text-xs font-black text-slate-500 mb-1.5">日期 Date</label><input type="date" id="pubDate" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm text-slate-800"></div>
-        <div><label class="block text-xs font-black text-slate-500 mb-1.5">詳細內容 Content</label><textarea id="pubContent" rows="4" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm text-slate-800"></textarea></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label class="block text-xs font-black text-orange-600 mb-1.5"><i class="fa-solid fa-link mr-1"></i> 相關連結網址 URL (選填)</label><input type="url" id="pubLink" placeholder="https://example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm text-slate-800"></div>
-          <div><label class="block text-xs font-black text-orange-600 mb-1.5"><i class="fa-solid fa-tag mr-1"></i> 連結自訂名稱 (選填)</label><input type="text" id="pubLinkName" placeholder="例如：活動報名表" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm text-slate-800"></div>
-        </div>
-        <div>
-          <label class="block text-xs font-black text-orange-600 mb-1.5"><i class="fa-solid fa-paperclip mr-1"></i> 相關附件與圖片 (支援多檔上傳)</label>
-          <input type="file" id="pubFiles" multiple class="w-full text-xs font-bold text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-orange-100 file:text-orange-700 hover:file:bg-orange-200 cursor-pointer">
-        </div>
-        <button type="submit" id="pubSubmitBtn" class="w-full py-3.5 sm:py-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-black uppercase shadow-md text-sm mt-2 transition-all cursor-pointer">立即發布</button>
-      </form>
     </div>
   </div>
 
@@ -1071,35 +768,6 @@
       return cardWidth + gap;
     }
 
-    // 手機版統計卡片滑動與進度條同步
-    function scrollStatsContainer(direction) {
-      const container = document.getElementById('statsContainer');
-      if (!container) return;
-      const step = getCardStepWidth(container);
-      container.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
-    }
-
-    function updateStatsProgress() {
-      const container = document.getElementById('statsContainer');
-      const progressBar = document.getElementById('statsScrollProgress');
-      const progressThumb = document.getElementById('statsProgressThumb');
-      const currentNumEl = document.getElementById('statsCurrentNum');
-      if (!container || !progressBar) return;
-
-      const totalItems = 3;
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      let scrollPercent = maxScroll > 0 ? (container.scrollLeft / maxScroll) * 100 : 0;
-      progressBar.style.width = Math.max(scrollPercent, 33) + '%';
-      if (progressThumb) progressThumb.style.left = scrollPercent + '%';
-
-      const step = maxScroll > 0 ? maxScroll / (totalItems - 1) : 1;
-      let currentIndex = step > 0 ? Math.round(container.scrollLeft / step) + 1 : 1;
-      currentIndex = Math.max(1, Math.min(currentIndex, totalItems));
-      if (currentNumEl) currentNumEl.innerText = String(currentIndex).padStart(2, '0');
-    }
-
-    document.getElementById('statsContainer')?.addEventListener('scroll', updateStatsProgress);
-
     let _lightboxCurrentIndex = 0;
     function openImageLightbox(index) {
       if (!window._currentNoticeImages || window._currentNoticeImages.length === 0) return;
@@ -1142,62 +810,24 @@
       const btn2027 = document.getElementById('btnYear2027');
       const titleYear = document.getElementById('calendarTitleYear');
       const watermark = document.getElementById('calendarWatermark');
-      const mobileControls = document.getElementById('calendarMobileControls');
 
       if (year === '2026') {
         panel2026.classList.remove('hidden');
         panel2027.classList.add('hidden');
-        if (mobileControls) {
-          mobileControls.classList.remove('hidden');
-          mobileControls.classList.add('flex', 'lg:hidden');
-        }
         btn2026.className = 'px-5 py-2.5 rounded-xl text-xs font-black tracking-wider transition-all duration-300 bg-white text-orange-600 shadow-md border border-slate-200/60 cursor-pointer';
         btn2027.className = 'px-5 py-2.5 rounded-xl text-xs font-black tracking-wider transition-all duration-300 text-slate-500 hover:text-slate-900 cursor-pointer';
         if (titleYear) titleYear.textContent = '2026';
         if (watermark) watermark.textContent = 'PAST 2026';
         panel2026.scrollTo({ left: 0, behavior: 'smooth' });
-        updateCalendarProgress();
       } else {
         panel2026.classList.add('hidden');
         panel2027.classList.remove('hidden');
-        if (mobileControls) {
-          mobileControls.classList.add('hidden');
-          mobileControls.classList.remove('flex', 'lg:hidden');
-        }
         btn2027.className = 'px-5 py-2.5 rounded-xl text-xs font-black tracking-wider transition-all duration-300 bg-white text-orange-600 shadow-md border border-slate-200/60 cursor-pointer';
         btn2026.className = 'px-5 py-2.5 rounded-xl text-xs font-black tracking-wider transition-all duration-300 text-slate-500 hover:text-slate-900 cursor-pointer';
         if (titleYear) titleYear.textContent = '2027';
         if (watermark) watermark.textContent = 'EXPECTING 2027';
       }
     }
-
-    function scrollCalendarTrack(direction) {
-      const container = document.getElementById('panel2026');
-      if (!container) return;
-      const step = 220;
-      container.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
-    }
-
-    function updateCalendarProgress() {
-      const container = document.getElementById('panel2026');
-      const progressBar = document.getElementById('calendarScrollProgress');
-      const progressThumb = document.getElementById('calendarProgressThumb');
-      const currentNumEl = document.getElementById('calendarCurrentNum');
-      if (!container || !progressBar) return;
-
-      const totalItems = 4;
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      let scrollPercent = maxScroll > 0 ? (container.scrollLeft / maxScroll) * 100 : 0;
-      progressBar.style.width = Math.max(scrollPercent, 25) + '%';
-      if (progressThumb) progressThumb.style.left = scrollPercent + '%';
-
-      const step = maxScroll > 0 ? maxScroll / (totalItems - 1) : 1;
-      let currentIndex = step > 0 ? Math.round(container.scrollLeft / step) + 1 : 1;
-      currentIndex = Math.max(1, Math.min(currentIndex, totalItems));
-      if (currentNumEl) currentNumEl.innerText = String(currentIndex).padStart(2, '0');
-    }
-
-    document.getElementById('panel2026')?.addEventListener('scroll', updateCalendarProgress);
 
     function openHighlightLightbox(groupKey, index) {
       _currentGroupKey = groupKey;
@@ -1234,68 +864,8 @@
       updateHighlightLightboxView();
     }
 
-    function scrollHighlightContainer(groupKey, direction) {
-      const container = document.getElementById('highlightsContainerBirthday');
-      if (!container) return;
-      const step = getCardStepWidth(container);
-      container.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
-    }
-
-    function updateHighlightProgress(groupKey) {
-      const container = document.getElementById('highlightsContainerBirthday');
-      const progressBar = document.getElementById('highlightScrollProgressBirthday');
-      const progressThumb = document.getElementById('highlightProgressThumbBirthday');
-      const currentNumEl = document.getElementById('highlightCurrentNumBirthday');
-      if (!container || !progressBar) return;
-
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      let scrollPercent = maxScroll > 0 ? (container.scrollLeft / maxScroll) * 100 : 0;
-      progressBar.style.width = Math.max(scrollPercent, 16) + '%';
-      if (progressThumb) progressThumb.style.left = scrollPercent + '%';
-
-      const groupArray = highlightDatasets[groupKey];
-      const totalItems = groupArray.length;
-      if (totalItems > 0) {
-        const step = getCardStepWidth(container);
-        let currentIndex = Math.round(container.scrollLeft / step) + 1;
-        currentIndex = Math.max(1, Math.min(currentIndex, totalItems));
-        if (currentNumEl) currentNumEl.innerText = String(currentIndex).padStart(2, '0');
-      }
-    }
-
-    document.getElementById('highlightsContainerBirthday')?.addEventListener('scroll', () => updateHighlightProgress('birthday'));
-
     // =========================================================================
-    // 獨立專區檢視 Modal 中的營運團隊滑動邏輯
-    // =========================================================================
-    function scrollTeamContainer(direction) {
-      const container = document.getElementById('teamContainer');
-      if (!container) return;
-      const step = getCardStepWidth(container);
-      container.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
-    }
-
-    function updateTeamProgress() {
-      const container = document.getElementById('teamContainer');
-      const progressBar = document.getElementById('teamScrollProgress');
-      const progressThumb = document.getElementById('teamProgressThumb');
-      const currentNumEl = document.getElementById('teamCurrentNum');
-      if (!container || !progressBar) return;
-
-      const totalItems = 3;
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      let scrollPercent = maxScroll > 0 ? (container.scrollLeft / maxScroll) * 100 : 0;
-      progressBar.style.width = Math.max(scrollPercent, 33) + '%';
-      if (progressThumb) progressThumb.style.left = scrollPercent + '%';
-
-      const step = maxScroll > 0 ? maxScroll / (totalItems - 1) : 1;
-      let currentIndex = step > 0 ? Math.round(container.scrollLeft / step) + 1 : 1;
-      currentIndex = Math.max(1, Math.min(currentIndex, totalItems));
-      if (currentNumEl) currentNumEl.innerText = String(currentIndex).padStart(2, '0');
-    }
-
-    // =========================================================================
-    // 雲端最新消息與「安全管制中樞」後台管理邏輯
+    // 雲端最新消息與民國年日期格式處理
     // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwS-5vgJfq6Prb24jbWuVIpGb6UlHT3yZpXRp4ST4siAAecvzHZ6M8MfNlD_ttlwjuMNQ/exec";
     
@@ -1304,7 +874,7 @@
         title: "2027 年度呂氏家庭活動時程正式啟動籌備",
         tag: "最新消息",
         date: "2026-11-28",
-        content: "各位家族成員大家好！營運團隊已開始規劃 2027 年度春季與全年聚會行程，歡迎前往「家族專區與服務 → 家庭投票」參與意見調查，提供您寶貴的想法！",
+        content: "各位家族成員大家好！營運團隊已開始規劃 2027 年度春季與全年聚會行程，歡迎前往家族專區參與意見調查！",
         link: "",
         linkName: "",
         files: []
@@ -1313,7 +883,7 @@
         title: "11/15 阿英生日慶祝大會活動花絮已上架",
         tag: "最新消息",
         date: "2026-11-16",
-        content: "感謝北、桃、中三區家族成員熱情參與！活動精選相片已更新於首頁「生活花絮」專區，完整高畫質相簿可點擊「更多花絮」前往 Google 雲端硬碟瀏覽與下載。",
+        content: "感謝北、桃、中三區家族成員熱情參與！活動精選相片已更新於首頁「生活花絮」專區，完整高畫質相簿可點擊前往 Google 雲端硬碟瀏覽與下載。",
         link: "https://drive.google.com/drive/folders/1XrPYVt49am9nOSfEU1t3gKLETttbXcDY?usp=sharing",
         linkName: "開啟雲端完整相簿",
         files: []
@@ -1322,7 +892,7 @@
         title: "呂氏家庭生活資訊網新增三大互動專區功能",
         tag: "最新消息",
         date: "2026-11-28",
-        content: "為了讓家族聯絡更便利，網站已正式上線「家族動態與生日榜」、「家庭投票 / 意見調查」以及「三區據點天氣與交通看板」，歡迎點擊上方選單體驗使用。",
+        content: "為了讓家族聯絡更便利，網站已正式上線多項互動功能，歡迎點擊上方選單體驗使用。",
         link: "",
         linkName: "",
         files: []
@@ -1330,468 +900,18 @@
     };
 
     let noticeData = { ...DEFAULT_NOTICES };
-    let isAdminAuthenticated = false;
-    let adminVoiceEnabled = true;
-    let clockInterval = null;
 
-    let secretKeyBuffer = "";
-    const SECRET_CODE = "03210501";
-    window.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-      if (/^[0-9]$/.test(e.key)) {
-        secretKeyBuffer += e.key;
-        if (secretKeyBuffer.length > SECRET_CODE.length) secretKeyBuffer = secretKeyBuffer.slice(-SECRET_CODE.length);
-        if (secretKeyBuffer === SECRET_CODE) { 
-          secretKeyBuffer = ""; 
-          openAdminGate(); 
-        }
+    // 將西元年轉換為民國年格式 (例如 2026-11-28 轉為 115.11.28)
+    function formatRocDate(d) {
+      if (!d) return '';
+      const cleanDate = String(d).includes('T') ? String(d).split('T')[0] : String(d);
+      const parts = cleanDate.split('-');
+      if (parts.length === 3) {
+        const rocYear = parseInt(parts[0], 10) - 1911;
+        return `${rocYear}.${parts[1]}.${parts[2]}`;
       }
-    });
-
-    function speakAdminFeedback(text) {
-      if (!adminVoiceEnabled || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'zh-TW';
-        utter.rate = 1.05;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
+      return cleanDate;
     }
-
-    function openAdminGate() {
-      if (isAdminAuthenticated) {
-        openAdminDashboard();
-      } else {
-        document.getElementById('adminLoginError').classList.add('hidden');
-        document.getElementById('adminLoginModal').classList.remove('hidden');
-      }
-    }
-
-    function closeAdminLoginModal() {
-      document.getElementById('adminLoginModal').classList.add('hidden');
-    }
-
-    function toggleAdminPasswordVisibility() {
-      const pwdInput = document.getElementById('adminPasswordInput');
-      const eyeIcon = document.getElementById('adminPwdEyeIcon');
-      if (pwdInput.type === 'password') {
-        pwdInput.type = 'text';
-        eyeIcon.className = 'fa-solid fa-eye-slash text-sm';
-      } else {
-        pwdInput.type = 'password';
-        eyeIcon.className = 'fa-solid fa-eye text-sm';
-      }
-    }
-
-    function quickFillAdminDemo() {
-      document.getElementById('adminAccountInput').value = 'RobinLu';
-      document.getElementById('adminPasswordInput').value = '03210501';
-      document.getElementById('adminLoginError').classList.add('hidden');
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const account = document.getElementById('adminAccountInput').value.trim();
-      const password = document.getElementById('adminPasswordInput').value.trim();
-      const errorEl = document.getElementById('adminLoginError');
-
-      if ((account.toLowerCase() === 'robinlu' || account === '呂佳寯') && password === '03210501') {
-        isAdminAuthenticated = true;
-        errorEl.classList.add('hidden');
-        closeAdminLoginModal();
-        openAdminDashboard();
-        speakAdminFeedback('身分驗證通過，歡迎進入呂氏家庭安全管制中樞');
-      } else {
-        errorEl.classList.remove('hidden');
-        speakAdminFeedback('驗證失敗，請確認帳號與密碼');
-      }
-    }
-
-    function openAdminDashboard() {
-      updateAdminClock();
-      if (!clockInterval) {
-        clockInterval = setInterval(updateAdminClock, 1000);
-      }
-      renderHistoryList();
-      document.getElementById('adminDashboardModal').classList.remove('hidden');
-    }
-
-    function logoutAdminDashboard() {
-      isAdminAuthenticated = false;
-      document.getElementById('adminAccountInput').value = '';
-      document.getElementById('adminPasswordInput').value = '';
-      document.getElementById('adminDashboardModal').classList.add('hidden');
-      if (clockInterval) {
-        clearInterval(clockInterval);
-        clockInterval = null;
-      }
-      speakAdminFeedback('系統已安全鎖定並登出');
-    }
-
-    function toggleAdminVoice() {
-      adminVoiceEnabled = !adminVoiceEnabled;
-      const btnText = document.getElementById('adminVoiceText');
-      const icon = document.getElementById('adminVoiceIcon');
-      if (adminVoiceEnabled) {
-        btnText.innerText = '語音開啟';
-        icon.className = 'fa-solid fa-volume-high text-amber-400';
-        speakAdminFeedback('語音提示已開啟');
-      } else {
-        btnText.innerText = '語音靜音';
-        icon.className = 'fa-solid fa-volume-xmark text-stone-400';
-        window.speechSynthesis?.cancel();
-      }
-    }
-
-    function updateAdminClock() {
-      const clockEl = document.getElementById('adminLiveClock');
-      if (!clockEl) return;
-      const now = new Date();
-      const days = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const dayName = days[now.getDay()];
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      clockEl.innerText = `${y}年${m}月${d}日 (${dayName}) ${hh}:${mm}:${ss}`;
-    }
-
-    function formatDate(d) { if (!d) return ''; return String(d).includes('T') ? String(d).split('T')[0] : d; }
-
-    function handleVote(option) {
-      alert(`✅ 感謝您的投票！您已成功投給：「${option}」。系統已記錄您的寶貴意見。`);
-    }
-
-    function openIndependentPage(type, subType = '', page = 1) {
-      const modal = document.getElementById('independentPageModal');
-      const titleEl = document.getElementById('indModalTitle');
-      const subTitleEl = document.getElementById('indModalSubTitle');
-      const iconEl = document.getElementById('indModalIcon');
-      const bodyEl = document.getElementById('indModalContentBody');
-      const paginationEl = document.getElementById('indPaginationContainer');
-      bodyEl.innerHTML = '';
-      paginationEl.innerHTML = '';
-      bodyEl.scrollTop = 0;
-
-      const pageSize = 10;
-      if (type === 'notice') {
-        subTitleEl.innerText = "LU FAMILY NEWS ARCHIVE";
-        titleEl.innerText = "所有最新消息";
-        iconEl.innerHTML = '<i class="fa-solid fa-bullhorn text-white"></i>';
-        const keys = Object.keys(noticeData).sort((a, b) => new Date(noticeData[b].date || 0) - new Date(noticeData[a].date || 0));
-        const totalPages = Math.ceil(keys.length / pageSize) || 1;
-        const startIndex = (page - 1) * pageSize;
-        const currentKeys = keys.slice(startIndex, startIndex + pageSize);
-
-        let html = '<div class="space-y-3 sm:space-y-4">';
-        if (currentKeys.length === 0) {
-          html += '<p class="text-center text-slate-400 py-10 font-bold">目前沒有最新消息。</p>';
-        } else {
-          currentKeys.forEach(id => {
-            const item = noticeData[id];
-            html += `
-              <div onclick="openNoticeModal('${id}')" class="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm cursor-pointer hover:border-orange-500 transition-all">
-                <div class="flex justify-between items-center mb-2 gap-2">
-                  <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-[10px] font-black uppercase">最新消息</span>
-                  <span class="text-xs font-bold text-slate-400 italic">${formatDate(item.date)}</span>
-                </div>
-                <h4 class="font-black text-slate-900 text-sm sm:text-lg">${item.title}</h4>
-              </div>`;
-          });
-        }
-        html += '</div>';
-        bodyEl.innerHTML = html;
-
-        if (totalPages > 1) {
-          for (let i = 1; i <= totalPages; i++) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-black text-xs transition-all cursor-pointer shrink-0 ${i === page ? 'bg-orange-600 text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
-            btn.innerText = i;
-            btn.setAttribute('onclick', `openIndependentPage('notice', '', ${i})`);
-            paginationEl.appendChild(btn);
-          }
-        }
-      } else if (type === 'family') {
-        if (subType === 'hq') {
-          subTitleEl.innerText = "NEW TAIPEI BRANCH & HQ";
-          titleEl.innerText = "總部 · 板橋 (核心樞紐)";
-          iconEl.innerHTML = '<i class="fa-solid fa-house-chimney text-white"></i>';
-          bodyEl.innerHTML = `
-            <div class="space-y-6">
-              <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-sm space-y-4">
-                <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-black tracking-wider uppercase border border-orange-200">NEW TAIPEI</span>
-                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">總部坐落於新北市</h3>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  成員人數共7名                
-                </p>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-                  <span>據點位置</span><span class="text-orange-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> 板橋區</span>
-                </div>
-              </div>
-            </div>
-          `;
-        } else if (subType === 'taoyuan') {
-          subTitleEl.innerText = "TAOYUAN BRANCH";
-          titleEl.innerText = "桃園分部 · 平鎮";
-          iconEl.innerHTML = '<i class="fa-solid fa-house-chimney text-white"></i>';
-          bodyEl.innerHTML = `
-            <div class="space-y-6">
-              <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-rose-100 shadow-sm space-y-4">
-                <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black tracking-wider uppercase border border-rose-200">TAOYUAN</span>
-                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">桃園分部坐落於桃園市</h3>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  成員人數共:3名
-                </p>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-                  <span>據點位置</span><span class="text-rose-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> 平鎮區</span>
-                </div>
-              </div>
-            </div>
-          `;
-        } else if (subType === 'taichung') {
-          subTitleEl.innerText = "TAICHUNG BRANCH";
-          titleEl.innerText = "臺中分部 · 中、北區";
-          iconEl.innerHTML = '<i class="fa-solid fa-house-chimney text-white"></i>';
-          bodyEl.innerHTML = `
-            <div class="space-y-6">
-              <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-indigo-100 shadow-sm space-y-4">
-                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black tracking-wider uppercase border border-indigo-200">TAICHUNG</span>
-                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">臺中分布坐落於臺中市</h3>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                 成員人數共6名               
-                </p>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
-                  <span>據點位置</span><span class="text-indigo-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> 中區、北區</span>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      } else if (type === 'about') {
-        subTitleEl.innerText = "FAMILY SPIRIT & ORIGIN";
-        titleEl.innerText = "關於我們 · 家族理念";
-        iconEl.innerHTML = '<i class="fa-solid fa-heart text-white"></i>';
-        bodyEl.innerHTML = `
-          <div class="space-y-6">
-            <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-3">
-              <span class="text-orange-600 font-black text-xs tracking-widest uppercase block">FAMILY SPIRIT & ORIGIN</span>
-              <h3 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-                從板橋開始，<span class="text-orange-600">凝聚家族</span>，為幸福而戰。
-              </h3>
-              <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-1">凝聚家族情感・共創美好未來</p>
-            </div>
-            <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
-              <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-[10px] font-black tracking-wider uppercase border border-orange-200">成立初衷</span>
-              <div class="space-y-3 text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
-                <p>「呂氏家庭生活資訊網」源自家族成員緊密相連的溫馨初衷，由呂佳寯與核心團隊領軍，以凝聚新北板橋總部、桃園平鎮與臺中分部為使命。我們跨越地域的限制，將彼此的情感與生活點滴緊密連結，共創屬於呂氏家庭的數位美好風格。</p>
-              </div>
-            </div>
-          </div>
-        `;
-     } else if (type === 'committee') {
-        subTitleEl.innerText = "FAMILY COMMITTEE";
-        titleEl.innerText = "委員會專區 · 組織與評議";
-        iconEl.innerHTML = '<i class="fa-solid fa-scale-balanced text-white"></i>';
-        bodyEl.innerHTML = `
-          <div class="space-y-6 sm:space-y-8">
-            <!-- 參考一致風格的標題與副標設計 -->
-            <div class="space-y-2 sm:space-y-3">
-              <div class="text-xs font-black text-orange-600 tracking-wider">
-                首頁 / 組織與團隊 / 委員會專區
-              </div>
-              <div class="text-xs sm:text-sm font-bold text-slate-500 tracking-widest uppercase">
-                家族組織與評議機制
-              </div>
-              <h3 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-2.5">
-                <span>COMMITTEE</span>
-                <span class="inline-block w-3.5 h-3.5 sm:w-5 sm:h-5 bg-orange-600 rounded-xs"></span>
-              </h3>
-            </div>
-
-            <!-- 三欄不同配置卡片 (福利、性平、紀律) -->
-            <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar snap-x snap-mandatory">
-              <!-- 福利委員會 -->
-              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-orange-100 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
-                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-500 to-amber-600"></div>
-                <div>
-                  <span class="text-[10px] font-black text-orange-600 tracking-widest uppercase block mb-1">WELFARE COMMITTEE</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">福利委員會</h3>
-                  <p class="text-slate-600 text-sm leading-relaxed mb-5">負責規劃與推動家族成員之各項福利措施、急難救助申請、節慶賀禮發放與聚會補助。</p>
-                </div>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-orange-600">
-                  <span>專責服務</span>
-                  <i class="fa-solid fa-heart-pulse"></i>
-                </div>
-              </div>
-
-              <!-- 性別平等委員會 -->
-              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-rose-100 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-rose-300 transition-all">
-                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-rose-500 to-pink-600"></div>
-                <div>
-                  <span class="text-[10px] font-black text-rose-600 tracking-widest uppercase block mb-1">GENDER EQUALITY</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">性別平等委員會</h3>
-                  <p class="text-slate-600 text-sm leading-relaxed mb-5">致力於維護家族內部的性別平等、互相尊重與友善互動環境，推動性平教育與倡導。</p>
-                </div>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-rose-600">
-                  <span>平權共融</span>
-                  <i class="fa-solid fa-scale-balanced"></i>
-                </div>
-              </div>
-
-              <!-- 紀律懲戒委員會 (新增) -->
-              <div class="w-[82vw] md:w-auto shrink-0 snap-start bg-white rounded-[28px] p-6 sm:p-7 border border-slate-300 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-slate-500 transition-all">
-                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-slate-700 to-slate-900"></div>
-                <div>
-                  <span class="text-[10px] font-black text-slate-700 tracking-widest uppercase block mb-1">DISCIPLINE COMMITTEE</span>
-                  <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">紀律懲戒委員會</h3>
-                  <p class="text-slate-600 text-sm leading-relaxed mb-5">負責維護家族紀律與規範，針對違反家族重大決議或行為規範者進行公正評議與懲戒處置。</p>
-                </div>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-black text-slate-800">
-                  <span>規範維護</span>
-                  <i class="fa-solid fa-gavel"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-
-	} else if (type === 'team') {
-        subTitleEl.innerText = "TEAM STAFF";
-        titleEl.innerText = "營運團隊 · 隊職幹部";
-        iconEl.innerHTML = '<i class="fa-solid fa-people-group text-white"></i>';
-        bodyEl.innerHTML = `
-          <div class="space-y-5 sm:space-y-6 max-w-4xl mx-auto">
-            <!-- 頂部標題區塊 -->
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-black text-orange-600 tracking-wider">
-                首頁 / 組織與團隊 / 營運團隊
-              </div>
-              <h3 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-2.5 flex-wrap">
-                <span>Administrative</span>
-                <span class="text-slate-500 font-medium text-base sm:text-lg lowercase tracking-normal">行政團隊</span>
-                <span class="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 bg-orange-600 rounded-xs"></span>
-              </h3>
-            </div>
-
-            <div class="space-y-4">
-              <!-- 手機版滑動提示 -->
-              <div class="flex md:hidden items-center gap-1.5 text-[11px] font-bold text-slate-400 px-1">
-                <i class="fa-solid fa-arrows-left-right text-orange-500"></i> 提示：左右滑動檢視營運團隊成員
-              </div>
-
-              <!-- 手機版橫式滑動 / 桌機版三欄網格（手機版圖卡改為更精巧的寬度） -->
-              <div id="teamContainer" class="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible pb-2 md:pb-0 no-scrollbar snap-x snap-mandatory" onscroll="updateTeamProgress()">
-                <!-- 成員 1：呂陳英妹 -->
-                <div class="w-[58vw] sm:w-[200px] md:w-auto shrink-0 snap-start bg-white rounded-xl p-3 border border-slate-200/85 shadow-2xs flex flex-col justify-between group hover:border-orange-300 transition-all">
-                  <div>
-                    <div class="bg-slate-100 rounded-lg p-1 mb-2.5 overflow-hidden border border-slate-200/50">
-                      <img src="A6AA8149-595E-4860-908E-7C445786C5DC.jpg" class="w-full aspect-[4/5] object-cover rounded-md group-hover:scale-102 transition-transform duration-300" alt="呂陳英妹" loading="lazy">
-                    </div>
-                    <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest block mb-0.5">總經理</span>
-                    <h4 class="text-lg font-black text-slate-900 tracking-tight">呂陳英妹</h4>
-                  </div>
-                </div>
-
-                <!-- 成員 2：呂佳寯 -->
-                <div class="w-[58vw] sm:w-[200px] md:w-auto shrink-0 snap-start bg-white rounded-xl p-3 border border-slate-200/85 shadow-2xs flex flex-col justify-between group hover:border-orange-300 transition-all">
-                  <div>
-                    <div class="bg-slate-100 rounded-lg p-1 mb-2.5 overflow-hidden border border-slate-200/50">
-                      <img src="volleyball_player_style.jpg" class="w-full aspect-[4/5] object-cover rounded-md group-hover:scale-102 transition-transform duration-300" alt="呂佳寯" loading="lazy">
-                    </div>
-                    <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest block mb-0.5">營運經理</span>
-                    <h4 class="text-lg font-black text-slate-900 tracking-tight">呂佳寯</h4>
-                  </div>
-                </div>
-
-                <!-- 成員 3：呂佳芯 -->
-                <div class="w-[58vw] sm:w-[200px] md:w-auto shrink-0 snap-start bg-white rounded-xl p-3 border border-slate-200/85 shadow-2xs flex flex-col justify-between group hover:border-orange-300 transition-all">
-                  <div>
-                    <div class="bg-slate-100 rounded-lg p-1 mb-2.5 overflow-hidden border border-slate-200/50">
-                      <img src="Portrait_Placeholder.jpg" class="w-full aspect-[4/5] object-cover rounded-md group-hover:scale-102 transition-transform duration-300" alt="呂佳芯" loading="lazy">
-                    </div>
-                    <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest block mb-0.5">設計副理</span>
-                    <h4 class="text-lg font-black text-slate-900 tracking-tight">呂佳芯</h4>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 手機版團隊進度條與左右切換按鈕 (桌機隱藏) -->
-              <div class="flex md:hidden items-center justify-between gap-3 pt-1">
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <div class="slider-indicator-num text-xs font-black text-slate-900 flex items-baseline">
-                    <span id="teamCurrentNum">01</span><span class="text-[10px] text-slate-400 font-bold ml-1">/ 03</span>
-                  </div>
-                </div>
-                <div class="flex-grow bg-orange-200/50 h-1 rounded-full overflow-hidden relative">
-                  <div id="teamScrollProgress" class="bg-orange-600 h-full w-1/3 transition-all duration-300"></div>
-                  <div id="teamProgressThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-orange-700 shadow-xs border-2 border-white transition-all duration-300 pointer-events-none" style="left: 0%;"></div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="scrollTeamContainer('left')" aria-label="上一位" class="w-7 h-7 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-2xs cursor-pointer"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
-                  <button type="button" onclick="scrollTeamContainer('right')" aria-label="下一位" class="w-7 h-7 rounded-full bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-600 border border-orange-200 flex items-center justify-center transition-all shadow-2xs cursor-pointer"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-} else if (type === 'contact') {
-        subTitleEl.innerText = "FAMILY SUPPORT";
-        titleEl.innerText = "聯絡我們 · 聯絡窗口";
-        iconEl.innerHTML = '<i class="fa-solid fa-envelope text-white"></i>';
-        bodyEl.innerHTML = `
-          <div class="space-y-6 sm:space-y-8">
-            <!-- 參考截圖風格的標題與副標設計 -->
-            <div class="space-y-2 sm:space-y-3">
-              <div class="text-xs font-black text-orange-600 tracking-wider">
-                首頁 / 組織與團隊 / 聯絡我們
-              </div>
-              <div class="text-xs sm:text-sm font-bold text-slate-500 tracking-widest uppercase">
-                有任何問題，都可以找我們
-              </div>
-              <h3 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight uppercase flex items-center gap-2.5">
-                <span>CONTACT</span>
-                <span class="inline-block w-3.5 h-3.5 sm:w-5 sm:h-5 bg-orange-600 rounded-xs"></span>
-              </h3>
-              <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium pt-1 max-w-2xl">
-                家族事務、意見回饋、聚會交流，或是想了解更多，隨時與我們聯繫，我們會在上班時間盡快回覆您。
-              </p>
-            </div>
-
-            <!-- 聯絡方式與信箱卡片 -->
-            <div class="bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-sm space-y-6">
-              <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shadow-xs">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div>
-                  <span class="text-[11px] font-bold text-orange-600 uppercase tracking-widest block">OFFICIAL EMAIL</span>
-                  <h4 class="text-lg font-black text-slate-900">官方電子信箱</h4>
-                </div>
-              </div>
-              
-              <div class="pt-2">
-                <a href="mailto:luteam.family@gmail.com" class="text-xl sm:text-2xl font-black text-orange-600 hover:text-orange-700 hover:underline inline-flex items-center gap-2.5 transition-colors">
-                  <span>luteam.family@gmail.com</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
-                </a>
-              </div>
-
-              <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-slate-500">
-                <i class="fa-regular fa-clock text-orange-600"></i>
-                <span>服務時間：8:30-17:00（六日及國定假日不服務）</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-      modal.classList.remove('hidden');
-    }
-
-    function closeIndependentPage() { document.getElementById('independentPageModal').classList.add('hidden'); }
 
     async function fetchNoticesFromCloud() {
       renderNotices();
@@ -1829,15 +949,13 @@
           });
           renderNotices();
         }
-        if (isAdminAuthenticated) {
-          renderHistoryList();
-        }
       } catch (error) {
         console.log("雲端連線失敗或逾時，已使用本地保底公告顯示", error);
         renderNotices();
       }
     }
 
+    // 渲染最新消息（長方形橫式列表，嚴格限制最多顯示 5 則）
     function renderNotices() {
       const container = document.getElementById('noticeListContainer');
       if (!container) return;
@@ -1846,86 +964,41 @@
       
       if (keys.length === 0) {
         container.innerHTML = '<p class="w-full text-center text-slate-400 font-bold py-10">目前沒有任何最新消息。</p>';
-        const totalNumEl = document.getElementById('noticeTotalNum');
-        if (totalNumEl) totalNumEl.innerText = "00";
         return;
       }
 
+      // 依日期由新到舊排序，並限制最多顯示 5 則
       const sortedIds = keys.sort((a, b) => {
         return new Date(noticeData[b].date || 0) - new Date(noticeData[a].date || 0);
-      }).slice(0, 10);
-
-      const totalNumEl = document.getElementById('noticeTotalNum');
-      if (totalNumEl) totalNumEl.innerText = String(sortedIds.length).padStart(2, '0');
+      }).slice(0, 5);
 
       sortedIds.forEach(id => {
         const data = noticeData[id];
-        const newItem = document.createElement('div');
-        newItem.className = "notice-item w-[82vw] sm:w-[320px] lg:w-[340px] bg-white rounded-[28px] sm:rounded-[32px] overflow-hidden border border-orange-200 shadow-lg cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between shrink-0 snap-start group p-4 sm:p-5";
-        newItem.addEventListener('click', () => openNoticeModal(id));
+        const rowItem = document.createElement('div');
+        rowItem.className = "py-4 sm:py-5 px-2 sm:px-4 flex items-center justify-between gap-3 sm:gap-6 hover:bg-orange-50/50 transition-colors cursor-pointer group";
+        rowItem.addEventListener('click', () => openNoticeModal(id));
         
-        newItem.innerHTML = `
-          <div>
-            <div class="relative w-full h-44 sm:h-52 rounded-[20px] sm:rounded-[24px] overflow-hidden bg-gradient-to-br from-orange-500 to-orange-700 mb-4 flex items-center justify-center shadow-inner text-white">
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-white/30 ring-wave-1 absolute"></div>
-                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-2 border-white/20 ring-wave-2 absolute"></div>
-              </div>
-              <div class="relative z-10 animate-wave-pulse flex items-center justify-center">
-                <i class="fa-solid fa-bullhorn text-5xl sm:text-6xl drop-shadow-md"></i>
-              </div>
+        rowItem.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 min-w-0 flex-grow">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+              <span class="text-xs sm:text-sm font-bold text-slate-600 font-mono tracking-wide">${formatRocDate(data.date)}</span>
+              <span class="px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] font-black tracking-wider shadow-2xs shrink-0">${data.tag || '最新消息'}</span>
             </div>
-            <div class="flex items-center gap-2.5 mb-2">
-              <span class="text-base sm:text-lg font-black text-slate-900 tracking-tight">${formatDate(data.date)}</span>
-              <span class="bg-orange-50 text-orange-700 border border-orange-200 text-[10px] font-black px-2.5 py-1 rounded-full uppercase">最新消息</span>
-            </div>
-            <h3 class="text-sm sm:text-base font-black text-slate-900 line-clamp-2 leading-snug mb-3">${data.title}</h3>
+            <h4 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-orange-600 transition-colors truncate">${data.title}</h4>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-orange-600 group-hover:text-orange-700 transition-colors">
-            <span>閱讀全文</span>
-            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-orange-200 text-orange-500 group-hover:bg-orange-600 group-hover:text-white group-hover:border-orange-600 flex items-center justify-center transition-all shrink-0 shadow-2xs">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
           </div>
         `;
-        container.appendChild(newItem);
+        container.appendChild(rowItem);
       });
-      updateNoticeProgress();
     }
-
-    function scrollNoticeContainer(direction) {
-      const container = document.getElementById('noticeListContainer');
-      if (!container) return;
-      const step = getCardStepWidth(container);
-      container.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
-    }
-
-    function updateNoticeProgress() {
-      const container = document.getElementById('noticeListContainer');
-      const progressBar = document.getElementById('noticeScrollProgress');
-      const progressThumb = document.getElementById('noticeProgressThumb');
-      const currentNumEl = document.getElementById('noticeCurrentNum');
-      if (!container || !progressBar) return;
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      let scrollPercent = maxScroll > 0 ? (container.scrollLeft / maxScroll) * 100 : 0;
-      progressBar.style.width = Math.max(scrollPercent, 15) + '%';
-      if (progressThumb) progressThumb.style.left = scrollPercent + '%';
-
-      const keys = Object.keys(noticeData).slice(0, 10);
-      const totalItems = keys.length;
-      if (totalItems > 0) {
-        const step = getCardStepWidth(container);
-        let currentIndex = Math.round(container.scrollLeft / step) + 1;
-        currentIndex = Math.max(1, Math.min(currentIndex, totalItems));
-        if (currentNumEl) currentNumEl.innerText = String(currentIndex).padStart(2, '0');
-      }
-    }
-
-    document.getElementById('noticeListContainer')?.addEventListener('scroll', updateNoticeProgress);
 
     function openNoticeModal(id) {
       const data = noticeData[id];
       if(!data) return;
       document.getElementById('noticeTag').innerText = "最新消息";
-      document.getElementById('noticeDate').innerText = formatDate(data.date);
+      document.getElementById('noticeDate').innerText = formatRocDate(data.date);
       document.getElementById('noticeTitle').innerText = data.title;
       document.getElementById('noticeContent').innerText = data.content;
 
@@ -1983,197 +1056,102 @@
 
     function closeNoticeModal() { document.getElementById('noticeDetailModal').classList.add('hidden'); }
 
-    function openPublishModalFromDashboard() {
-      document.getElementById('editNoticeId').value = '';
-      document.getElementById('publishForm').reset();
-      document.getElementById('pubDate').value = new Date().toISOString().split('T')[0];
-      document.getElementById('publishModalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-orange-600"></i> 新增發布內容';
-      document.getElementById('pubSubmitBtn').innerText = "立即發布";
-      document.getElementById('publishModal').classList.remove('hidden');
-    }
+    // 獨立專區 Modal 內容邏輯
+    function openIndependentPage(type, subType = '', page = 1) {
+      const modal = document.getElementById('independentPageModal');
+      const titleEl = document.getElementById('indModalTitle');
+      const subTitleEl = document.getElementById('indModalSubTitle');
+      const iconEl = document.getElementById('indModalIcon');
+      const bodyEl = document.getElementById('indModalContentBody');
+      const paginationEl = document.getElementById('indPaginationContainer');
+      bodyEl.innerHTML = '';
+      paginationEl.innerHTML = '';
+      bodyEl.scrollTop = 0;
 
-    function closePublishModal() { document.getElementById('publishModal').classList.add('hidden'); }
+      const pageSize = 10;
+      if (type === 'notice') {
+        subTitleEl.innerText = "LU FAMILY NEWS ARCHIVE";
+        titleEl.innerText = "所有最新消息";
+        iconEl.innerHTML = '<i class="fa-solid fa-bullhorn text-white"></i>';
+        const keys = Object.keys(noticeData).sort((a, b) => new Date(noticeData[b].date || 0) - new Date(noticeData[a].date || 0));
+        const totalPages = Math.ceil(keys.length / pageSize) || 1;
+        const startIndex = (page - 1) * pageSize;
+        const currentKeys = keys.slice(startIndex, startIndex + pageSize);
 
-    function renderHistoryList() {
-      const historyList = document.getElementById('historyListContainer');
-      if (!historyList) return;
-      historyList.innerHTML = '';
-
-      const allKeys = Object.keys(noticeData);
-      const totalCount = allKeys.length;
-      const withFilesCount = allKeys.filter(id => noticeData[id].files && noticeData[id].files.length > 0).length;
-
-      const statTotalEl = document.getElementById('statTotalNotices');
-      const statFrontEl = document.getElementById('statFrontNotices');
-      const statFilesEl = document.getElementById('statWithFiles');
-      if (statTotalEl) statTotalEl.innerText = totalCount;
-      if (statFrontEl) statFrontEl.innerText = Math.min(totalCount, 10);
-      if (statFilesEl) statFilesEl.innerText = withFilesCount;
-
-      const sortDirection = document.getElementById('adminSortOrderSelect') ? document.getElementById('adminSortOrderSelect').value : 'desc';
-      const keyword = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
-
-      const filteredKeys = allKeys.filter(id => {
-        if (!keyword) return true;
-        const item = noticeData[id];
-        return (item.title || '').toLowerCase().includes(keyword) || 
-               (item.content || '').toLowerCase().includes(keyword) || 
-               formatDate(item.date).includes(keyword);
-      }).sort((a, b) => {
-        const dateA = new Date(noticeData[a].date || 0);
-        const dateB = new Date(noticeData[b].date || 0);
-        return sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
-      });
-
-      if (filteredKeys.length === 0) {
-        historyList.innerHTML = `
-          <div class="py-12 text-center border-2 border-dashed border-[#e8dfd5] rounded-3xl bg-[#faf7f2]">
-            <i class="fa-solid fa-folder-open text-3xl text-stone-300 mb-2"></i>
-            <p class="text-sm font-black text-stone-500">目前尚無符合條件的公告紀錄</p>
-            <p class="text-xs text-stone-400 mt-1">請點擊左側「發布全新家族公告」新增資料</p>
-          </div>
-        `;
-        return;
-      }
-
-      filteredKeys.forEach(id => {
-        const data = noticeData[id];
-        const hasFilesBadge = (data.files && data.files.length > 0) 
-          ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-black"><i class="fa-solid fa-paperclip mr-1"></i>${data.files.length} 附件</span>` 
-          : '';
-        const item = document.createElement('div');
-        item.className = "p-4 rounded-2xl bg-[#fbf8f4] hover:bg-white border border-[#e6dcd0] flex flex-col sm:flex-row justify-between sm:items-center gap-3 transition-all shadow-2xs";
-        item.innerHTML = `
-          <div class="min-w-0 flex-grow">
-            <div class="flex items-center gap-2 mb-1 flex-wrap">
-              <span class="text-xs font-black text-amber-700 font-mono">${formatDate(data.date)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black">已發布</span>
-              ${hasFilesBadge}
-            </div>
-            <h4 class="font-black text-stone-900 text-sm sm:text-base truncate">${data.title}</h4>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-            <button type="button" onclick="openNoticeModal('${id}')" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-black transition-all cursor-pointer">預覽</button>
-            <button type="button" onclick="openEditModal('${id}')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black transition-all cursor-pointer">修改</button>
-            <button type="button" onclick="deleteNotice('${id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition-all cursor-pointer">刪除</button>
-          </div>
-        `;
-        historyList.appendChild(item);
-      });
-    }
-
-    function openEditModal(id) {
-      const data = noticeData[id];
-      if (!data) return;
-      document.getElementById('editNoticeId').value = id;
-      document.getElementById('pubTitle').value = data.title;
-      document.getElementById('pubDate').value = data.date;
-      document.getElementById('pubContent').value = data.content;
-      document.getElementById('pubLink').value = data.link || '';
-      document.getElementById('pubLinkName').value = data.linkName || '';
-      document.getElementById('publishModalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-orange-600"></i> 修改發布內容';
-      document.getElementById('pubSubmitBtn').innerText = "確認修改";
-      document.getElementById('publishModal').classList.remove('hidden');
-    }
-
-    async function handlePublishSubmit(e) {
-      e.preventDefault();
-      const submitBtn = document.getElementById('pubSubmitBtn');
-      submitBtn.disabled = true;
-      submitBtn.innerText = "發布中，請稍候...";
-
-      const id = document.getElementById('editNoticeId').value || 'notice_' + Date.now();
-      const title = document.getElementById('pubTitle').value;
-      const date = document.getElementById('pubDate').value;
-      const content = document.getElementById('pubContent').value;
-      const link = document.getElementById('pubLink').value;
-      const linkName = document.getElementById('pubLinkName').value;
-      const fileInput = document.getElementById('pubFiles');
-
-      let filesArr = noticeData[id] ? (noticeData[id].files || []) : [];
-
-      if (fileInput.files && fileInput.files.length > 0) {
-        for (let i = 0; i < fileInput.files.length; i++) {
-          const file = fileInput.files[i];
-          const reader = new FileReader();
-          await new Promise((resolve) => {
-            reader.onload = function(uploadEvent) {
-              filesArr.push({
-                name: file.name,
-                type: file.type,
-                url: uploadEvent.target.result
-              });
-              resolve();
-            };
-            reader.readAsDataURL(file);
+        let html = '<div class="space-y-3 sm:space-y-4">';
+        if (currentKeys.length === 0) {
+          html += '<p class="text-center text-slate-400 py-10 font-bold">目前沒有最新消息。</p>';
+        } else {
+          currentKeys.forEach(id => {
+            const item = noticeData[id];
+            html += `
+              <div onclick="openNoticeModal('${id}')" class="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm cursor-pointer hover:border-orange-500 transition-all">
+                <div class="flex justify-between items-center mb-2 gap-2">
+                  <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-[10px] font-black uppercase">最新消息</span>
+                  <span class="text-xs font-bold text-slate-400 italic">${formatRocDate(item.date)}</span>
+                </div>
+                <h4 class="font-black text-slate-900 text-sm sm:text-lg">${item.title}</h4>
+              </div>`;
           });
         }
+        html += '</div>';
+        bodyEl.innerHTML = html;
+
+        if (totalPages > 1) {
+          for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-black text-xs transition-all cursor-pointer shrink-0 ${i === page ? 'bg-orange-600 text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+            btn.innerText = i;
+            btn.setAttribute('onclick', `openIndependentPage('notice', '', ${i})`);
+            paginationEl.appendChild(btn);
+          }
+        }
+      } else if (type === 'family') {
+        if (subType === 'hq') {
+          subTitleEl.innerText = "NEW TAIPEI BRANCH & HQ";
+          titleEl.innerText = "總部 · 板橋 (核心樞紐)";
+          iconEl.innerHTML = '<i class="fa-solid fa-house-chimney text-white"></i>';
+          bodyEl.innerHTML = `<div class="bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-sm space-y-4"><span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-black uppercase border border-orange-200">NEW TAIPEI</span><h3 class="text-2xl sm:text-3xl font-black text-slate-900">總部坐落於新北市板橋區</h3><p class="text-slate-600 text-sm sm:text-base">成員人數共 7 名。</p></div>`;
+        } else if (subType === 'taoyuan') {
+          subTitleEl.innerText = "TAOYUAN BRANCH";
+          titleEl.innerText = "桃園分部 · 平鎮";
+          iconEl.innerHTML = '<i class="fa-solid fa-house-chimney text-white"></i>';
+          bodyEl.innerHTML = `<div class="bg-white rounded-[28px] p-6 sm:p-8 border border-rose-100 shadow-sm space-y-4"><span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black uppercase border border-rose-200">TAOYUAN</span><h3 class="text-2xl sm:text-3xl font-black text-slate-900">桃園分部坐落於桃園市平鎮區</h3><p class="text-slate-600 text-sm sm:text-base">成員人數共 3 名。</p></div>`;
+        } else if (subType === 'taichung') {
+          subTitleEl.innerText = "TAICHUNG BRANCH";
+          titleEl.innerText = "臺中分部 · 中、北區";
+          iconEl.innerHTML = '<i class="fa-solid fa-house-chimney text-white"></i>';
+          bodyEl.innerHTML = `<div class="bg-white rounded-[28px] p-6 sm:p-8 border border-indigo-100 shadow-sm space-y-4"><span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black uppercase border border-indigo-200">TAICHUNG</span><h3 class="text-2xl sm:text-3xl font-black text-slate-900">臺中分部坐落於臺中市中、北區</h3><p class="text-slate-600 text-sm sm:text-base">成員人數共 7 名。</p></div>`;
+        }
+      } else if (type === 'about') {
+        subTitleEl.innerText = "FAMILY SPIRIT & ORIGIN";
+        titleEl.innerText = "關於我們 · 家族理念";
+        iconEl.innerHTML = '<i class="fa-solid fa-heart text-white"></i>';
+        bodyEl.innerHTML = `<div class="bg-white rounded-[28px] p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3"><h3 class="text-2xl font-black text-slate-900">凝聚家族情感・共創美好未來</h3><p class="text-slate-600 text-sm leading-relaxed">「呂氏家庭生活資訊網」源自家族成員緊密相連的溫馨初衷，跨越地域限制，將彼此的情感與生活點滴緊密連結。</p></div>`;
+      } else if (type === 'committee') {
+        subTitleEl.innerText = "FAMILY COMMITTEE";
+        titleEl.innerText = "委員會專區";
+        iconEl.innerHTML = '<i class="fa-solid fa-scale-balanced text-white"></i>';
+        bodyEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-xs"><h4 class="font-black text-lg mb-2">福利委員會</h4><p class="text-xs text-slate-600">負責規劃與推動家族成員之各項福利措施、急難救助與聚會補助。</p></div><div class="bg-white rounded-2xl p-5 border border-rose-100 shadow-xs"><h4 class="font-black text-lg mb-2">性別平等委員會</h4><p class="text-xs text-slate-600">維護家族內部的性別平等、互相尊重與友善互動環境。</p></div><div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><h4 class="font-black text-lg mb-2">紀律懲戒委員會</h4><p class="text-xs text-slate-600">負責維護家族紀律與規範，進行公正評議與懲戒處置。</p></div></div>`;
+      } else if (type === 'team') {
+        subTitleEl.innerText = "TEAM STAFF";
+        titleEl.innerText = "營運團隊 · 隊職幹部";
+        iconEl.innerHTML = '<i class="fa-solid fa-people-group text-white"></i>';
+        bodyEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4"><div class="bg-white rounded-xl p-4 border border-slate-200"><img src="A6AA8149-595E-4860-908E-7C445786C5DC.jpg" class="w-full aspect-[4/5] object-cover rounded-lg mb-2"><span class="text-xs font-bold text-orange-600">總經理</span><h4 class="text-lg font-black">呂陳英妹</h4></div><div class="bg-white rounded-xl p-4 border border-slate-200"><img src="volleyball_player_style.jpg" class="w-full aspect-[4/5] object-cover rounded-lg mb-2"><span class="text-xs font-bold text-orange-600">營運經理</span><h4 class="text-lg font-black">呂佳寯</h4></div><div class="bg-white rounded-xl p-4 border border-slate-200"><img src="Portrait_Placeholder.jpg" class="w-full aspect-[4/5] object-cover rounded-lg mb-2"><span class="text-xs font-bold text-indigo-600">設計副理</span><h4 class="text-lg font-black">呂佳芯</h4></div></div>`;
+      } else if (type === 'contact') {
+        subTitleEl.innerText = "FAMILY SUPPORT";
+        titleEl.innerText = "聯絡我們";
+        iconEl.innerHTML = '<i class="fa-solid fa-envelope text-white"></i>';
+        bodyEl.innerHTML = `<div class="bg-white rounded-[28px] p-6 sm:p-8 border border-orange-100 shadow-sm space-y-4"><h4 class="text-lg font-black">官方電子信箱</h4><a href="mailto:luteam.family@gmail.com" class="text-xl font-black text-orange-600 hover:underline">luteam.family@gmail.com</a><p class="text-xs text-slate-500 font-bold">服務時間：8:30-17:00（六日及國定假日不服務）</p></div>`;
       }
-
-      noticeData[id] = { title, tag: '最新消息', date, content, link, linkName, files: filesArr };
-      renderHistoryList();
-      renderNotices();
-
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: document.getElementById('editNoticeId').value ? 'edit' : 'add',
-            id, title, date, content, link, linkName,
-            files: JSON.stringify(filesArr)
-          })
-        });
-
-        await new Promise(r => setTimeout(r, 1500));
-        await fetchNoticesFromCloud();
-
-        speakAdminFeedback('公告已成功發布並同步至雲端');
-        alert('✅ 發布/修改成功！');
-      } catch (err) {
-        console.log("雲端連線或失敗", err);
-        alert('⚠️ 雲端同步發生點小狀況，但資料已暫存，請確認網路後重新整理。');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "立即發布";
-        closePublishModal();
-      }
+      modal.classList.remove('hidden');
     }
 
-    async function deleteNotice(id) {
-      if (!confirm('確定要永久刪除這則消息嗎？')) return;
-      delete noticeData[id];
-      renderHistoryList();
-      renderNotices();
-
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'delete', id })
-        });
-        await new Promise(r => setTimeout(r, 1000));
-        await fetchNoticesFromCloud();
-        speakAdminFeedback('該筆公告紀錄已刪除');
-        alert('🗑️ 已刪除！');
-      } catch (err) {
-        console.log("刪除失敗", err);
-      }
-    }
-
-    window.addEventListener('resize', () => {
-      updateStatsProgress();
-      updateCalendarProgress();
-      updateNoticeProgress();
-      updateHighlightProgress('birthday');
-    });
+    function closeIndependentPage() { document.getElementById('independentPageModal').classList.add('hidden'); }
 
     document.addEventListener('DOMContentLoaded', () => { 
       fetchNoticesFromCloud(); 
-      updateStatsProgress();
-      updateHighlightProgress('birthday');
     });
   </script>
 </body>
