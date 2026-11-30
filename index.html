@@ -884,7 +884,7 @@
     </div>
   </div>
 
-  <!-- 精美深色後台管理控制台 Modal (含語音播報與作業版本) -->
+  <!-- 精美深色後台管理控制台 Modal (含附件上傳、語音播報與作業版本) -->
   <div id="adminPanelModal" class="fixed inset-0 z-[195] flex items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-md hidden" onclick="logoutAdminPanel()">
     <div class="bg-[#1e1b18] text-slate-100 rounded-[28px] sm:rounded-[36px] shadow-2xl overflow-hidden relative uniform-modal-container border border-orange-500/30" onclick="event.stopPropagation()">
       <div class="bg-black/80 backdrop-blur-md text-white px-5 sm:px-8 py-4 sm:py-6 flex items-center justify-between relative shrink-0 border-b border-white/10">
@@ -975,7 +975,7 @@
           </div>
         </div>
 
-        <!-- 發布新消息隱藏表單區塊 -->
+        <!-- 發布新消息隱藏表單區塊 (含檔案/圖片附件上傳) -->
         <div id="adminNewNoticeFormArea" class="hidden bg-[#1e1b18] rounded-3xl p-6 border border-orange-500/40 shadow-xl space-y-4">
           <div class="flex items-center justify-between border-b border-white/10 pb-3">
             <h5 class="text-base font-black text-white flex items-center gap-2">
@@ -1009,6 +1009,13 @@
               <label class="block text-xs font-black text-slate-300 mb-1">連結按鈕文字 (選填)</label>
               <input type="text" id="adminNoticeLinkName" placeholder="例如：開啟活動相簿" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-orange-500">
             </div>
+          </div>
+
+          <!-- 新增：附件與圖片上傳區塊 -->
+          <div>
+            <label class="block text-xs font-black text-orange-400 mb-1"><i class="fa-solid fa-paperclip mr-1"></i> 新增附件與圖片檔 / PDF (可多選)</label>
+            <input type="file" id="adminNoticeFilesInput" multiple class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-orange-600 file:text-white hover:file:bg-orange-700 cursor-pointer">
+            <span class="text-[10px] text-slate-400 mt-1 block">支援上傳圖片（將自動產生預覽圖）或一般文件、PDF 檔案供家族成員下載。</span>
           </div>
 
           <div class="pt-2 flex justify-end gap-3">
@@ -1921,6 +1928,7 @@
       const content = document.getElementById("adminNoticeContent").value.trim();
       const link = document.getElementById("adminNoticeLink").value.trim();
       const linkName = document.getElementById("adminNoticeLinkName").value.trim();
+      const filesInput = document.getElementById("adminNoticeFilesInput");
 
       if (!title || !date || !content) {
         alert("請填寫標題、日期與內文！");
@@ -1929,10 +1937,27 @@
 
       const btn = document.getElementById("adminSubmitBtn");
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 發布中...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 處理附件並發布中...';
+
+      let filesArray = [];
+      if (filesInput && filesInput.files && filesInput.files.length > 0) {
+        for (let i = 0; i < filesInput.files.length; i++) {
+          const file = filesInput.files[i];
+          const base64Url = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.readAsDataURL(file);
+          });
+          filesArray.push({
+            name: file.name,
+            type: file.type,
+            url: base64Url
+          });
+        }
+      }
 
       const newId = "notice_" + Date.now();
-      const payload = { action: "add", id: newId, title, date, content, link, linkName, files: [] };
+      const payload = { action: "add", id: newId, title, date, content, link, linkName, files: filesArray };
 
       try {
         await fetch(API_URL, {
@@ -1941,16 +1966,17 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        noticeData[newId] = { title, tag: "最新消息", date, content, link, linkName, files: [] };
+        noticeData[newId] = { title, tag: "最新消息", date, content, link, linkName, files: filesArray };
         renderNotices();
         renderAdminNoticeList();
         document.getElementById("adminNoticeTitle").value = "";
         document.getElementById("adminNoticeContent").value = "";
         document.getElementById("adminNoticeLink").value = "";
         document.getElementById("adminNoticeLinkName").value = "";
+        if(filesInput) filesInput.value = "";
         closeNewNoticeForm();
-        speakAdminMessage("公告已成功發布至雲端。");
-        alert("公告已成功發布至雲端！");
+        speakAdminMessage("公告與附件已成功發布至雲端。");
+        alert("公告與附件已成功發布至雲端！");
       } catch (err) {
         alert("發布時發生錯誤，請稍後再試。");
       } finally {
