@@ -35,16 +35,15 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-    .uniform-modal-container { 
+.uniform-modal-container { 
       width: 100%; 
-      max-width: 68rem; 
-      height: 86vh; 
-      height: 86dvh; 
-      max-height: 850px; 
+      max-width: 85rem; /* 將寬度上限從 68rem 擴大 */ 
+      height: 92vh;      /* 將高度比例從 86vh 提高 */
+      height: 92dvh; 
+      max-height: 960px; /* 將最大高度限制從 850px 增加 */
       display: flex; 
       flex-direction: column; 
-    }
-    .section-title-watermark { position: relative; overflow: hidden; }
+    }.section-title-watermark { position: relative; overflow: hidden; }
     .watermark-text { 
       position: absolute; 
       top: -12px; 
@@ -402,7 +401,7 @@
   <main class="py-6 sm:py-10 flex-grow w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-16 sm:space-y-24">
       
-      <!-- 1. 年度活動執行表專區 -->
+<!-- 1. 年度活動執行表專區 (2026 與 2027 統一卡片尺寸與 ICON 設計) -->
       <section id="calendar-section" class="scroll-mt-24 pt-2">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 relative section-title-watermark gap-4">
           <div id="calendarWatermark" class="watermark-text text-3xl sm:text-7xl font-black text-slate-900/[0.04] pointer-events-none select-none absolute -top-4 left-0 uppercase tracking-widest z-0 transition-all duration-300">
@@ -426,52 +425,185 @@
         </div>
 
         <div class="flex flex-col gap-5">
-          <div id="panel2026" class="hidden bg-white rounded-[32px] p-8 sm:p-12 border border-orange-100 shadow-xl overflow-x-auto no-scrollbar snap-x snap-mandatory">
-            <div class="min-w-[850px] relative pt-6 pb-4">
-              <div class="absolute top-[35px] left-8 right-8 h-1 bg-slate-200 z-0"></div>
-              <div class="grid grid-cols-4 relative z-10 gap-4">
-                <div class="schedule-node flex flex-col items-start px-4 snap-start opacity-75">
-                  <div class="flex items-center gap-3 mb-6"><div class="w-6 h-6 rounded-full bg-slate-300 border-4 border-white shadow-sm flex items-center justify-center"></div><span class="px-2.5 py-0.5 rounded-full text-[11px] font-black tracking-wider bg-slate-200 text-slate-600">活動結束</span></div>
-                  <div class="text-3xl font-black font-mono text-slate-400 mb-1 line-through decoration-slate-300">02.16</div>
-                  <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 新北市板橋區 (總部)</div>
-                  <div class="text-base font-black text-slate-600">新年團團圓爐</div>
+          <!-- 2026 年度面板 (統一卡片大小、帶有 ICON 圖示與完整時間地點) -->
+          <div id="panel2026" class="hidden bg-white rounded-[32px] p-6 sm:p-12 border border-orange-100 shadow-xl relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-slate-100 gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-slate-700 text-white flex items-center justify-center text-lg shadow-md">
+                  <i class="fa-solid fa-calendar-check"></i>
                 </div>
-                <div class="schedule-node flex flex-col items-start px-4 snap-start opacity-75">
-                  <div class="flex items-center gap-3 mb-6"><div class="w-6 h-6 rounded-full bg-slate-300 border-4 border-white shadow-sm flex items-center justify-center"></div><span class="px-2.5 py-0.5 rounded-full text-[11px] font-black tracking-wider bg-slate-200 text-slate-600">活動結束</span></div>
-                  <div class="text-3xl font-black font-mono text-slate-400 mb-1 line-through decoration-slate-300">05.10</div>
-                  <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 新北市板橋區 (總部)</div>
-                  <div class="text-base font-black text-slate-600">母親節慶祝大會</div>
-                </div>
-                <div class="schedule-node flex flex-col items-start px-4 snap-start opacity-75">
-                  <div class="flex items-center gap-3 mb-6"><div class="w-6 h-6 rounded-full bg-slate-300 border-4 border-white shadow-sm flex items-center justify-center"></div><span class="px-2.5 py-0.5 rounded-full text-[11px] font-black tracking-wider bg-slate-200 text-slate-600">活動結束</span></div>
-                  <div class="text-3xl font-black font-mono text-slate-400 mb-1 line-through decoration-slate-300">09.25</div>
-                  <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 桃園市平鎮區 (分部)</div>
-                  <div class="text-base font-black text-slate-600">中秋烤肉同樂晚會</div>
-                </div>
-                <div class="schedule-node flex flex-col items-start px-4 snap-start opacity-75">
-                  <div class="flex items-center gap-3 mb-6"><div class="w-6 h-6 rounded-full bg-slate-300 border-4 border-white shadow-sm flex items-center justify-center"></div><span class="px-2.5 py-0.5 rounded-full text-[11px] font-black tracking-wider bg-slate-200 text-slate-600">活動結束</span></div>
-                  <div class="text-3xl font-black font-mono text-slate-400 mb-1 line-through decoration-slate-300">11.14</div>
-                  <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 新北市板橋區 (總部)</div>
-                  <div class="text-base font-black text-slate-600">生日慶祝大會</div>
+                <div>
+                  <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest block">COMPLETED ARCHIVE</span>
+                  <h3 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">115年度四大重點活動紀錄</h3>
                 </div>
               </div>
+              <span class="text-xs font-bold text-slate-600 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200 w-fit">手機可左右滑動檢視</span>
+            </div>
+
+            <!-- 四欄一致尺寸容器 (手機橫向滑動，桌機四欄並排) -->
+            <div class="flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto pb-4 custom-scrollbar snap-x snap-mandatory">
+              
+              <!-- 2026 活動 1：新年團團圓爐 -->
+              <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-400 text-white flex items-center justify-center text-xl shadow-sm">
+                      <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black tracking-wider">活動結束</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-slate-400 tracking-tight mb-2 line-through decoration-slate-300">02.16</div>
+                  <div class="text-xs font-bold text-slate-400 mb-3"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 新北市板橋區 (總部)</div>
+                  <h4 class="text-lg font-black text-slate-700 tracking-tight mb-2">新年團團圓爐</h4>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed">家族成員齊聚板橋總部，共度溫馨團圓除夕圍爐夜。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-slate-200/60 flex items-center justify-between text-xs font-black text-slate-400">
+                  <span>115年度春季</span>
+                  <i class="fa-solid fa-check-circle"></i>
+                </div>
+              </div>
+
+              <!-- 2026 活動 2：母親節慶祝大會 -->
+              <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-400 text-white flex items-center justify-center text-xl shadow-sm">
+                      <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black tracking-wider">活動結束</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-slate-400 tracking-tight mb-2 line-through decoration-slate-300">05.10</div>
+                  <div class="text-xs font-bold text-slate-400 mb-3"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 新北市板橋區 (總部)</div>
+                  <h4 class="text-lg font-black text-slate-700 tracking-tight mb-2">母親節慶祝大會</h4>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed">感謝母親一年來的辛勞付出，獻上溫馨祝福與聚餐。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-slate-200/60 flex items-center justify-between text-xs font-black text-slate-400">
+                  <span>115年度春季</span>
+                  <i class="fa-solid fa-check-circle"></i>
+                </div>
+              </div>
+
+              <!-- 2026 活動 3：中秋烤肉同樂晚會 -->
+              <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-400 text-white flex items-center justify-center text-xl shadow-sm">
+                      <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black tracking-wider">活動結束</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-slate-400 tracking-tight mb-2 line-through decoration-slate-300">09.25</div>
+                  <div class="text-xs font-bold text-slate-400 mb-3"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 桃園市平鎮區 (分部)</div>
+                  <h4 class="text-lg font-black text-slate-700 tracking-tight mb-2">中秋烤肉同樂晚會</h4>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed">月圓人團圓，於平鎮分部舉辦中秋烤肉饗宴與賞月。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-slate-200/60 flex items-center justify-between text-xs font-black text-slate-400">
+                  <span>115年度秋季</span>
+                  <i class="fa-solid fa-check-circle"></i>
+                </div>
+              </div>
+
+              <!-- 2026 活動 4：生日慶祝大會 -->
+              <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-400 text-white flex items-center justify-center text-xl shadow-sm">
+                      <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-black tracking-wider">活動結束</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-slate-400 tracking-tight mb-2 line-through decoration-slate-300">11.14</div>
+                  <div class="text-xs font-bold text-slate-400 mb-3"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> 新北市板橋區 (總部)</div>
+                  <h4 class="text-lg font-black text-slate-700 tracking-tight mb-2">生日慶祝大會</h4>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed">歡慶家族成員壽星生日，北桃中三區齊聚板橋同樂。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-slate-200/60 flex items-center justify-between text-xs font-black text-slate-400">
+                  <span>115年度冬季</span>
+                  <i class="fa-solid fa-check-circle"></i>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          <div id="panel2027" class="bg-white rounded-[32px] p-8 sm:p-12 border border-orange-100 shadow-xl flex flex-col items-center justify-center text-center relative overflow-hidden">
-            <div class="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-200/80 text-orange-600 flex items-center justify-center text-2xl mb-4 shadow-xs">
-              <i class="fa-solid fa-compass-drafting"></i>
+          <!-- 2027 年度面板 (統一卡片大小、帶有 ICON 圖示與完整時間地點) -->
+          <div id="panel2027" class="bg-white rounded-[32px] p-6 sm:p-12 border border-orange-100 shadow-xl relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-orange-100 gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-orange-600 text-white flex items-center justify-center text-lg shadow-md">
+                  <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest block">IN PREPARATION</span>
+                  <h3 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">116年度三大重點活動規劃</h3>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-orange-600 bg-orange-50 px-3.5 py-1.5 rounded-full border border-orange-200 w-fit">手機可左右滑動檢視</span>
             </div>
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-black tracking-widest uppercase mb-3">
-              <span class="w-2 h-2 rounded-full bg-orange-600 animate-pulse"></span>
-              IN PREPARATION
-            </span>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-2">2027 年度活動規劃圖</h3>
-            <p class="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed font-medium mb-6">
-              116年度三大重點活動：116/02/06 新年圍爐、116/05/09 母親節、116/09/15 中秋慶祝。
-            </p>
-            <div class="max-w-2xl w-full rounded-2xl overflow-hidden shadow-lg border border-orange-200/80">
-              <Image src="image_generation_content/7435824457166542752" alt="116年度橫式活動規劃圖" class="w-full h-auto object-cover" />
+
+            <!-- 三欄一致尺寸容器 -->
+            <div class="flex lg:grid lg:grid-cols-3 gap-5 overflow-x-auto pb-4 custom-scrollbar snap-x snap-mandatory">
+              
+              <!-- 2027 活動 1：新年圍爐 -->
+              <div class="w-[82vw] sm:w-[340px] lg:w-full shrink-0 snap-start bg-[#fffaf5] hover:bg-orange-50/50 rounded-[28px] p-6 border border-orange-200/80 shadow-md flex flex-col justify-between transition-all group">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-600 text-white flex items-center justify-center text-xl shadow-md">
+                      <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-black tracking-wider">籌備中</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-orange-600 tracking-tight mb-2">02.06</div>
+                  <div class="text-xs font-bold text-slate-500 mb-3"><i class="fa-solid fa-location-dot mr-1 text-orange-600"></i> 新北市板橋區 (總部)</div>
+                  <h4 class="text-lg font-black text-slate-900 tracking-tight mb-2">新年團團圓爐</h4>
+                  <p class="text-xs text-slate-600 font-medium leading-relaxed">迎接新春佳節，家族成員齊聚板橋總部共溫圍爐時光。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-orange-200/60 flex items-center justify-between text-xs font-black text-orange-600">
+                  <span>116年度春季</span>
+                  <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+              <!-- 2027 活動 2：母親節 -->
+              <div class="w-[82vw] sm:w-[340px] lg:w-full shrink-0 snap-start bg-[#fffaf5] hover:bg-orange-50/50 rounded-[28px] p-6 border border-orange-200/80 shadow-md flex flex-col justify-between transition-all group">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl shadow-md">
+                      <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-black tracking-wider">籌備中</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-rose-600 tracking-tight mb-2">05.09</div>
+                  <div class="text-xs font-bold text-slate-500 mb-3"><i class="fa-solid fa-location-dot mr-1 text-rose-600"></i> 新北市板橋區 (總部)</div>
+                  <h4 class="text-lg font-black text-slate-900 tracking-tight mb-2">母親節慶祝大會</h4>
+                  <p class="text-xs text-slate-600 font-medium leading-relaxed">感恩母親的辛勞付出，獻上最誠摯的祝福與溫馨慶祝。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-orange-200/60 flex items-center justify-between text-xs font-black text-rose-600">
+                  <span>116年度春季</span>
+                  <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+              <!-- 2027 活動 3：中秋慶祝 -->
+              <div class="w-[82vw] sm:w-[340px] lg:w-full shrink-0 snap-start bg-[#fffaf5] hover:bg-orange-50/50 rounded-[28px] p-6 border border-orange-200/80 shadow-md flex flex-col justify-between transition-all group">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-xl shadow-md">
+                      <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-black tracking-wider">籌備中</span>
+                  </div>
+                  <div class="text-3xl sm:text-4xl font-black font-mono text-amber-600 tracking-tight mb-2">09.15</div>
+                  <div class="text-xs font-bold text-slate-500 mb-3"><i class="fa-solid fa-location-dot mr-1 text-amber-600"></i> 桃園市平鎮區 (分部)</div>
+                  <h4 class="text-lg font-black text-slate-900 tracking-tight mb-2">中秋烤肉同樂晚會</h4>
+                  <p class="text-xs text-slate-600 font-medium leading-relaxed">月圓人團圓，於平鎮分部舉辦中秋烤肉饗宴與賞月同樂。</p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-orange-200/60 flex items-center justify-between text-xs font-black text-amber-600">
+                  <span>116年度秋季</span>
+                  <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -511,7 +643,7 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 w-full relative z-10 section-title-watermark">
           <div class="watermark-text">HIGHLIGHTS</div>
           <div class="relative z-10">
-            <span class="text-orange-600 font-black text-xs tracking-widest uppercase block mb-1">生活花絮</span>
+            <span class="text-orange-600 font-black text-xs tracking-widest uppercase block mb-1">活動花絮</span>
             <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight uppercase">HIGHLIGHTS</h2>
             <p class="text-xs sm:text-sm font-bold text-slate-500 tracking-wider mt-1 uppercase">花絮專區只會顯示最近一次活動</p>
           </div>
@@ -1654,7 +1786,8 @@
               </h3>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 sm:gap-5">
+            <!-- 改為橫向三欄並排 (grid-cols-1 md:grid-cols-3) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               <div class="bg-white rounded-[28px] p-6 sm:p-7 border border-orange-100 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-500 to-amber-600"></div>
                 <div>
