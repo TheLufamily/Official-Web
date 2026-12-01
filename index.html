@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>呂氏家庭生活資訊網</title>
+  <title>呂氏家庭生活資訊網 | 幸福連結・心輔園地</title>
 
   <!-- PWA Manifest 與 跨平台桌面/手機 App 安裝設定 -->
   <link rel="manifest" href="manifest.json">
@@ -20,6 +20,42 @@
   <meta name="msapplication-TileColor" content="#ea580c">
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#EFE8D8',
+            },
+            sage: {
+              50: '#F2F6F3',
+              100: '#E2ECE5',
+              200: '#C5D9CC',
+              500: '#6B8E78',
+              600: '#557561',
+              700: '#435C4C',
+            },
+            warmOrange: {
+              50: '#FFF6F0',
+              100: '#FFE8D9',
+              400: '#F29A63',
+              500: '#E67E45',
+              600: '#CC652E',
+            },
+            softBlue: {
+              50: '#F0F6FA',
+              100: '#DCE9F2',
+              500: '#6895B2',
+              600: '#507A96',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <style>
@@ -35,15 +71,18 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-.uniform-modal-container { 
+    
+    .uniform-modal-container { 
       width: 100%; 
-      max-width: 85rem; /* 將寬度上限從 68rem 擴大 */ 
-      height: 92vh;      /* 將高度比例從 86vh 提高 */
+      max-width: 85rem; 
+      height: 92vh; 
       height: 92dvh; 
-      max-height: 960px; /* 將最大高度限制從 850px 增加 */
+      max-height: 960px; 
       display: flex; 
       flex-direction: column; 
-    }.section-title-watermark { position: relative; overflow: hidden; }
+    }
+    
+    .section-title-watermark { position: relative; overflow: hidden; }
     .watermark-text { 
       position: absolute; 
       top: -12px; 
@@ -60,17 +99,31 @@
       font-style: italic; 
       line-height: 1;
     }
+
+    /* 心輔園地專屬樣式 */
+    #breathing-circle {
+      transition: transform 1s ease-in-out, background-color 1s ease-in-out, box-shadow 1s ease-in-out;
+    }
+    .healing-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(107, 142, 120, 0.2);
+      box-shadow: 0 10px 30px -10px rgba(85, 117, 97, 0.08);
+    }
   </style>
 </head>
 
 <body class="flex flex-col min-h-screen antialiased">
+
+  <!-- 全域提示訊息 Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[250] flex flex-col gap-2 pointer-events-none"></div>
   
-<!-- 導覽列 -->
+  <!-- 導覽列 -->
   <nav class="bg-white/95 backdrop-blur-md fixed top-0 left-0 right-0 z-40 w-full border-b border-orange-100/80 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between">
       
       <!-- 左側 Logo 與選單群組 -->
-      <div class="flex items-center gap-6 xl:gap-8">
+      <div class="flex items-center gap-5 xl:gap-7">
         <!-- 隊徽 Logo -->
         <a href="#home" class="shrink-0 flex items-center hover:opacity-85 transition-opacity">
           <img src="2025呂氏家庭新版隊徽-正式永久版.png" alt="呂氏家庭隊徽" class="h-10 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -78,7 +131,7 @@
         </a>
 
         <!-- 桌機版橫向選單 -->
-        <div class="hidden lg:flex items-center gap-5 xl:gap-7 font-black text-[13px] text-slate-900 tracking-wider">
+        <div class="hidden lg:flex items-center gap-4 xl:gap-6 font-black text-[13px] text-slate-900 tracking-wider">
           <a href="#calendar-section" class="hover:text-orange-600 transition-colors py-2">年度活動</a>
           <a href="#notice" class="hover:text-orange-600 transition-colors py-2">最新消息</a>
 
@@ -143,6 +196,12 @@
           <a href="#highlights-section" class="hover:text-orange-600 transition-colors py-2">活動花絮</a>
           <a href="#contact-branches-section" class="hover:text-orange-600 transition-colors py-2">聯絡據點</a>
 
+          <!-- 心輔園地專屬入口按鈕 -->
+          <button type="button" onclick="openCounselingModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sage-100/90 hover:bg-sage-600 text-sage-700 hover:text-white transition-all cursor-pointer border border-sage-200 shadow-2xs">
+            <i class="fa-solid fa-seedling text-sage-600 group-hover:text-white"></i>
+            <span>心輔園地</span>
+          </button>
+
           <!-- 組織與團隊 -->
           <div class="relative group py-2">
             <button type="button" class="inline-flex items-center gap-1.5 hover:text-orange-600 transition-colors cursor-pointer">
@@ -204,7 +263,7 @@
       </div>
 
       <!-- 右側群組 (即時時間看板 + App 安裝按鈕 + 最後更新時間) -->
-      <div class="hidden lg:flex items-center gap-3 shrink-0">
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
         <!-- 跨平台 App 安裝按鈕 -->
         <button type="button" id="installAppBtn" onclick="installPWAApp()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black shadow-xs transition-all cursor-pointer">
           <i class="fa-solid fa-download"></i>
@@ -212,11 +271,11 @@
         </button>
 
         <!-- 即時時間看板 -->
-        <div class="bg-white/90 backdrop-blur-md border border-orange-200/80 rounded-2xl px-3 py-1.5 shadow-xs flex items-center gap-2.5">
+        <div class="bg-white/90 backdrop-blur-md border border-orange-200/80 rounded-2xl px-3 py-1.5 shadow-xs flex items-center gap-2">
           <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100/80 text-orange-700 text-[9px] font-black tracking-widest uppercase">
             <i class="fa-solid fa-clock text-orange-600"></i>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
             <span id="navDateDisplay" class="text-[11px] font-bold text-slate-600 tracking-wide">載入中...</span>
             <span class="text-slate-300">|</span>
             <span id="navTimeDisplay" class="text-sm font-black text-orange-600 font-mono tracking-wider">00:00:00</span>
@@ -224,10 +283,10 @@
         </div>
 
         <!-- 網站最後更新時間標籤 -->
-        <div class="bg-white/90 backdrop-blur-md border border-orange-200/80 rounded-2xl px-3 py-1.5 shadow-xs flex items-center gap-2">
+        <div class="bg-white/90 backdrop-blur-md border border-orange-200/80 rounded-2xl px-2.5 py-1.5 shadow-xs flex items-center gap-1.5">
           <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100/80 text-orange-700 text-[9px] font-black tracking-widest uppercase">
             <i class="fa-solid fa-rotate text-orange-600"></i>
-            <span>最後更新</span>
+            <span>更新</span>
           </div>
           <span class="text-[11px] font-black text-slate-700 font-mono tracking-wide">2026.12.01</span>
         </div>
@@ -235,6 +294,9 @@
 
       <!-- 手機版漢堡按鈕 -->
       <div class="flex items-center lg:hidden ml-auto gap-2">
+        <button type="button" onclick="openCounselingModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sage-600 text-white text-xs font-black shadow-xs">
+          <i class="fa-solid fa-seedling"></i> <span>心輔</span>
+        </button>
         <button type="button" id="installAppBtnMobile" onclick="installPWAApp()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-black shadow-xs">
           <i class="fa-solid fa-download"></i> <span>安裝</span>
         </button>
@@ -253,6 +315,12 @@
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate text-orange-600"></i> 最後更新時間</span>
           <span class="font-mono">2026.12.01</span>
         </div>
+
+        <!-- 手機版心輔園地快捷入口 -->
+        <button type="button" onclick="toggleMobileMenu(); openCounselingModal()" class="py-3 px-3.5 rounded-xl flex items-center justify-between bg-sage-50 border border-sage-200 text-sage-700 font-black">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-seedling text-sage-600"></i> 呂氏家庭心輔園地（匿名自評）</span>
+          <i class="fa-solid fa-arrow-right text-xs text-sage-600"></i>
+        </button>
 
         <a href="#calendar-section" onclick="toggleMobileMenu()" class="group py-3 px-3 rounded-xl flex items-center justify-between text-slate-800 hover:bg-orange-50 hover:text-orange-600 transition-colors">
           <span class="font-bold">年度活動</span>
@@ -336,6 +404,48 @@
 
     </div>
   </header>
+
+  <!-- 關於我們 · 家族理念區塊 -->
+  <section id="about-philosophy-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
+    <div class="bg-white rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 border border-orange-100 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-6 -bottom-6 text-7xl sm:text-9xl font-black font-mono text-orange-600/[0.03] pointer-events-none select-none uppercase">
+        PHILOSOPHY
+      </div>
+
+      <div class="space-y-6 relative z-10">
+        <div class="space-y-3 pb-6 border-b border-orange-100">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-orange-600"></span>
+            <span class="text-xs font-black text-orange-600 tracking-widest uppercase">FAMILY SPIRIT & ORIGIN</span>
+          </div>
+          <h3 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+            從板橋開始，<span class="text-orange-600">凝聚家族</span>，為幸福而戰。
+          </h3>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-widest">凝聚家族情感・共創美好未來</p>
+        </div>
+
+        <div class="space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-black tracking-wider uppercase border border-orange-200">
+            成立初衷
+          </span>
+          <div class="space-y-3 text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
+            <p>「呂氏家庭生活資訊網」源自家族成員緊密相連的溫馨初衷，由呂佳寯與核心團隊領軍，以凝聚新北板橋總部、桃園平鎮與臺中分部為使命。我們跨越地域的限制，將彼此的情感與生活點滴緊密連結，共創屬於呂氏家庭的數位美好風格。</p>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-bold text-slate-500 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-orange-600"></i>
+            <span>總部據點：新北市板橋區</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-users text-orange-600"></i>
+            <span>北桃中三區共 17 位成員</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   
   <!-- 最新統計專區 -->
   <section id="stats-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full">
@@ -397,11 +507,36 @@
     </div>
   </section>
 
+  <!-- 心輔園地專屬入口橫幅卡片 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
+    <div class="rounded-[32px] bg-gradient-to-r from-sage-600 via-sage-700 to-softBlue-600 p-6 sm:p-10 text-white shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6 border border-sage-200/30">
+      <div class="absolute -right-8 -bottom-10 text-9xl text-white/10 pointer-events-none">
+        <i class="fa-solid fa-seedling"></i>
+      </div>
+      <div class="space-y-2.5 text-center lg:text-left max-w-2xl relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-xs font-black tracking-wider">
+          <i class="fa-solid fa-user-shield text-warmOrange-400"></i> 免登入・完全匿名・心靈港灣
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-black tracking-tight">呂氏家庭心輔園地｜給自己三分鐘靜下來</h3>
+        <p class="text-sage-100 text-xs sm:text-sm leading-relaxed font-medium">
+          提供「6 題匿名身心能量自評測驗」、「4-7-8 呼吸引導器」與「5-4-3-2-1 正念五感著陸練習」。無論分數高低，如需要進一步傾聽或聊聊，歡迎隨時找輔導員 <strong>呂佳寯</strong>。
+        </p>
+      </div>
+      <div class="shrink-0 relative z-10 w-full sm:w-auto">
+        <button type="button" onclick="openCounselingModal()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-warmOrange-500 hover:bg-warmOrange-600 text-white font-black text-sm sm:text-base shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>進入心輔園地</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- 主要內容區 -->
   <main class="py-6 sm:py-10 flex-grow w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-16 sm:space-y-24">
       
-<!-- 1. 年度活動執行表專區 (2026 與 2027 統一卡片尺寸與 ICON 設計) -->
+      <!-- 1. 年度活動執行表專區 (2026 與 2027 統一卡片尺寸與 ICON 設計) -->
       <section id="calendar-section" class="scroll-mt-24 pt-2">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 relative section-title-watermark gap-4">
           <div id="calendarWatermark" class="watermark-text text-3xl sm:text-7xl font-black text-slate-900/[0.04] pointer-events-none select-none absolute -top-4 left-0 uppercase tracking-widest z-0 transition-all duration-300">
@@ -440,10 +575,7 @@
               <span class="text-xs font-bold text-slate-600 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200 w-fit">手機可左右滑動檢視</span>
             </div>
 
-            <!-- 四欄一致尺寸容器 (手機橫向滑動，桌機四欄並排) -->
             <div class="flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto pb-4 custom-scrollbar snap-x snap-mandatory">
-              
-              <!-- 2026 活動 1：新年團團圓爐 -->
               <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -463,7 +595,6 @@
                 </div>
               </div>
 
-              <!-- 2026 活動 2：母親節慶祝大會 -->
               <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -483,7 +614,6 @@
                 </div>
               </div>
 
-              <!-- 2026 活動 3：中秋烤肉同樂晚會 -->
               <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -503,7 +633,6 @@
                 </div>
               </div>
 
-              <!-- 2026 活動 4：生日慶祝大會 -->
               <div class="w-[82vw] sm:w-[320px] lg:w-full shrink-0 snap-start bg-slate-50/70 rounded-[28px] p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between transition-all opacity-85 hover:opacity-100">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -522,7 +651,6 @@
                   <i class="fa-solid fa-check-circle"></i>
                 </div>
               </div>
-
             </div>
           </div>
 
@@ -541,10 +669,7 @@
               <span class="text-xs font-bold text-orange-600 bg-orange-50 px-3.5 py-1.5 rounded-full border border-orange-200 w-fit">手機可左右滑動檢視</span>
             </div>
 
-            <!-- 三欄一致尺寸容器 -->
             <div class="flex lg:grid lg:grid-cols-3 gap-5 overflow-x-auto pb-4 custom-scrollbar snap-x snap-mandatory">
-              
-              <!-- 2027 活動 1：新年圍爐 -->
               <div class="w-[82vw] sm:w-[340px] lg:w-full shrink-0 snap-start bg-[#fffaf5] hover:bg-orange-50/50 rounded-[28px] p-6 border border-orange-200/80 shadow-md flex flex-col justify-between transition-all group">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -564,7 +689,6 @@
                 </div>
               </div>
 
-              <!-- 2027 活動 2：母親節 -->
               <div class="w-[82vw] sm:w-[340px] lg:w-full shrink-0 snap-start bg-[#fffaf5] hover:bg-orange-50/50 rounded-[28px] p-6 border border-orange-200/80 shadow-md flex flex-col justify-between transition-all group">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -584,7 +708,6 @@
                 </div>
               </div>
 
-              <!-- 2027 活動 3：中秋慶祝 -->
               <div class="w-[82vw] sm:w-[340px] lg:w-full shrink-0 snap-start bg-[#fffaf5] hover:bg-orange-50/50 rounded-[28px] p-6 border border-orange-200/80 shadow-md flex flex-col justify-between transition-all group">
                 <div>
                   <div class="flex items-center justify-between mb-5">
@@ -603,7 +726,6 @@
                   <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
@@ -825,11 +947,18 @@
         <p class="text-[11px] font-bold text-slate-400 font-mono">系統作業版本：v2.6.0 (Build 2026.12.01)</p>
       </div>
       
-      <!-- 網頁底部點擊後台按鈕 -->
-      <button type="button" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-100 hover:bg-orange-600 text-orange-800 hover:text-white text-xs font-black transition-all cursor-pointer border border-orange-200 shadow-2xs">
-        <i class="fa-solid fa-lock"></i>
-        <span>管理員後台登入</span>
-      </button>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" onclick="openCounselingModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-600 text-sage-700 hover:text-white text-xs font-black transition-all cursor-pointer border border-sage-200 shadow-2xs">
+          <i class="fa-solid fa-seedling"></i>
+          <span>心輔園地</span>
+        </button>
+
+        <!-- 網頁底部點擊後台按鈕 -->
+        <button type="button" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-100 hover:bg-orange-600 text-orange-800 hover:text-white text-xs font-black transition-all cursor-pointer border border-orange-200 shadow-2xs">
+          <i class="fa-solid fa-lock"></i>
+          <span>管理員後台登入</span>
+        </button>
+      </div>
     </div>
   </footer>
                      
@@ -837,6 +966,368 @@
   <button type="button" id="scrollTopBtn" onclick="scrollToTop()" aria-label="回到頂部" class="fixed right-4 bottom-5 sm:right-6 sm:bottom-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-700 text-white shadow-2xl flex items-center justify-center text-base sm:text-lg hover:scale-110 transition-all duration-300 opacity-0 invisible cursor-pointer border-2 border-white">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
+
+  <!-- ========================================================================= -->
+  <!-- 呂氏家庭心輔園地 全幅互動 Modal (免登入・匿名自評・舒壓練習) -->
+  <!-- ========================================================================= -->
+  <div id="counselingGardenModal" class="fixed inset-0 z-[155] flex items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-md hidden" onclick="closeCounselingModal()">
+    <div class="bg-cream-50 text-slate-800 rounded-[28px] sm:rounded-[40px] shadow-2xl overflow-hidden relative uniform-modal-container border border-sage-200" onclick="event.stopPropagation()">
+      
+      <!-- 心輔園地頂部標頭列 -->
+      <div class="bg-sage-700 text-white px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between relative shrink-0 border-b border-sage-600">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-500 to-sage-600 text-white flex items-center justify-center text-lg shadow-md border border-white/20 shrink-0">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-sage-200 uppercase tracking-widest block">ANONYMOUS SELF-CHECK & CARE</span>
+              <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-bold">
+                <i class="fa-solid fa-user-shield"></i> 免登入・完全匿名
+              </span>
+            </div>
+            <h4 class="text-base sm:text-xl font-black tracking-wide">呂氏家庭心輔園地</h4>
+          </div>
+        </div>
+        <button type="button" onclick="closeCounselingModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- 心輔園地捲動主內容區 -->
+      <div id="counselingScrollBody" class="overflow-y-auto custom-scrollbar flex-grow bg-cream-50">
+        
+        <!-- 1. Hero 歡迎視覺區 + 暖心備註 -->
+        <section class="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-14 bg-gradient-to-b from-sage-50/90 via-cream-50 to-cream-50 border-b border-sage-200/50">
+          <div class="max-w-5xl mx-auto px-4 sm:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <!-- 左側主標語 -->
+              <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-bold mb-4">
+                  <i class="fa-solid fa-lock text-sage-600"></i>
+                  <span>尊重個人隱私・不留存任何姓名與測驗紀錄</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-800 leading-tight mb-4">
+                  給自己三分鐘靜下來，<br>
+                  <span class="text-sage-600">溫柔覺察此刻的身心狀態</span>
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                  無需登入、不需填寫姓名，所有測驗皆在您的裝置上即時運算完成。透過簡單的自我檢視與呼吸練習，陪自己走過忙碌與疲憊。
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+                  <button type="button" onclick="scrollCounselingTo('c-self-quiz')" class="px-5 py-3 rounded-2xl bg-warmOrange-500 hover:bg-warmOrange-600 text-white font-bold shadow-md transition flex items-center gap-2 text-sm cursor-pointer">
+                    <i class="fa-solid fa-heart-pulse"></i> 開始簡易身心測驗
+                  </button>
+                  <button type="button" onclick="scrollCounselingTo('c-relax-station')" class="px-5 py-3 rounded-2xl bg-white hover:bg-cream-100 text-sage-700 border border-sage-200 font-bold shadow-sm transition flex items-center gap-2 text-sm cursor-pointer">
+                    <i class="fa-solid fa-wind text-softBlue-500"></i> 進入舒壓呼吸練習
+                  </button>
+                </div>
+              </div>
+
+              <!-- 右側：醒目暖心備註卡片 -->
+              <div class="lg:col-span-5">
+                <div class="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-warmOrange-50 via-white to-sage-50 border-2 border-warmOrange-200/80 shadow-lg relative overflow-hidden">
+                  <div class="absolute -right-4 -bottom-4 text-6xl text-warmOrange-500/10 pointer-events-none">
+                    <i class="fa-solid fa-mug-hot"></i>
+                  </div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <div class="w-11 h-11 rounded-2xl bg-warmOrange-500 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
+                      <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-warmOrange-600">WARM REMINDER・暖心備註</span>
+                      <h3 class="text-base sm:text-lg font-black text-gray-800">你不需要一個人獨自承受</h3>
+                    </div>
+                  </div>
+                  <p class="text-gray-700 text-xs sm:text-sm leading-relaxed mb-4">
+                    測驗只是一個自我覺察的小工具。無論分數高低，只要心裡覺得卡卡的、有壓力，或單純想找個人說說話，
+                    <span class="font-bold text-warmOrange-600 underline decoration-warmOrange-300 decoration-2 underline-offset-4">如需要進一步傾聽、陪伴或聊聊，歡迎隨時找輔導員 呂佳寯</span>。
+                  </p>
+                  <div class="p-3.5 rounded-2xl bg-white/90 border border-warmOrange-200/70 space-y-2 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="text-gray-500 font-medium"><i class="fa-solid fa-user-tie mr-1.5 text-sage-600"></i>家庭輔導員</span>
+                      <span class="font-black text-gray-800">呂佳寯</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span class="text-gray-500 font-medium"><i class="fa-regular fa-envelope mr-1.5 text-warmOrange-500"></i>聯繫信箱</span>
+                      <a href="mailto:luteam.family@gmail.com" class="font-bold text-softBlue-600 hover:text-softBlue-500 underline break-all">
+                        luteam.family@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 簡易身心能量與壓力自評測驗 -->
+        <section id="c-self-quiz" class="py-10 sm:py-14 bg-cream-100/70 border-b border-sage-200/50">
+          <div class="max-w-4xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+              <span class="text-warmOrange-500 font-black text-xs tracking-wider uppercase">ANONYMOUS SELF-ASSESSMENT</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-gray-800 mt-1 mb-2">簡易身心能量與壓力自評測驗</h3>
+              <p class="text-gray-600 text-xs sm:text-sm">
+                請回想<strong>最近一週</strong>的真實感受，完成以下 6 題小測驗（不收集任何個人資料，關閉視窗即自動清除）。
+              </p>
+            </div>
+
+            <div class="healing-card rounded-3xl p-5 sm:p-8">
+              <div class="mb-6">
+                <div class="flex justify-between items-center text-xs font-bold text-sage-700 mb-2">
+                  <span>作答進度</span>
+                  <span id="quiz-progress-text">已完成 0 / 6 題</span>
+                </div>
+                <div class="w-full h-2.5 bg-sage-100 rounded-full overflow-hidden">
+                  <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sage-500 to-warmOrange-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <form id="self-quiz-form" onsubmit="calculateQuizResult(event)" class="space-y-6">
+                <div id="quiz-questions-container" class="space-y-5"></div>
+
+                <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <button type="button" onclick="resetQuiz()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i> 重新填寫
+                  </button>
+                  <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-black shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                    <i class="fa-solid fa-sparkles"></i> 查看我的身心解析與建議
+                  </button>
+                </div>
+              </form>
+
+              <!-- 測驗結果展示區 -->
+              <div id="quiz-result-box" class="hidden mt-8 pt-6 border-t-2 border-dashed border-sage-200">
+                <div class="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-sage-50 to-cream-50 border border-sage-200 shadow-inner">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center gap-3">
+                      <div id="result-icon-box" class="w-12 h-12 rounded-2xl bg-sage-600 text-white flex items-center justify-center text-2xl shadow">🌿</div>
+                      <div>
+                        <span id="result-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-sage-200 text-sage-800 mb-1">身心狀態解析</span>
+                        <h4 id="result-title" class="text-lg sm:text-xl font-black text-gray-800">平穩舒適的綠意狀態</h4>
+                      </div>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-2xl border border-sage-200 text-center sm:text-right shrink-0">
+                      <span class="text-[11px] text-gray-500 block">自評壓力指數</span>
+                      <span id="result-score-display" class="text-xl font-black text-sage-700">6 / 24 分</span>
+                    </div>
+                  </div>
+
+                  <p id="result-description" class="text-gray-700 text-xs sm:text-sm leading-relaxed mb-4"></p>
+
+                  <div class="p-4 rounded-2xl bg-white border border-sage-200/70 mb-5">
+                    <h5 class="text-xs sm:text-sm font-black text-sage-700 mb-2 flex items-center gap-1.5">
+                      <i class="fa-solid fa-lightbulb text-warmOrange-500"></i> 給此刻的你的暖心小建議：
+                    </h5>
+                    <ul id="result-tips-list" class="space-y-1.5 text-xs sm:text-sm text-gray-600 list-disc list-inside"></ul>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-warmOrange-50 border border-warmOrange-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-heart text-warmOrange-500 text-lg mt-0.5 shrink-0"></i>
+                      <div class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                        <p class="font-bold text-warmOrange-600 mb-0.5">貼心備註：我們一直都在你身邊</p>
+                        <p>無論測驗結果如何，<strong>如需要進一步傾聽、陪伴或聊聊，歡迎隨時找輔導員 呂佳寯</strong>。</p>
+                      </div>
+                    </div>
+                    <a href="mailto:luteam.family@gmail.com?subject=【呂氏家庭心輔園地】想找輔導員聊聊" class="px-4 py-2.5 rounded-xl bg-warmOrange-500 hover:bg-warmOrange-600 text-white text-xs font-black shadow-sm transition shrink-0 flex items-center gap-1.5">
+                      <i class="fa-regular fa-paper-plane"></i> 寫信給輔導員
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 心靈舒壓小站 -->
+        <section id="c-relax-station" class="py-10 sm:py-14 bg-cream-50">
+          <div class="max-w-5xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+              <span class="text-softBlue-600 font-black text-xs tracking-wider uppercase">MINDFULNESS & RELAXATION</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-gray-800 mt-1 mb-2">心靈舒壓小站</h3>
+              <p class="text-gray-600 text-xs sm:text-sm">當感到緊繃、煩躁或思緒混亂時，跟著節奏呼吸，把注意力溫柔地帶回當下。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- 工具一：4-7-8 呼吸引導器 -->
+              <div class="healing-card rounded-3xl p-6 flex flex-col items-center justify-between text-center">
+                <div class="w-full">
+                  <span class="inline-block px-3 py-1 rounded-full bg-softBlue-100 text-softBlue-600 text-xs font-bold mb-2">神經系統鎮靜法</span>
+                  <h4 class="text-lg font-black text-gray-800">4-7-8 呼吸引導器</h4>
+                  <p class="text-xs text-gray-500 mt-1">吸氣 4 秒 ➔ 屏息 7 秒 ➔ 緩慢吐氣 8 秒</p>
+                </div>
+
+                <div class="relative w-52 h-52 my-6 flex items-center justify-center">
+                  <div class="absolute inset-0 rounded-full border-2 border-dashed border-softBlue-200"></div>
+                  <div class="absolute inset-5 rounded-full border border-sage-200/70"></div>
+                  <div id="breathing-circle" class="w-28 h-28 rounded-full bg-gradient-to-br from-softBlue-500 to-sage-500 text-white flex flex-col items-center justify-center shadow-xl z-10">
+                    <span id="breath-phase" class="text-base sm:text-lg font-black tracking-wider">準備開始</span>
+                    <span id="breath-timer" class="text-2xl font-mono font-bold mt-1">--</span>
+                  </div>
+                </div>
+
+                <div class="w-full space-y-3">
+                  <p id="breath-guide-text" class="text-xs sm:text-sm text-gray-600 min-h-[20px]">點擊下方按鈕，跟隨圓圈大小變化調整呼吸</p>
+                  <div class="flex justify-center gap-3">
+                    <button type="button" id="breath-start-btn" onclick="toggleBreathing()" class="px-5 py-2.5 rounded-2xl bg-softBlue-600 hover:bg-softBlue-500 text-white font-bold shadow transition flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+                      <i class="fa-solid fa-play"></i> 開始練習
+                    </button>
+                    <button type="button" onclick="resetBreathing()" class="px-4 py-2.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+                      重置
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 工具二：正念五感著陸練習 -->
+              <div class="healing-card rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">焦慮緩解著陸術</span>
+                    <button type="button" onclick="resetGrounding()" class="text-xs text-sage-600 hover:underline flex items-center gap-1 cursor-pointer">
+                      <i class="fa-solid fa-rotate-right"></i> 清除勾選
+                    </button>
+                  </div>
+                  <h4 class="text-lg font-black text-gray-800">正念五感著陸練習 (5-4-3-2-1)</h4>
+                  <p class="text-xs text-gray-500 mt-1 mb-4">環顧四周，依序找出並勾選以下五種感官體驗：</p>
+
+                  <div class="space-y-2.5" id="grounding-list">
+                    <label class="flex items-start gap-3 p-3 rounded-2xl bg-white border border-gray-200/80 hover:border-sage-400 cursor-pointer transition select-none">
+                      <input type="checkbox" onchange="updateGroundingProgress()" class="grounding-cb mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                      <div>
+                        <span class="font-bold text-sage-700 text-xs sm:text-sm">5 件「看得到」的事物</span>
+                        <p class="text-[11px] text-gray-500 mt-0.5">觀察周遭環境的顏色、光影或桌上的小物。</p>
+                      </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-2xl bg-white border border-gray-200/80 hover:border-sage-400 cursor-pointer transition select-none">
+                      <input type="checkbox" onchange="updateGroundingProgress()" class="grounding-cb mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                      <div>
+                        <span class="font-bold text-sage-700 text-xs sm:text-sm">4 種「摸得到」的觸感</span>
+                        <p class="text-[11px] text-gray-500 mt-0.5">感受雙腳踩在地板的踏實感、衣物布料或杯子溫度。</p>
+                      </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-2xl bg-white border border-gray-200/80 hover:border-sage-400 cursor-pointer transition select-none">
+                      <input type="checkbox" onchange="updateGroundingProgress()" class="grounding-cb mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                      <div>
+                        <span class="font-bold text-sage-700 text-xs sm:text-sm">3 種「聽得到」的聲音</span>
+                        <p class="text-[11px] text-gray-500 mt-0.5">細聽環境中的冷氣運轉聲、微風或自己的呼吸聲。</p>
+                      </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-2xl bg-white border border-gray-200/80 hover:border-sage-400 cursor-pointer transition select-none">
+                      <input type="checkbox" onchange="updateGroundingProgress()" class="grounding-cb mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                      <div>
+                        <span class="font-bold text-sage-700 text-xs sm:text-sm">2 種「聞得到」的氣味</span>
+                        <p class="text-[11px] text-gray-500 mt-0.5">深吸一口氣，辨識空氣中的茶香或清新氣息。</p>
+                      </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-2xl bg-white border border-gray-200/80 hover:border-sage-400 cursor-pointer transition select-none">
+                      <input type="checkbox" onchange="updateGroundingProgress()" class="grounding-cb mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                      <div>
+                        <span class="font-bold text-sage-700 text-xs sm:text-sm">1 件「肯定自己」的優點</span>
+                        <p class="text-[11px] text-gray-500 mt-0.5">在心裡對自己說：「我已經盡力了，現在我很安全。」</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-gray-100">
+                  <div class="flex justify-between text-xs font-bold text-gray-600 mb-1.5">
+                    <span>著陸完成度</span>
+                    <span id="grounding-status-text">0 / 5 項完成</span>
+                  </div>
+                  <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div id="grounding-progress-bar" class="h-full bg-sage-500 transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 專業心輔資源與專線 -->
+        <section class="py-10 sm:py-12 bg-sage-50/70 border-t border-sage-200/50">
+          <div class="max-w-5xl mx-auto px-4 sm:px-8 space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+              <span class="text-warmOrange-500 font-black text-xs tracking-wider uppercase">SUPPORT & HOTLINES</span>
+              <h3 class="text-2xl font-black text-gray-800 mt-1">心輔支持與關懷專線</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="healing-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-warmOrange-500">衛福部 24 小時免付費</span>
+                  <h4 class="text-base font-black text-gray-800 mt-1">1925 安心專線</h4>
+                  <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">24小時全年無休心理諮詢與情緒支持。</p>
+                </div>
+                <a href="tel:1925" class="mt-4 w-full py-2 rounded-xl bg-warmOrange-50 hover:bg-warmOrange-100 text-warmOrange-600 font-bold text-xs text-center transition block">
+                  <i class="fa-solid fa-phone mr-1"></i>撥打 1925
+                </a>
+              </div>
+
+              <div class="healing-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-softBlue-600">24 小時協談專線</span>
+                  <h4 class="text-base font-black text-gray-800 mt-1">1995 生命線協談</h4>
+                  <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">專業傾聽、心理支持與關懷陪伴。</p>
+                </div>
+                <a href="tel:1995" class="mt-4 w-full py-2 rounded-xl bg-softBlue-50 hover:bg-softBlue-100 text-softBlue-600 font-bold text-xs text-center transition block">
+                  <i class="fa-solid fa-phone mr-1"></i>撥打 1995
+                </a>
+              </div>
+
+              <div class="healing-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-sage-600">輔導與家庭關係諮詢</span>
+                  <h4 class="text-base font-black text-gray-800 mt-1">1980 張老師專線</h4>
+                  <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">協助親子溝通、家庭與情緒困擾輔導。</p>
+                </div>
+                <a href="tel:1980" class="mt-4 w-full py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-bold text-xs text-center transition block">
+                  <i class="fa-solid fa-phone mr-1"></i>撥打 1980
+                </a>
+              </div>
+
+              <div class="healing-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-purple-600">24 小時婦幼保護</span>
+                  <h4 class="text-base font-black text-gray-800 mt-1">113 保護專線</h4>
+                  <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">提供家庭與人身安全保護諮詢。</p>
+                </div>
+                <a href="tel:113" class="mt-4 w-full py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs text-center transition block">
+                  <i class="fa-solid fa-phone mr-1"></i>撥打 113
+                </a>
+              </div>
+            </div>
+
+            <!-- 輔導員聯繫橫幅 -->
+            <div class="rounded-3xl bg-gradient-to-r from-sage-600 via-sage-700 to-softBlue-600 p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+              <div class="text-center md:text-left">
+                <h4 class="text-xl font-black mb-1">歡迎找輔導員 呂佳寯 聊聊</h4>
+                <p class="text-sage-100 text-xs sm:text-sm">如需要進一步傾聽、陪伴或聊聊，隨時歡迎來信，我們樂意陪伴你。</p>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2.5 shrink-0">
+                <a href="mailto:luteam.family@gmail.com?subject=【呂氏家庭心輔園地】想找輔導員呂佳寯聊聊" class="px-5 py-2.5 rounded-xl bg-warmOrange-500 hover:bg-warmOrange-600 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                  <i class="fa-regular fa-envelope"></i> luteam.family@gmail.com
+                </a>
+                <button type="button" onclick="copyCounselorEmail()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-regular fa-copy"></i> 複製信箱
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 底部關閉列 -->
+      <div class="p-4 sm:px-8 bg-white border-t border-sage-200 shrink-0 flex items-center justify-between gap-3">
+        <span class="text-xs font-bold text-sage-700"><i class="fa-solid fa-shield-heart mr-1"></i> 完全匿名・無紀錄留存</span>
+        <button type="button" onclick="closeCounselingModal()" class="px-6 py-2.5 rounded-2xl bg-sage-700 hover:bg-sage-800 text-white font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+          返回呂氏家庭主頁
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- 獨立專區檢視 Modal -->
   <div id="independentPageModal" class="fixed inset-0 z-[150] flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-md hidden" onclick="closeIndependentPage()">
@@ -950,7 +1441,7 @@
     </div>
   </div>
 
-  <!-- 精美深色管理員登入驗證彈窗 Modal (無自動填入) -->
+  <!-- 精美深色管理員登入驗證彈窗 Modal -->
   <div id="adminLoginModal" class="fixed inset-0 z-[190] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden" onclick="closeAdminLoginModal()">
     <div class="bg-[#1e1b18] text-slate-100 w-full max-w-md rounded-[32px] p-6 sm:p-8 shadow-2xl border border-orange-500/30 relative overflow-hidden" onclick="event.stopPropagation()">
       <div class="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl pointer-events-none"></div>
@@ -1016,7 +1507,7 @@
     </div>
   </div>
 
-  <!-- 精美深色後台管理控制台 Modal (含附件上傳、語音播報與作業版本) -->
+  <!-- 精美深色後台管理控制台 Modal -->
   <div id="adminPanelModal" class="fixed inset-0 z-[195] flex items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-md hidden" onclick="logoutAdminPanel()">
     <div class="bg-[#1e1b18] text-slate-100 rounded-[28px] sm:rounded-[36px] shadow-2xl overflow-hidden relative uniform-modal-container border border-orange-500/30" onclick="event.stopPropagation()">
       <div class="bg-black/80 backdrop-blur-md text-white px-5 sm:px-8 py-4 sm:py-6 flex items-center justify-between relative shrink-0 border-b border-white/10">
@@ -1037,7 +1528,6 @@
             管制官：RobinLu (呂佳寯)
           </div>
 
-          <!-- 語音播報開關 -->
           <button type="button" id="adminVoiceToggleBtn" onclick="toggleAdminVoice()" class="px-3 py-1.5 rounded-full bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 text-xs font-black transition-all cursor-pointer flex items-center gap-1.5">
             <i id="adminVoiceIcon" class="fa-solid fa-volume-high"></i>
             <span id="adminVoiceLabel">語音開啟</span>
@@ -1050,7 +1540,6 @@
       </div>
 
       <div class="p-5 sm:p-8 overflow-y-auto custom-scrollbar space-y-6 bg-[#161412] flex-grow">
-        <!-- 頂部資訊與發布表單 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-[#1e1b18] rounded-3xl p-5 sm:p-6 border border-white/10 shadow-sm space-y-4 flex flex-col justify-between">
             <div>
@@ -1107,7 +1596,6 @@
           </div>
         </div>
 
-        <!-- 發布新消息隱藏表單區塊 (含檔案/圖片附件上傳) -->
         <div id="adminNewNoticeFormArea" class="hidden bg-[#1e1b18] rounded-3xl p-6 border border-orange-500/40 shadow-xl space-y-4">
           <div class="flex items-center justify-between border-b border-white/10 pb-3">
             <h5 class="text-base font-black text-white flex items-center gap-2">
@@ -1143,7 +1631,6 @@
             </div>
           </div>
 
-          <!-- 新增：附件與圖片上傳區塊 -->
           <div>
             <label class="block text-xs font-black text-orange-400 mb-1"><i class="fa-solid fa-paperclip mr-1"></i> 新增附件與圖片檔 / PDF (可多選)</label>
             <input type="file" id="adminNoticeFilesInput" multiple class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-orange-600 file:text-white hover:file:bg-orange-700 cursor-pointer">
@@ -1158,7 +1645,6 @@
           </div>
         </div>
 
-        <!-- 現有消息列表管理 -->
         <div class="bg-[#1e1b18] rounded-3xl p-5 sm:p-6 border border-white/10 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
             <h5 class="text-base font-black text-white flex items-center gap-2">
@@ -1481,10 +1967,10 @@
         files: []
       },
       "default_3": {
-        title: "呂氏家庭生活資訊網新增三大互動專區功能",
+        title: "呂氏家庭生活資訊網正式整合「心輔園地」匿名自評互動功能",
         tag: "最新消息",
-        date: "2026-11-28",
-        content: "為了讓家族聯絡更便利，網站已正式上線多項互動功能，歡迎點擊上方選單體驗使用。",
+        date: "2026-12-01",
+        content: "為了照顧每位家族成員的身心健康，網站已正式整合「呂氏家庭心輔園地」，提供免登入匿名身心測驗與 4-7-8 呼吸放鬆練習，歡迎點擊上方選單體驗使用。",
         link: "",
         linkName: "",
         files: []
@@ -1646,7 +2132,9 @@
       document.getElementById('noticeDetailModal').classList.add('hidden');
     }
 
+    // ==========================================
     // 獨立專區 Modal 內容邏輯
+    // ==========================================
     function openIndependentPage(type, subType = '', page = 1) {
       const modal = document.getElementById('independentPageModal');
       const titleEl = document.getElementById('indModalTitle');
@@ -1657,6 +2145,54 @@
       bodyEl.innerHTML = '';
       paginationEl.innerHTML = '';
       bodyEl.scrollTop = 0;
+
+      const branchExtraHtml = `
+        <div class="space-y-5 mt-6 pt-6 border-t border-slate-100">
+          <div class="bg-[#fffaf5] rounded-2xl p-5 sm:p-6 border border-orange-100">
+            <div class="flex items-center gap-2 mb-2.5">
+              <div class="w-7 h-7 rounded-lg bg-orange-600 text-white flex items-center justify-center text-xs">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <h4 class="text-sm font-black text-slate-900 tracking-wider uppercase">據點概況與家族連結</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+              此據點為呂氏家族成員的重要生活圈，雖無設立實體辦公空間，但作為北桃中三區日常聯繫與節慶聚會的核心樞紐，凝聚著在地成員的緊密情感。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/70 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-people-group"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-900">在地成員聚集</div>
+                <div class="text-[11px] font-medium text-slate-500 mt-0.5">家族核心生活圈</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/70 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-calendar-day"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-900">年度聚會基地</div>
+                <div class="text-[11px] font-medium text-slate-500 mt-0.5">節慶團圓與活動舉辦</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/70 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-wifi"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-900">數位即時連線</div>
+                <div class="text-[11px] font-medium text-slate-500 mt-0.5">北桃中跨區零距離</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
 
       const pageSize = 10;
       if (type === 'notice') {
@@ -1711,6 +2247,7 @@
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                   <span>據點位置</span><span class="text-orange-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> 板橋區</span>
                 </div>
+                ${branchExtraHtml}
               </div>
             </div>
           `;
@@ -1727,6 +2264,7 @@
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                   <span>據點位置</span><span class="text-rose-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> 平鎮區</span>
                 </div>
+                ${branchExtraHtml}
               </div>
             </div>
           `;
@@ -1743,6 +2281,7 @@
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                   <span>據點位置</span><span class="text-indigo-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> 中區、北區</span>
                 </div>
+                ${branchExtraHtml}
               </div>
             </div>
           `;
@@ -1786,7 +2325,6 @@
               </h3>
             </div>
 
-            <!-- 改為橫向三欄並排 (grid-cols-1 md:grid-cols-3) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               <div class="bg-white rounded-[28px] p-6 sm:p-7 border border-orange-100 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-orange-300 transition-all">
                 <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-500 to-amber-600"></div>
@@ -1849,7 +2387,7 @@
                 <i class="fa-solid fa-arrows-left-right text-orange-500"></i> 提示：左右滑動檢視營運團隊成員
               </div>
 
-              <div id="teamContainer" class="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible pb-2 md:pb-0 no-scrollbar snap-x snap-mandatory" onscroll="updateTeamProgress()">
+              <div id="teamContainer" class="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible pb-2 md:pb-0 no-scrollbar snap-x snap-mandatory">
                 <div class="w-[58vw] sm:w-[200px] md:w-auto shrink-0 snap-start bg-white rounded-xl p-3 border border-slate-200/85 shadow-2xs flex flex-col justify-between group hover:border-orange-300 transition-all">
                   <div>
                     <div class="bg-slate-100 rounded-lg p-1 mb-2.5 overflow-hidden border border-slate-200/50">
@@ -1933,7 +2471,333 @@
     function closeIndependentPage() { document.getElementById('independentPageModal').classList.add('hidden'); }
 
     // ==========================================
-    // 後台語音播報與管理員驗證機制 (無自動帶入防冒用)
+    // 呂氏家庭心輔園地 Modal 控制與互動邏輯
+    // ==========================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        question: "1. 最近一週，你的睡眠品質與精神恢復狀況如何？",
+        options: [
+          { text: "睡得安穩，醒來精神不錯", score: 1 },
+          { text: "偶爾有點難入睡或淺眠，但還算可以", score: 2 },
+          { text: "經常睡不好、半夜容易醒來或覺得沒睡飽", score: 3 },
+          { text: "嚴重失眠或睡再多都覺得非常疲憊", score: 4 }
+        ]
+      },
+      {
+        id: 2,
+        question: "2. 最近一週，你感到「心情緊繃、煩躁或容易焦慮」的頻率？",
+        options: [
+          { text: "幾乎沒有，心情大多平靜放鬆", score: 1 },
+          { text: "偶爾遇到事情時會緊張一下，很快能平復", score: 2 },
+          { text: "常常覺得心頭緊緊的，容易為小事煩躁", score: 3 },
+          { text: "幾乎每天都處於高度焦慮或快喘不過氣的狀態", score: 4 }
+        ]
+      },
+      {
+        id: 3,
+        question: "3. 面對日常的工作、課業或家務時，你的專注力與動力如何？",
+        options: [
+          { text: "能按部就班完成，對生活保有興趣", score: 1 },
+          { text: "偶爾會覺得提不起勁，但稍微休息就能恢復", score: 2 },
+          { text: "經常覺得腦袋轉不動、難以專心或拖延", score: 3 },
+          { text: "對原本喜歡的事情也完全失去興趣與動力", score: 4 }
+        ]
+      },
+      {
+        id: 4,
+        question: "4. 最近一週，你的身體是否出現緊繃或疲勞訊號（如肩頸僵硬、頭痛、腸胃不適）？",
+        options: [
+          { text: "身體感覺輕鬆舒暢，沒有明顯不適", score: 1 },
+          { text: "偶爾有點肩頸痠痛，伸展一下就好多了", score: 2 },
+          { text: "經常覺得身體沉重、肩頸僵硬或容易疲倦", score: 3 },
+          { text: "身體明顯抗議，經常出現壓力引起的各種不適", score: 4 }
+        ]
+      },
+      {
+        id: 5,
+        question: "5. 當遇到壓力或低潮時，你覺得自己能否找到出口或感到被支持？",
+        options: [
+          { text: "能順利自我調適，也知道身邊有家人可以依靠", score: 1 },
+          { text: "大多時候可以自己消化，偶爾想找人聊聊", score: 2 },
+          { text: "習慣把心事悶在心裡，不太知道怎麼開口", score: 3 },
+          { text: "覺得孤單無助，彷彿沒有人能理解自己的處境", score: 4 }
+        ]
+      },
+      {
+        id: 6,
+        question: "6. 整體而言，你給自己「此刻的身心電量」打幾分？",
+        options: [
+          { text: "電量充足（80% 以上），狀態穩定", score: 1 },
+          { text: "電量尚可（60%～79%），穩穩運作中", score: 2 },
+          { text: "電量偏低（35%～59%），進入省電模式", score: 3 },
+          { text: "電量告急（35% 以下），急需充電與休息", score: 4 }
+        ]
+      }
+    ];
+
+    function openCounselingModal() {
+      const modal = document.getElementById('counselingGardenModal');
+      const scrollBody = document.getElementById('counselingScrollBody');
+      if (scrollBody) scrollBody.scrollTop = 0;
+      modal.classList.remove('hidden');
+    }
+
+    function closeCounselingModal() {
+      resetBreathing();
+      document.getElementById('counselingGardenModal').classList.add('hidden');
+    }
+
+    function scrollCounselingTo(targetId) {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderQuizQuestions() {
+      const container = document.getElementById("quiz-questions-container");
+      if (!container) return;
+      container.innerHTML = QUIZ_QUESTIONS.map(q => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-cream-50/90 border border-sage-200/70">
+          <p class="font-bold text-gray-800 text-sm sm:text-base mb-3">${q.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt) => `
+              <label class="quiz-option-label flex items-center gap-2.5 p-3 rounded-xl bg-white border border-gray-200 hover:border-sage-400 cursor-pointer transition select-none">
+                <input type="radio" name="q_${q.id}" value="${opt.score}" onchange="updateQuizProgress()" class="w-4 h-4 text-sage-600 focus:ring-sage-500 accent-sage-600">
+                <span class="text-xs sm:text-sm text-gray-700 leading-snug">${opt.text}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateQuizProgress() {
+      const total = QUIZ_QUESTIONS.length;
+      let answered = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (document.querySelector(`input[name="q_${q.id}"]:checked`)) {
+          answered++;
+        }
+      });
+      const percent = Math.round((answered / total) * 100);
+      document.getElementById("quiz-progress-bar").style.width = `${percent}%`;
+      document.getElementById("quiz-progress-text").textContent = `已完成 ${answered} / ${total} 題`;
+    }
+
+    function calculateQuizResult(e) {
+      e.preventDefault();
+      let totalScore = 0;
+      let unanswered = [];
+
+      QUIZ_QUESTIONS.forEach(q => {
+        const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (!selected) {
+          unanswered.push(q.id);
+        } else {
+          totalScore += parseInt(selected.value, 10);
+        }
+      });
+
+      if (unanswered.length > 0) {
+        showToast(`還有第 ${unanswered.join("、")} 題尚未選擇喔！`, "warn");
+        return;
+      }
+
+      let result = {};
+      if (totalScore <= 10) {
+        result = {
+          icon: "☀️",
+          badge: "狀態良好・陽光微風",
+          title: "你的身心能量平穩充沛",
+          desc: "目前的你保持著不錯的生活節奏與情緒彈性，即使遇到小插曲也能溫柔接住自己。請繼續維持這份好狀態，也別忘了適時給自己一點小獎勵！",
+          tips: [
+            "維持規律的作息與適度運動，延續這份穩定的能量。",
+            "每天睡前花 1 分鐘感謝一件今天發生的小確幸。",
+            "若有多餘的心力，也可以給身邊的家人一個溫暖的微笑或擁抱。"
+          ]
+        };
+      } else if (totalScore <= 16) {
+        result = {
+          icon: "🌤️",
+          badge: "輕度緊繃・雲朵飄過",
+          title: "你最近有點忙碌，需要一點喘息空間",
+          desc: "你的身心正在承受一些日常累積的小壓力，雖然還能應付，但電量已經悄悄下降囉！這是一個溫柔的提醒：該放慢腳步、好好照顧自己了。",
+          tips: [
+            "往下滑動試試「4-7-8 呼吸引導器」，花 2 分鐘讓緊繃的神經放鬆下來。",
+            "今晚試著提早 30 分鐘放下手機，泡杯熱茶或聽首輕音樂。",
+            "如果心裡有些瑣事想找人吐吐苦水，歡迎隨時找輔導員 呂佳寯 聊聊。"
+          ]
+        };
+      } else {
+        result = {
+          icon: "🫂",
+          badge: "壓力偏高・需要抱抱與充電",
+          title: "辛苦你了，你已經扛起太多重量",
+          desc: "最近的你一定承受了不少壓力與疲憊，無論是身體還是心情都發出了「需要休息」的訊號。請記住，感到脆弱或疲累並不是你的錯，你不需要一個人硬撐。",
+          tips: [
+            "允許自己暫時放下完美主義，今天只完成「最必要」的一件事就好。",
+            "透過下方的「5-4-3-2-1 正念五感練習」，把焦慮的思緒帶回安全的當下。",
+            "強烈鼓勵你找信任的人說說話——歡迎隨時聯繫輔導員 呂佳寯，讓我們陪你一起分擔。"
+          ]
+        };
+      }
+
+      document.getElementById("result-icon-box").textContent = result.icon;
+      document.getElementById("result-badge").textContent = result.badge;
+      document.getElementById("result-title").textContent = result.title;
+      document.getElementById("result-score-display").textContent = `${totalScore} / 24 分`;
+      document.getElementById("result-description").textContent = result.desc;
+      document.getElementById("result-tips-list").innerHTML = result.tips.map(t => `<li>${t}</li>`).join("");
+
+      const resultBox = document.getElementById("quiz-result-box");
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast("已完成匿名自評，請查看下方的暖心解析 🌿");
+    }
+
+    function resetQuiz() {
+      document.getElementById("self-quiz-form").reset();
+      updateQuizProgress();
+      document.getElementById("quiz-result-box").classList.add("hidden");
+      showToast("已清除作答紀錄，可重新開始測驗", "info");
+    }
+
+    // 4-7-8 呼吸引導器
+    let breathingInterval = null;
+    let isBreathing = false;
+
+    function toggleBreathing() {
+      if (isBreathing) {
+        resetBreathing();
+      } else {
+        startBreathing();
+      }
+    }
+
+    function startBreathing() {
+      isBreathing = true;
+      const btn = document.getElementById("breath-start-btn");
+      btn.innerHTML = `<i class="fa-solid fa-stop"></i> 停止練習`;
+      btn.classList.replace("bg-softBlue-600", "bg-warmOrange-500");
+
+      const circle = document.getElementById("breathing-circle");
+      const phaseEl = document.getElementById("breath-phase");
+      const timerEl = document.getElementById("breath-timer");
+      const guideEl = document.getElementById("breath-guide-text");
+
+      const phases = [
+        { name: "鼻吸氣", duration: 4, scale: "scale(1.42)", color: "#6895B2", guide: "用鼻子緩慢且深深地吸氣，感受腹部隆起..." },
+        { name: "屏住呼吸", duration: 7, scale: "scale(1.42)", color: "#6B8E78", guide: "輕輕屏住氣息，讓氧氣滋養全身細胞..." },
+        { name: "嘴吐氣", duration: 8, scale: "scale(0.95)", color: "#E67E45", guide: "用嘴巴緩慢吐氣，想像把所有壓力都吹走..." }
+      ];
+
+      let phaseIdx = 0;
+      let secondsLeft = phases[0].duration;
+
+      function applyPhase() {
+        const p = phases[phaseIdx];
+        phaseEl.textContent = p.name;
+        timerEl.textContent = `${secondsLeft}s`;
+        guideEl.textContent = p.guide;
+        circle.style.transform = p.scale;
+        circle.style.background = p.color;
+        circle.style.transitionDuration = `${p.duration === 7 ? 0.5 : p.duration}s`;
+      }
+
+      applyPhase();
+
+      breathingInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          phaseIdx = (phaseIdx + 1) % phases.length;
+          secondsLeft = phases[phaseIdx].duration;
+          applyPhase();
+        } else {
+          timerEl.textContent = `${secondsLeft}s`;
+        }
+      }, 1000);
+    }
+
+    function resetBreathing() {
+      isBreathing = false;
+      clearInterval(breathingInterval);
+      const btn = document.getElementById("breath-start-btn");
+      if (btn) {
+        btn.innerHTML = `<i class="fa-solid fa-play"></i> 開始練習`;
+        btn.classList.replace("bg-warmOrange-500", "bg-softBlue-600");
+      }
+      const circle = document.getElementById("breathing-circle");
+      if (circle) {
+        circle.style.transitionDuration = "0.5s";
+        circle.style.transform = "scale(1)";
+        circle.style.background = "";
+      }
+      const phaseEl = document.getElementById("breath-phase");
+      const timerEl = document.getElementById("breath-timer");
+      const guideEl = document.getElementById("breath-guide-text");
+      if (phaseEl) phaseEl.textContent = "準備開始";
+      if (timerEl) timerEl.textContent = "--";
+      if (guideEl) guideEl.textContent = "點擊下方按鈕，跟隨圓圈大小變化調整呼吸";
+    }
+
+    // 5-4-3-2-1 正念五感著陸練習
+    function updateGroundingProgress() {
+      const checkboxes = document.querySelectorAll(".grounding-cb");
+      const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const total = checkboxes.length;
+      const percent = (checkedCount / total) * 100;
+
+      document.getElementById("grounding-progress-bar").style.width = `${percent}%`;
+      document.getElementById("grounding-status-text").textContent = `${checkedCount} / ${total} 項完成`;
+
+      if (checkedCount === total) {
+        showToast("太棒了！你已完成正念五感著陸，歡迎回到平靜的當下 🌿");
+      }
+    }
+
+    function resetGrounding() {
+      document.querySelectorAll(".grounding-cb").forEach(cb => cb.checked = false);
+      updateGroundingProgress();
+    }
+
+    function copyCounselorEmail() {
+      const email = "luteam.family@gmail.com";
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(`已複製輔導員呂佳寯信箱：${email}`);
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      const bgClass = type === "success" ? "bg-sage-700 text-white" : 
+                      type === "warn" ? "bg-warmOrange-500 text-white" : "bg-softBlue-600 text-white";
+      const icon = type === "success" ? "fa-circle-check" : 
+                   type === "warn" ? "fa-circle-exclamation" : "fa-circle-info";
+
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-bold transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto max-w-xs sm:max-w-sm`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ==========================================
+    // 後台語音播報與管理員驗證機制
     // ==========================================
     const ADMIN_ACCOUNT = "RobinLu";
     const ADMIN_PASSCODE = "03210501";
@@ -2139,6 +3003,7 @@
     document.addEventListener('DOMContentLoaded', () => { 
       fetchNoticesFromCloud(); 
       updateHighlightsProgress();
+      renderQuizQuestions();
     });
   </script>
 </body>
