@@ -304,41 +304,29 @@
       </div>
     </div>
 
-    <!-- 手機版漢堡清單選單 -->
+ <!-- 手機版漢堡清單選單 -->
     <div id="mobileMenu" class="hidden bg-white border-t border-slate-100 shadow-2xl transition-all lg:hidden max-h-[80dvh] overflow-y-auto custom-scrollbar">
-      <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-1.5 text-sm">
-        
+      <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-1.5 text-sm font-['Noto_Sans_TC',sans-serif]">
+
         <div class="px-3 py-2.5 rounded-xl bg-orange-50/70 border border-orange-200/80 flex items-center justify-between text-xs font-black text-orange-800 mb-1">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate text-orange-600"></i> 最後更新時間</span>
           <span class="font-mono">2026.12.11</span>
         </div>
 
-
         <a href="#calendar-section" onclick="toggleMobileMenu(); navigateToHome('#calendar-section'); return false;" class="group py-3 px-3 rounded-xl flex items-center justify-between text-slate-800 hover:bg-orange-50 hover:text-orange-600 transition-colors">
           <span class="font-bold">年度活動</span>
           <i class="fa-solid fa-arrow-right text-xs text-orange-500"></i>
         </a>
+
         <a href="#notice" onclick="toggleMobileMenu(); navigateToHome('#notice'); return false;" class="group py-3 px-3 rounded-xl flex items-center justify-between text-slate-800 hover:bg-orange-50 hover:text-orange-600 transition-colors">
           <span class="font-bold">最新消息</span>
           <i class="fa-solid fa-arrow-right text-xs text-orange-500"></i>
         </a>
 
-        <div class="py-1">
-          <div class="py-2.5 px-3 rounded-xl flex items-center justify-between text-slate-800 font-bold bg-slate-50">
-            <span>呂氏家族據點</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5 px-2 pt-2 pb-2">
-            <button type="button" onclick="toggleMobileMenu(); openIndependentPage('family', 'hq')" class="py-2 px-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-left text-[11px] font-black text-orange-800 flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-house-chimney text-orange-600 text-[10px]"></i> 總部·板橋
-            </button>
-            <button type="button" onclick="toggleMobileMenu(); openIndependentPage('family', 'taoyuan')" class="py-2 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-left text-[11px] font-black text-rose-800 flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-house-chimney text-rose-600 text-[10px]"></i> 桃園·平鎮
-            </button>
-            <button type="button" onclick="toggleMobileMenu(); openIndependentPage('family', 'taichung')" class="py-2 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-left text-[11px] font-black text-indigo-800 flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-house-chimney text-indigo-600 text-[10px]"></i> 臺中分部
-            </button>
-          </div>
-        </div>
+        <a href="#page-roster-all" onclick="toggleMobileMenu(); navigateToHome('#page-roster-all'); return false;" class="group py-3 px-3 rounded-xl flex items-center justify-between text-slate-800 hover:bg-orange-50 hover:text-orange-600 transition-colors">
+          <span class="font-bold">家族名冊</span>
+          <i class="fa-solid fa-arrow-right text-xs text-orange-500"></i>
+        </a>
 
         <a href="#highlights-section" onclick="toggleMobileMenu(); navigateToHome('#highlights-section'); return false;" class="group py-3 px-3 rounded-xl flex items-center justify-between text-slate-800 hover:bg-orange-50 hover:text-orange-600 transition-colors">
           <span class="font-bold">活動花絮</span>
@@ -346,13 +334,25 @@
         </a>
 
         <a href="#contact-branches-section" onclick="toggleMobileMenu(); navigateToHome('#contact-branches-section'); return false;" class="group py-3 px-3 rounded-xl flex items-center justify-between text-slate-800 hover:bg-orange-50 hover:text-orange-600 transition-colors">
-          <span class="font-bold">聯絡據點</span>
+          <span class="font-bold">聯絡我們</span>
           <i class="fa-solid fa-arrow-right text-xs text-orange-500"></i>
         </a>
 
       </div>
     </div>
-  </nav>  
+  </nav>
+
+  <script>
+    function toggleMobileSubmenu(menuId, chevronId) {
+      const menu = document.getElementById(menuId);
+      const chevron = document.getElementById(chevronId);
+      if (!menu) return;
+      menu.classList.toggle('hidden');
+      if (chevron) {
+        chevron.classList.toggle('rotate-180');
+      }
+    }
+  </script>
 
   <!-- ========================================================================= -->
   <!-- 視圖 1：首頁主視圖 (HOME VIEW) -->
