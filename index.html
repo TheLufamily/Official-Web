@@ -602,7 +602,7 @@
           </div>
         </section>
 
-        <!-- 3. 隊職員幹部介紹區塊（手機版橫向 3 欄緊湊縮放，標題與文字版面大小與其他區塊一致） -->
+<!-- 3. 隊職員幹部介紹區塊（手機版橫向 3 欄緊湊縮放，標題與文字版面大小與其他區塊一致） -->
         <section id="staff-officers-section" class="scroll-mt-24 pt-2 space-y-5 sm:space-y-8">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between relative section-title-watermark gap-4">
             <div class="watermark-text">OFFICERS</div>
@@ -625,50 +625,74 @@
             </div>
           </div>
 
-          <!-- 手機版 3 欄橫向並列並縮小間距與字級，避免過大 -->
-          <div class="grid grid-cols-3 gap-2 sm:gap-6">
-            <button type="button" data-officer-btn="staff_1" onclick="openIndependentPage('officers', 'staff_1')" class="officer-card-btn group bg-white hover:border-[#E85A19] rounded-xl sm:rounded-2xl p-2 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
-              <div class="aspect-square sm:aspect-[3/4] w-full rounded-lg sm:rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 14px 14px;">
-                <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full border border-indigo-300/70 bg-white/40 top-2.5 left-2.5 sm:top-5 sm:left-5 absolute"></span>
-                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-indigo-300/70 bg-white/40 top-4 right-4 sm:top-8 sm:right-10 absolute"></span>
-                <span class="w-2.5 h-2.5 sm:w-4 sm:h-4 rounded-full border border-indigo-300/70 bg-white/40 bottom-4 right-3 sm:bottom-10 sm:right-6 absolute"></span>
-                <div class="relative z-10 text-center leading-tight sm:leading-snug tracking-[0.12em] sm:tracking-[0.22em] text-[9px] sm:text-xs font-black text-zinc-500/85 uppercase">
+         
+        <!-- 3. 隊職員幹部介紹區塊 -->
+        <section id="staff-officers-section" class="scroll-mt-24 pt-2 space-y-5 sm:space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between relative section-title-watermark gap-4">
+            <div class="watermark-text">OFFICERS</div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 text-[#E85A19] font-black text-xs tracking-widest uppercase mb-1">
+                <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
+                <span>隊職員幹部介紹</span>
+              </div>
+              <h2 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">
+                TEAM <span class="text-[#E85A19]">OFFICERS</span>
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">
+                左右滑動或點擊幹部卡片進入隊職幹部獨立專區
+              </p>
+            </div>
+            <div class="relative z-10 shrink-0">
+              <button type="button" onclick="openIndependentPage('officers', 'staff_1')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
+                <span>幹部獨立專區</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 手機版橫向滑動放大卡片，桌機版維持 3 欄並列 -->
+          <div class="flex sm:grid sm:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 sm:pb-0">
+            <button type="button" data-officer-btn="staff_1" onclick="openIndependentPage('officers', 'staff_1')" class="officer-card-btn w-[62vw] sm:w-auto shrink-0 snap-start group bg-white hover:border-[#E85A19] rounded-2xl p-3 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
+              <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 16px 16px;">
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 top-4 left-4 sm:top-5 sm:left-5 absolute"></span>
+                <span class="w-2 h-2 rounded-full border border-indigo-300/70 bg-white/40 top-6 right-7 sm:top-8 sm:right-10 absolute"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-indigo-300/70 bg-white/40 bottom-7 right-5 sm:bottom-10 sm:right-6 absolute"></span>
+                <div class="relative z-10 text-center leading-relaxed tracking-[0.18em] sm:tracking-[0.22em] text-xs font-black text-zinc-500/85 uppercase">
                   COMING<br>SOON
                 </div>
               </div>
-              <div class="pt-2 sm:pt-3.5 px-0.5 sm:px-1">
-                <div class="text-xs sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂陳英妹</div>
-                <div class="text-[10px] sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">總經理</div>
+              <div class="pt-3 sm:pt-3.5 px-1">
+                <div class="text-base sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂陳英妹</div>
+                <div class="text-xs sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">總經理</div>
               </div>
             </button>
 
-            <button type="button" data-officer-btn="staff_2" onclick="openIndependentPage('officers', 'staff_2')" class="officer-card-btn group bg-white hover:border-[#E85A19] rounded-xl sm:rounded-2xl p-2 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
-              <div class="aspect-square sm:aspect-[3/4] w-full rounded-lg sm:rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 14px 14px;">
-                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-indigo-300/70 bg-white/40 top-3 right-3 sm:top-7 sm:right-6 absolute"></span>
-                <span class="w-2.5 h-2.5 sm:w-4 sm:h-4 rounded-full border border-indigo-300/70 bg-white/40 top-5 left-3.5 sm:top-12 sm:left-8 absolute"></span>
-                <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-4 right-4 sm:bottom-12 sm:right-11 absolute"></span>
-                <div class="relative z-10 text-center leading-tight sm:leading-snug tracking-[0.12em] sm:tracking-[0.22em] text-[9px] sm:text-xs font-black text-zinc-500/85 uppercase">
+            <button type="button" data-officer-btn="staff_2" onclick="openIndependentPage('officers', 'staff_2')" class="officer-card-btn w-[62vw] sm:w-auto shrink-0 snap-start group bg-white hover:border-[#E85A19] rounded-2xl p-3 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
+              <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 16px 16px;">
+                <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 top-5 right-5 sm:top-7 sm:right-6 absolute"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-indigo-300/70 bg-white/40 top-9 left-6 sm:top-12 sm:left-8 absolute"></span>
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-8 right-8 sm:bottom-12 sm:right-11 absolute"></span>
+                <div class="relative z-10 text-center leading-relaxed tracking-[0.18em] sm:tracking-[0.22em] text-xs font-black text-zinc-500/85 uppercase">
                   COMING<br>SOON
                 </div>
               </div>
-              <div class="pt-2 sm:pt-3.5 px-0.5 sm:px-1">
-                <div class="text-xs sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳寯</div>
-                <div class="text-[10px] sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">營運經理</div>
+              <div class="pt-3 sm:pt-3.5 px-1">
+                <div class="text-base sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳寯</div>
+                <div class="text-xs sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">營運經理</div>
               </div>
             </button>
 
-            <button type="button" data-officer-btn="staff_3" onclick="openIndependentPage('officers', 'staff_3')" class="officer-card-btn group bg-white hover:border-[#E85A19] rounded-xl sm:rounded-2xl p-2 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
-              <div class="aspect-square sm:aspect-[3/4] w-full rounded-lg sm:rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 14px 14px;">
-                <span class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full border border-indigo-300/70 bg-white/40 top-2.5 left-3.5 sm:top-6 sm:left-9 absolute"></span>
-                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-indigo-300/70 bg-white/40 top-5 right-3 sm:top-14 sm:right-7 absolute"></span>
-                <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-3.5 left-3 sm:bottom-9 sm:left-7 absolute"></span>
-                <div class="relative z-10 text-center leading-tight sm:leading-snug tracking-[0.12em] sm:tracking-[0.22em] text-[9px] sm:text-xs font-black text-zinc-500/85 uppercase">
+            <button type="button" data-officer-btn="staff_3" onclick="openIndependentPage('officers', 'staff_3')" class="officer-card-btn w-[62vw] sm:w-auto shrink-0 snap-start group bg-white hover:border-[#E85A19] rounded-2xl p-3 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
+              <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 16px 16px;">
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 top-4 left-7 sm:top-6 sm:left-9 absolute"></span>
+                <span class="w-2 h-2 rounded-full border border-indigo-300/70 bg-white/40 top-10 right-5 sm:top-14 sm:right-7 absolute"></span>
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-7 left-5 sm:bottom-9 sm:left-7 absolute"></span>
+                <div class="relative z-10 text-center leading-relaxed tracking-[0.18em] sm:tracking-[0.22em] text-xs font-black text-zinc-500/85 uppercase">
                   COMING<br>SOON
                 </div>
               </div>
-              <div class="pt-2 sm:pt-3.5 px-0.5 sm:px-1">
-                <div class="text-xs sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳芯</div>
-                <div class="text-[10px] sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">設計副理</div>
+              <div class="pt-3 sm:pt-3.5 px-1">
+                <div class="text-base sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳芯</div>
+                <div class="text-xs sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">設計副理</div>
               </div>
             </button>
           </div>
@@ -1101,21 +1125,7 @@
       </div>
       
       <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <button type="button" onclick="openIndependentPage('highlights', 'birthday')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#E85A19] text-zinc-900 hover:text-white text-xs font-black transition-all cursor-pointer border border-[#E8E0D4]">
-          <i class="fa-solid fa-images text-[#E85A19] group-hover:text-white"></i>
-          <span>活動花絮</span>
-        </button>
-
-        <button type="button" onclick="openIndependentPage('officers', 'staff_1')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#E85A19] text-zinc-900 hover:text-white text-xs font-black transition-all cursor-pointer border border-[#E8E0D4]">
-          <i class="fa-solid fa-id-badge text-[#E85A19] group-hover:text-white"></i>
-          <span>隊職幹部</span>
-        </button>
-
-        <button type="button" onclick="openIndependentPage('roster', 'all')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white text-xs font-black transition-all cursor-pointer border border-[#E8E0D4]">
-          <i class="fa-solid fa-address-book text-[#E85A19]"></i>
-          <span>家族名冊</span>
-        </button>
-
+       
         <button type="button" onclick="openAdminLoginPage()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs font-black transition-all cursor-pointer">
           <i class="fa-solid fa-lock text-[#E85A19] group-hover:text-white"></i>
           <span>管理員後台登入</span>
