@@ -169,7 +169,6 @@
         <!-- 桌機版橫向選單 -->
         <div class="hidden lg:flex items-center gap-4 xl:gap-6 font-black text-[13px] text-zinc-900 tracking-wider">
           <a href="#events-section" onclick="navigateToHome('#events-section'); return false;" class="hover:text-[#E85A19] transition-colors py-2">年度活動與花絮</a>
-          <button type="button" onclick="openIndependentPage('highlights', 'birthday')" class="hover:text-[#E85A19] transition-colors py-2 cursor-pointer">活動花絮</button>
           <a href="#notice" onclick="navigateToHome('#notice'); return false;" class="hover:text-[#E85A19] transition-colors py-2">最新消息</a>
 
           <!-- 呂氏家族 -->
@@ -197,7 +196,7 @@
                       <h4 class="text-base font-black text-zinc-900 group-hover/card:text-white tracking-tight">總部 · 板橋</h4>
                     </div>
                     <div class="pt-2 flex items-center justify-between text-xs font-black text-[#E85A19] group-hover/card:text-white">
-                      <span class="text-[10px] font-medium opacity-80">進入獨立頁面</span>
+                      <span class="text-[10px] font-medium opacity-80"></span>
                       <i class="fa-solid fa-arrow-right transform group-hover/card:translate-x-1 transition-transform"></i>
                     </div>
                   </button>
@@ -209,7 +208,7 @@
                       <h4 class="text-base font-black text-zinc-900 group-hover/card:text-white tracking-tight">桃園分部 · 平鎮</h4>
                     </div>
                     <div class="pt-2 flex items-center justify-between text-xs font-black text-rose-600 group-hover/card:text-white">
-                      <span class="text-[10px] font-medium opacity-80">進入獨立頁面</span>
+                      <span class="text-[10px] font-medium opacity-80"></span>
                       <i class="fa-solid fa-arrow-right transform group-hover/card:translate-x-1 transition-transform"></i>
                     </div>
                   </button>
@@ -221,27 +220,13 @@
                       <h4 class="text-base font-black text-zinc-900 group-hover/card:text-white tracking-tight">臺中分部 · 中、北區</h4>
                     </div>
                     <div class="pt-2 flex items-center justify-between text-xs font-black text-indigo-600 group-hover/card:text-white">
-                      <span class="text-[10px] font-medium opacity-80">進入獨立頁面</span>
+                      <span class="text-[10px] font-medium opacity-80"></span>
                       <i class="fa-solid fa-arrow-right transform group-hover/card:translate-x-1 transition-transform"></i>
                     </div>
                   </button>
                 </div>
 
-                <button type="button" onclick="openIndependentPage('roster', 'all')" class="w-full p-4 rounded-2xl bg-zinc-900 hover:bg-[#E85A19] text-white flex items-center justify-between shadow-md transition-all cursor-pointer group/roster">
-                  <div class="flex items-center gap-3 text-left">
-                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">
-                      <i class="fa-solid fa-address-book"></i>
-                    </div>
-                    <div>
-                      <span class="text-[10px] font-black uppercase tracking-widest text-orange-300 group-hover/roster:text-white block">PUBLIC ROSTER · 家族發布</span>
-                      <span class="text-sm font-black">公開家族名冊（北桃中分區色彩名錄・共 17 位）</span>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-xs font-black bg-white/15 px-3.5 py-1.5 rounded-full">
-                    <span>立即檢視</span>
-                    <i class="fa-solid fa-arrow-right transform group-hover/roster:translate-x-1 transition-transform"></i>
-                  </div>
-                </button>
+
               </div>
             </div>
           </div>
@@ -315,9 +300,7 @@
 
       <!-- 手機版漢堡按鈕 -->
       <div class="flex items-center lg:hidden ml-auto gap-2">
-        <button type="button" onclick="openIndependentPage('roster', 'all')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-black cursor-pointer">
-          <i class="fa-solid fa-address-book text-[#E85A19]"></i> <span>名冊</span>
-        </button>
+
         <button type="button" id="installAppBtnMobile" onclick="installPWAApp()" class="hidden items-center gap-1 px-3 py-1.5 rounded-full bg-[#E85A19] text-white text-xs font-black">
           <i class="fa-solid fa-download"></i> <span>安裝</span>
         </button>
@@ -341,18 +324,11 @@
           <i class="fa-solid fa-calendar-days text-xs text-[#E85A19]"></i>
         </a>
 
-        <button type="button" onclick="toggleMobileMenu(); openIndependentPage('highlights', 'birthday');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
-          <span class="font-black">活動花絮</span>
-          <span class="inline-flex items-center gap-1 text-[11px] font-black text-[#E85A19]">
-            <span>獨立專區</span>
-            <i class="fa-solid fa-arrow-right text-xs"></i>
-          </span>
-        </button>
-
+   
         <button type="button" onclick="toggleMobileMenu(); openIndependentPage('notice');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
           <span class="font-black">最新消息</span>
           <span class="inline-flex items-center gap-1 text-[11px] font-black text-[#E85A19]">
-            <span>獨立頁面</span>
+            <span></span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
           </span>
         </button>
@@ -360,7 +336,7 @@
         <!-- 呂氏家族子選單 -->
         <div class="rounded-xl border border-[#E8E0D4] bg-white overflow-hidden">
           <button type="button" onclick="toggleMobileSubmenu('mobileFamilySubmenu', 'mobileFamilyChevron')" class="w-full py-3 px-3.5 flex items-center justify-between text-zinc-900 hover:text-[#E85A19] transition-colors cursor-pointer">
-            <span class="font-black">呂氏家族（據點與名冊）</span>
+            <span class="font-black">呂氏家族</span>
             <i id="mobileFamilyChevron" class="fa-solid fa-chevron-down text-xs text-[#E85A19] transition-transform duration-200"></i>
           </button>
           <div id="mobileFamilySubmenu" class="hidden px-3 pb-3 pt-2 flex flex-col gap-2 border-t border-[#E8E0D4] bg-[#FAF7F2]">
@@ -405,7 +381,7 @@
         <button type="button" onclick="toggleMobileMenu(); openIndependentPage('officers', 'staff_1');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
           <span class="font-black">隊職員幹部</span>
           <span class="inline-flex items-center gap-1 text-[11px] font-black text-[#E85A19]">
-            <span>獨立專區</span>
+            <span></span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
           </span>
         </button>
@@ -536,8 +512,8 @@
                 <span id="eventsTitleYear">2026</span> <span class="text-[#E85A19]">SCHEDULE &amp; HIGHLIGHTS</span>
               </h2>
               <p id="eventsSubtitle" class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">
-                有拍攝照片之活動可展開預覽或進入花絮獨立專區，未拍攝活動以主題圖示呈現
-              </p>
+                活動花絮照片都放置雲端相簿，歡迎瀏覽下載              
+		</p>
             </div>
 
             <div class="relative z-10 flex flex-wrap items-center gap-2 shrink-0">
@@ -553,7 +529,7 @@
      
               <a href="https://drive.google.com/drive/folders/1XrPYVt49am9nOSfEU1t3gKLETttbXcDY?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs font-black tracking-wider transition-all duration-200 group">
                 <i class="fa-brands fa-google-drive text-[#E85A19] group-hover:text-white transition-colors"></i>
-                <span>雲端相簿</span>
+                <span>活動相簿</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
               </a>
             </div>
@@ -574,10 +550,7 @@
               <h2 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">NEWS</h2>
             </div>
             <div class="relative z-10 shrink-0 flex items-center gap-2">
-              <button type="button" onclick="openIndependentPage('roster', 'all')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-[#E85A19] bg-white hover:bg-[#FFF4ED] transition-colors py-2 px-3.5 rounded-full border border-[#E8E0D4] cursor-pointer">
-                <i class="fa-solid fa-address-book"></i>
-                <span>家族名冊</span>
-              </button>
+
               <button type="button" onclick="openIndependentPage('notice')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
                 <span>所有消息</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
               </button>
@@ -616,7 +589,7 @@
             </div>
             <div class="relative z-10 shrink-0">
               <button type="button" onclick="openIndependentPage('officers', 'staff_1')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
-                <span>幹部獨立專區</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                <span>幹部介紹</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
               </button>
             </div>
           </div>
@@ -724,7 +697,7 @@
                     <p class="text-xs text-zinc-600 group-hover:text-orange-100 font-medium leading-relaxed">核心樞紐總部，新北市板橋區，共 7 位成員。</p>
                   </div>
                   <div class="pt-3 sm:pt-4 mt-3 border-t border-dashed border-[#D6CEC2] group-hover:border-white/30 flex items-center justify-between text-xs font-black text-[#E85A19] group-hover:text-white">
-                    <span>前往獨立頁面</span>
+                    <span>單位介紹</span>
                     <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
                   </div>
                 </div>
@@ -737,7 +710,7 @@
                     <p class="text-xs text-zinc-600 group-hover:text-rose-100 font-medium leading-relaxed">桃園平鎮分部據點，共 3 位成員。</p>
                   </div>
                   <div class="pt-3 sm:pt-4 mt-3 border-t border-dashed border-[#D6CEC2] group-hover:border-white/30 flex items-center justify-between text-xs font-black text-rose-600 group-hover:text-white">
-                    <span>前往獨立頁面</span>
+                    <span>單位介紹</span>
                     <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
                   </div>
                 </div>
@@ -750,7 +723,7 @@
                     <p class="text-xs text-zinc-600 group-hover:text-indigo-100 font-medium leading-relaxed">臺中市中、北區據點，共 7 位成員。</p>
                   </div>
                   <div class="pt-3 sm:pt-4 mt-3 border-t border-dashed border-[#D6CEC2] group-hover:border-white/30 flex items-center justify-between text-xs font-black text-indigo-600 group-hover:text-white">
-                    <span>前往獨立頁面</span>
+                    <span>單位介紹</span>
                     <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
                   </div>
                 </div>
@@ -772,7 +745,7 @@
         <div class="flex items-center gap-3">
           <button type="button" onclick="navigateToHome()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#E85A19] text-white text-xs sm:text-sm font-black transition-all cursor-pointer">
             <i class="fa-solid fa-arrow-left"></i>
-            <span>返回首頁</span>
+            <span>返回</span>
           </button>
           <div class="h-6 w-px bg-white/15 hidden sm:block"></div>
           <div class="flex items-center gap-3">
@@ -2001,7 +1974,7 @@
       }
     }
 
-    // ==========================================
+   // ==========================================
     // 獨立專區 完整新頁面切換邏輯（手機版圖片區塊縮小與橫向排版優化）
     // ==========================================
     function openIndependentPage(type, subType = '', page = 1) {
@@ -2013,51 +1986,7 @@
       bodyEl.innerHTML = '';
       paginationEl.innerHTML = '';
 
-      const branchExtraHtml = `
-        <div class="space-y-6 mt-8 pt-8 border-t border-[#E8E0D4]">
-          <div class="space-y-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
-              <h4 class="text-base font-black text-zinc-900 tracking-wider uppercase">據點概況與家族連結</h4>
-            </div>
-            <p class="text-sm sm:text-base text-zinc-600 leading-relaxed font-medium">
-              此據點為呂氏家族成員的重要生活圈，雖無設立實體辦公空間，但作為北桃中三區日常聯繫與節慶聚會的核心樞紐，凝聚著在地成員的緊密情感。
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-[#E8E0D4] flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-[#FFF4ED] text-[#E85A19] flex items-center justify-center shrink-0 text-lg">
-                <i class="fa-solid fa-people-group"></i>
-              </div>
-              <div>
-                <div class="text-sm font-black text-zinc-900">在地成員聚集</div>
-                <div class="text-xs font-medium text-zinc-500 mt-0.5">家族核心生活圈</div>
-              </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-[#E8E0D4] flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 text-lg">
-                <i class="fa-solid fa-calendar-day"></i>
-              </div>
-              <div>
-                <div class="text-sm font-black text-zinc-900">年度聚會基地</div>
-                <div class="text-xs font-medium text-zinc-500 mt-0.5">節慶團圓與活動舉辦</div>
-              </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-[#E8E0D4] flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 text-lg">
-                <i class="fa-solid fa-wifi"></i>
-              </div>
-              <div>
-                <div class="text-sm font-black text-zinc-900">數位即時連線</div>
-                <div class="text-xs font-medium text-zinc-500 mt-0.5">北桃中跨區零距離</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
+      const branchExtraHtml = '';
 
       const pageSize = 10;
 
