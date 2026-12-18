@@ -426,6 +426,30 @@
     }
   </script>
 
+
+<!-- 進站吉祥物浮動視窗（無倒數，點擊關閉按鈕或遮罩關閉） -->
+  <div id="mascotWelcomeOverlay"
+       class="fixed inset-0 z-[220] flex items-center justify-center p-4 bg-zinc-950/65 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none"
+       onclick="closeMascotWelcome()">
+    <div id="mascotWelcomeCard"
+         class="relative w-full max-w-[300px] sm:max-w-[360px] rounded-[24px] overflow-hidden bg-[#1e1b18] border-2 border-[#E85A19]/80 shadow-2xl transform scale-95 transition-transform duration-300"
+         onclick="event.stopPropagation()">
+
+      <!-- 右上角關閉按鈕 -->
+      <button type="button"
+              onclick="closeMascotWelcome()"
+              aria-label="關閉吉祥物視窗"
+              class="absolute top-2.5 right-2.5 z-20 w-9 h-9 rounded-full bg-zinc-900/80 hover:bg-[#E85A19] text-white flex items-center justify-center text-base border border-white/25 shadow-lg transition-all cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- 吉祥物圖片 -->
+      <img src="Gemini_Generated_Image_ca452b7bc6b38732.jpeg"
+           alt="呂氏家庭吉祥物 吉米"
+           class="w-full h-auto block object-cover select-none">
+    </div>
+  </div>
+
   <!-- ========================================================================= -->
   <!-- 視圖 1：首頁主視圖 -->
   <!-- ========================================================================= -->
@@ -1122,6 +1146,36 @@
   </div>
 
   <script>
+
+// ==========================================
+    // 進站吉祥物浮動視窗（無倒數，手動關閉）
+    // ==========================================
+    function openMascotWelcome() {
+      const overlay = document.getElementById('mascotWelcomeOverlay');
+      const card = document.getElementById('mascotWelcomeCard');
+      if (!overlay || !card) return;
+
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      overlay.classList.add('opacity-100');
+      card.classList.remove('scale-95');
+      card.classList.add('scale-100');
+    }
+
+    function closeMascotWelcome() {
+      const overlay = document.getElementById('mascotWelcomeOverlay');
+      const card = document.getElementById('mascotWelcomeCard');
+      if (!overlay || !card) return;
+
+      overlay.classList.remove('opacity-100');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      card.classList.remove('scale-100');
+      card.classList.add('scale-95');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openMascotWelcome, 250);
+    });
+
     // ==========================================
     // 合併專區：2026 & 2027 年度活動與花絮資料
     // ==========================================
