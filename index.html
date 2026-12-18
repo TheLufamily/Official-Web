@@ -147,6 +147,86 @@
         transform: translateY(0);
       }
     }
+
+    /* 隊職幹部方格取景框卡片樣式 */
+    .officer-frame-card {
+      background: #EFE7F7;
+      border: 1px solid #DFD3EC;
+      border-radius: 26px;
+      position: relative;
+      box-shadow: 0 10px 28px -12px rgba(24, 24, 27, 0.14);
+    }
+    .officer-frame-tag {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      transform: skewX(-14deg);
+      transform-origin: top left;
+      background: #6D28D9;
+      color: #FFFFFF;
+      font-family: "Barlow Condensed", "Noto Sans TC", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      z-index: 15;
+    }
+    .officer-frame-tag > span {
+      display: inline-block;
+      transform: skewX(14deg);
+    }
+    .officer-viewfinder {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #F7F4FA;
+      background-image:
+        linear-gradient(to right, rgba(165, 175, 215, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 175, 215, 0.24) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 2px solid rgba(219, 112, 147, 0.55);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+    }
+    .officer-viewfinder::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      pointer-events: none;
+      z-index: 12;
+      background:
+        linear-gradient(to right, #C2597E 16px, transparent 16px) left top / 16px 4px no-repeat,
+        linear-gradient(to bottom, #C2597E 16px, transparent 16px) left top / 4px 16px no-repeat,
+        linear-gradient(to left, #C2597E 16px, transparent 16px) right top / 16px 4px no-repeat,
+        linear-gradient(to bottom, #C2597E 16px, transparent 16px) right top / 4px 16px no-repeat,
+        linear-gradient(to right, #C2597E 16px, transparent 16px) left bottom / 16px 4px no-repeat,
+        linear-gradient(to top, #C2597E 16px, transparent 16px) left bottom / 4px 16px no-repeat,
+        linear-gradient(to left, #C2597E 16px, transparent 16px) right bottom / 16px 4px no-repeat,
+        linear-gradient(to top, #C2597E 16px, transparent 16px) right bottom / 4px 16px no-repeat;
+    }
+    .officer-reticle {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 2px solid rgba(204, 102, 136, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 13;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .officer-reticle::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(194, 89, 126, 0.85);
+    }
+    .officer-tilt-active {
+      transform: perspective(900px) rotateY(-5deg) rotateX(2deg);
+    }
   </style>
 </head>
 
@@ -225,8 +305,6 @@
                     </div>
                   </button>
                 </div>
-
-
               </div>
             </div>
           </div>
@@ -300,7 +378,6 @@
 
       <!-- 手機版漢堡按鈕 -->
       <div class="flex items-center lg:hidden ml-auto gap-2">
-
         <button type="button" id="installAppBtnMobile" onclick="installPWAApp()" class="hidden items-center gap-1 px-3 py-1.5 rounded-full bg-[#E85A19] text-white text-xs font-black">
           <i class="fa-solid fa-download"></i> <span>安裝</span>
         </button>
@@ -324,7 +401,6 @@
           <i class="fa-solid fa-calendar-days text-xs text-[#E85A19]"></i>
         </a>
 
-   
         <button type="button" onclick="toggleMobileMenu(); openIndependentPage('notice');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
           <span class="font-black">最新消息</span>
           <span class="inline-flex items-center gap-1 text-[11px] font-black text-[#E85A19]">
@@ -426,8 +502,7 @@
     }
   </script>
 
-
-<!-- 進站吉祥物浮動視窗（無倒數，點擊關閉按鈕或遮罩關閉） -->
+  <!-- 進站吉祥物浮動視窗（無倒數，點擊關閉按鈕或遮罩關閉） -->
   <div id="mascotWelcomeOverlay"
        class="fixed inset-0 z-[220] flex items-center justify-center p-4 bg-zinc-950/65 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none"
        onclick="closeMascotWelcome()">
@@ -536,8 +611,8 @@
                 <span id="eventsTitleYear">2026</span> <span class="text-[#E85A19]">SCHEDULE &amp; HIGHLIGHTS</span>
               </h2>
               <p id="eventsSubtitle" class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">
-                活動花絮照片都放置雲端相簿，歡迎瀏覽下載              
-		</p>
+                活動花絮照片都放置雲端相簿，歡迎瀏覽下載
+              </p>
             </div>
 
             <div class="relative z-10 flex flex-wrap items-center gap-2 shrink-0">
@@ -550,7 +625,6 @@
                 </button>
               </div>
 
-     
               <a href="https://drive.google.com/drive/folders/1XrPYVt49am9nOSfEU1t3gKLETttbXcDY?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs font-black tracking-wider transition-all duration-200 group">
                 <i class="fa-brands fa-google-drive text-[#E85A19] group-hover:text-white transition-colors"></i>
                 <span>活動相簿</span>
@@ -574,7 +648,6 @@
               <h2 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">NEWS</h2>
             </div>
             <div class="relative z-10 shrink-0 flex items-center gap-2">
-
               <button type="button" onclick="openIndependentPage('notice')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
                 <span>所有消息</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
               </button>
@@ -595,7 +668,7 @@
           </div>
         </section>
          
-        <!-- 3. 隊職員幹部介紹區塊 -->
+        <!-- 3. 隊職員幹部介紹區塊（方格取景框卡片外觀） -->
         <section id="staff-officers-section" class="scroll-mt-24 pt-2 space-y-5 sm:space-y-8">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between relative section-title-watermark gap-4">
             <div class="watermark-text">OFFICERS</div>
@@ -608,7 +681,7 @@
                 TEAM <span class="text-[#E85A19]">OFFICERS</span>
               </h2>
               <p class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">
-                左右滑動或點擊幹部卡片進入隊職幹部獨立專區
+                左右滑動或點擊幹部卡片進入隊職幹部介紹
               </p>
             </div>
             <div class="relative z-10 shrink-0">
@@ -618,50 +691,63 @@
             </div>
           </div>
 
-          <!-- 手機版橫向滑動放大卡片，桌機版維持 3 欄並列 -->
+          <!-- 手機版橫向滑動方格卡，桌機版維持 3 欄並列 -->
           <div class="flex sm:grid sm:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 sm:pb-0">
-            <button type="button" data-officer-btn="staff_1" onclick="openIndependentPage('officers', 'staff_1')" class="officer-card-btn w-[62vw] sm:w-auto shrink-0 snap-start group bg-white hover:border-[#E85A19] rounded-2xl p-3 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
-              <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 16px 16px;">
-                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 top-4 left-4 sm:top-5 sm:left-5 absolute"></span>
-                <span class="w-2 h-2 rounded-full border border-indigo-300/70 bg-white/40 top-6 right-7 sm:top-8 sm:right-10 absolute"></span>
-                <span class="w-3.5 h-3.5 rounded-full border border-indigo-300/70 bg-white/40 bottom-7 right-5 sm:bottom-10 sm:right-6 absolute"></span>
-                <div class="relative z-10 text-center leading-relaxed tracking-[0.18em] sm:tracking-[0.22em] text-xs font-black text-zinc-500/85 uppercase">
+            <button type="button" data-officer-btn="staff_1" onclick="openIndependentPage('officers', 'staff_1')" class="officer-card-btn officer-frame-card w-[66vw] sm:w-auto shrink-0 snap-start group p-3.5 sm:p-4 text-left transition-all cursor-pointer hover:-translate-y-1">
+              <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>GM</span></div>
+              <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
+                <div class="officer-reticle"></div>
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 top-12 left-5 absolute"></span>
+                <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 bottom-10 right-6 absolute"></span>
+                <div class="relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs font-black text-zinc-500/85 uppercase">
                   COMING<br>SOON
                 </div>
               </div>
-              <div class="pt-3 sm:pt-3.5 px-1">
-                <div class="text-base sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂陳英妹</div>
-                <div class="text-xs sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">總經理</div>
+              <div class="pt-3 px-0.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂陳英妹</div>
+                  <div class="text-xs font-bold text-zinc-500 truncate">總經理</div>
+                </div>
+                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">LR</span>
               </div>
             </button>
 
-            <button type="button" data-officer-btn="staff_2" onclick="openIndependentPage('officers', 'staff_2')" class="officer-card-btn w-[62vw] sm:w-auto shrink-0 snap-start group bg-white hover:border-[#E85A19] rounded-2xl p-3 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
-              <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 16px 16px;">
-                <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 top-5 right-5 sm:top-7 sm:right-6 absolute"></span>
-                <span class="w-3.5 h-3.5 rounded-full border border-indigo-300/70 bg-white/40 top-9 left-6 sm:top-12 sm:left-8 absolute"></span>
-                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-8 right-8 sm:bottom-12 sm:right-11 absolute"></span>
-                <div class="relative z-10 text-center leading-relaxed tracking-[0.18em] sm:tracking-[0.22em] text-xs font-black text-zinc-500/85 uppercase">
-                  COMING<br>SOON
-                </div>
-              </div>
-              <div class="pt-3 sm:pt-3.5 px-1">
-                <div class="text-base sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳寯</div>
-                <div class="text-xs sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">營運經理</div>
-              </div>
-            </button>
+            <button type="button" data-officer-btn="staff_2" onclick="openIndependentPage('officers', 'staff_2')" class="officer-card-btn officer-frame-card w-[66vw] sm:w-auto shrink-0 snap-start group p-3.5 sm:p-4 text-left transition-all cursor-pointer hover:-translate-y-1">
+  <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>LR</span></div>
+  <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
+    <img src="335104.jpg" alt="營運經理 呂佳寯" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.remove(); document.getElementById('staff2Fallback').classList.remove('hidden');">
+    <div id="staff2Fallback" class="hidden relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs font-black text-zinc-500/85 uppercase">
+      COMING<br>SOON
+    </div>
+    <div class="officer-reticle"></div>
+    <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 top-14 right-6 absolute"></span>
+    <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-12 left-6 absolute"></span>
+  </div>
+  <div class="pt-3 px-0.5 flex items-center justify-between gap-2">
+    <div class="min-w-0">
+      <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳寯</div>
+      <div class="text-xs font-bold text-zinc-500 truncate">營運經理</div>
+    </div>
+    <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">7EC9D1</span>
+  </div>
+</button>
 
-            <button type="button" data-officer-btn="staff_3" onclick="openIndependentPage('officers', 'staff_3')" class="officer-card-btn w-[62vw] sm:w-auto shrink-0 snap-start group bg-white hover:border-[#E85A19] rounded-2xl p-3 sm:p-4 border border-[#E8E0D4] text-left transition-all cursor-pointer shadow-xs">
-              <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.22) 1px, transparent 1px); background-size: 16px 16px;">
-                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 top-4 left-7 sm:top-6 sm:left-9 absolute"></span>
-                <span class="w-2 h-2 rounded-full border border-indigo-300/70 bg-white/40 top-10 right-5 sm:top-14 sm:right-7 absolute"></span>
-                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-7 left-5 sm:bottom-9 sm:left-7 absolute"></span>
-                <div class="relative z-10 text-center leading-relaxed tracking-[0.18em] sm:tracking-[0.22em] text-xs font-black text-zinc-500/85 uppercase">
+            <button type="button" data-officer-btn="staff_3" onclick="openIndependentPage('officers', 'staff_3')" class="officer-card-btn officer-frame-card w-[66vw] sm:w-auto shrink-0 snap-start group p-3.5 sm:p-4 text-left transition-all cursor-pointer hover:-translate-y-1">
+              <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>DS</span></div>
+              <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
+                <div class="officer-reticle"></div>
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 top-12 left-7 absolute"></span>
+                <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 bottom-10 right-7 absolute"></span>
+                <div class="relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs font-black text-zinc-500/85 uppercase">
                   COMING<br>SOON
                 </div>
               </div>
-              <div class="pt-3 sm:pt-3.5 px-1">
-                <div class="text-base sm:text-xl font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳芯</div>
-                <div class="text-xs sm:text-sm font-bold text-zinc-500 mt-0.5 truncate">設計副理</div>
+              <div class="pt-3 px-0.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳芯</div>
+                  <div class="text-xs font-bold text-zinc-500 truncate">設計副理</div>
+                </div>
+                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">LR</span>
               </div>
             </button>
           </div>
@@ -1094,7 +1180,6 @@
       </div>
       
       <div class="flex flex-wrap items-center justify-center gap-2.5">
-       
         <button type="button" onclick="openAdminLoginPage()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs font-black transition-all cursor-pointer">
           <i class="fa-solid fa-lock text-[#E85A19] group-hover:text-white"></i>
           <span>管理員後台登入</span>
@@ -1146,8 +1231,7 @@
   </div>
 
   <script>
-
-// ==========================================
+    // ==========================================
     // 進站吉祥物浮動視窗（無倒數，手動關閉）
     // ==========================================
     function openMascotWelcome() {
@@ -1300,17 +1384,20 @@
         role: '總經理',
         year: '2025',
         group: '隊職員',
+        tag: 'GM',
         bio: '統籌團隊整體營運方針、重大決策核定與帶領團隊穩健發展。'
       },
       staff_2: {
-        id: 'staff_2',
-        name: '呂佳寯',
-        en: 'LU,JIA-JUN',
-        role: '營運經理',
-        year: '2025',
-        group: '隊職員',
-        bio: '負責日常行政運作、活動專案執行、系統平台維護與團隊事務推展。'
-      },
+  id: 'staff_2',
+  name: '呂佳寯',
+  en: 'LU,JIA-JUN',
+  role: '營運經理',
+  year: '2025',
+  group: '隊職員',
+  tag: 'LR',
+  photo: '335104.jpg',
+  bio: '負責日常行政運作、活動專案執行、系統平台維護與團隊事務推展。'
+},
       staff_3: {
         id: 'staff_3',
         name: '呂佳芯',
@@ -1318,6 +1405,7 @@
         role: '設計副理',
         year: '2025',
         group: '隊職員',
+        tag: 'DS',
         bio: '負責視覺形象規劃、平面文宣美編與相關創意設計製作。'
       }
     };
@@ -1384,7 +1472,6 @@
               ${evt.badgeText}
             </span>`;
 
-        // 手機版縮小相片寬度（w-[44vw]），一次可橫向看到多張縮圖
         const galleryDrawerHtml = isExpanded
           ? `<div class="mt-3 pt-3 border-t border-dashed border-[#E8E0D4] space-y-2.5">
               <div id="highlightsContainerBirthday" onscroll="updateHighlightsProgress()" class="flex gap-2.5 sm:gap-4 overflow-x-auto pb-1.5 no-scrollbar snap-x snap-mandatory">
@@ -2028,8 +2115,8 @@
       }
     }
 
-   // ==========================================
-    // 獨立專區 完整新頁面切換邏輯（手機版圖片區塊縮小與橫向排版優化）
+    // ==========================================
+    // 獨立專區 完整新頁面切換邏輯
     // ==========================================
     function openIndependentPage(type, subType = '', page = 1) {
       const titleEl = document.getElementById('indPageTitle');
@@ -2041,7 +2128,6 @@
       paginationEl.innerHTML = '';
 
       const branchExtraHtml = '';
-
       const pageSize = 10;
 
       if (type === 'highlights') {
@@ -2077,7 +2163,6 @@
               </div>
             </div>
 
-            <!-- 手機版改為 2 欄緊湊網格，縮小圖片與卡片高度 -->
             <div class="east-card east-card-accent rounded-2xl sm:rounded-[28px] p-3.5 sm:p-8 space-y-4 sm:space-y-6">
               <p class="text-xs sm:text-base text-zinc-700 font-medium leading-relaxed">${evt.summary}</p>
               <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
@@ -2099,9 +2184,11 @@
             </div>
           </div>
         `;
-      } else if (type === 'officers') {
+} else if (type === 'officers') {
         const selectedId = OFFICER_PROFILES[subType] ? subType : 'staff_1';
         const activeOfficer = OFFICER_PROFILES[selectedId];
+        const safePhoto = activeOfficer.photo ? String(activeOfficer.photo).replace(/"/g, '&quot;') : '';
+        const safeAlt = `${activeOfficer.role} ${activeOfficer.name}`.replace(/"/g, '&quot;');
 
         subTitleEl.innerText = "LU FAMILY TEAM OFFICERS";
         titleEl.innerText = `隊職幹部專區 · ${activeOfficer.name}（${activeOfficer.role}）`;
@@ -2114,7 +2201,7 @@
               <div class="relative z-10">
                 <div class="flex items-center gap-2 text-[#E85A19] font-black text-xs tracking-widest uppercase mb-1">
                   <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
-                  <span>隊職幹部獨立專區</span>
+                  <span>隊職幹部介紹</span>
                 </div>
                 <h3 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">
                   TEAM <span class="text-[#E85A19]">OFFICERS</span>
@@ -2125,7 +2212,7 @@
               </div>
             </div>
 
-            <!-- 幹部快速切換列（手機版橫向緊湊排列） -->
+            <!-- 幹部快速切換列 -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               ${Object.values(OFFICER_PROFILES).map(off => {
                 const isSelected = off.id === selectedId;
@@ -2137,21 +2224,32 @@
               }).join('')}
             </div>
 
-            <!-- 主幹部詳細檔案卡片：手機版改為左右橫向並排，縮小圖片佔比 -->
+            <!-- 主幹部詳細檔案卡片（方格取景框外觀 + 傾斜效果按鈕） -->
             <div class="east-card east-card-accent rounded-2xl sm:rounded-[28px] p-4 sm:p-10 space-y-4 sm:space-y-6">
               <div class="grid grid-cols-12 gap-3.5 sm:gap-8 items-center">
-                <div class="col-span-4 sm:col-span-5">
-                  <div class="aspect-[3/4] w-full max-w-[260px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-indigo-100/80 relative flex items-center justify-center select-none" style="background-color: #F7F4FA; background-image: linear-gradient(to right, rgba(165, 175, 215, 0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(165, 175, 215, 0.24) 1px, transparent 1px); background-size: 14px 14px;">
-                    <span class="w-2 h-2 sm:w-3 sm:h-3 rounded-full border border-indigo-300/75 bg-white/40 top-3 left-3 sm:top-6 sm:left-7 absolute"></span>
-                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-indigo-300/75 bg-white/40 top-5 right-4 sm:top-10 sm:right-14 absolute"></span>
-                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-indigo-300/75 bg-white/40 bottom-4 right-3 sm:bottom-14 sm:right-8 absolute"></span>
-                    <div class="relative z-10 text-center leading-tight sm:leading-relaxed tracking-[0.14em] sm:tracking-[0.24em] text-[10px] sm:text-sm font-black text-zinc-500/85 uppercase">
-                      COMING<br>SOON
+                <div class="col-span-5 sm:col-span-5">
+                  <div id="officerDetailFrame" class="officer-frame-card p-3 sm:p-4 transition-transform duration-300">
+                    <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>${activeOfficer.tag || 'LR'}</span></div>
+                    <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
+                      ${safePhoto
+                        ? `<img src="${safePhoto}" alt="${safeAlt}" class="w-full h-full object-cover object-top" loading="lazy" onerror="this.remove(); document.getElementById('officerDetailFallback').classList.remove('hidden');" />
+                           <div id="officerDetailFallback" class="hidden relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs sm:text-sm font-black text-zinc-500/85 uppercase">
+                             COMING<br>SOON
+                           </div>`
+                        : `<div class="relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs sm:text-sm font-black text-zinc-500/85 uppercase">
+                             COMING<br>SOON
+                           </div>`
+                      }
+                      <div class="officer-reticle"></div>
                     </div>
+                    <button type="button" onclick="document.getElementById('officerDetailFrame').classList.toggle('officer-tilt-active')" class="mt-3 w-full py-1.5 rounded-lg bg-white/85 hover:bg-white text-zinc-800 text-[11px] font-black border border-purple-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                      <i class="fa-solid fa-mobile-screen-button text-purple-700"></i>
+                      <span>開啟傾斜效果</span>
+                    </button>
                   </div>
                 </div>
 
-                <div class="col-span-8 sm:col-span-7 space-y-1.5 sm:space-y-4">
+                <div class="col-span-7 sm:col-span-7 space-y-1.5 sm:space-y-4">
                   <div class="text-[11px] sm:text-sm font-black text-[#E85A19] tracking-wider">${activeOfficer.group} · ${activeOfficer.role}</div>
                   <h4 class="text-xl sm:text-5xl font-black text-zinc-900 tracking-tight">${activeOfficer.name}</h4>
                   <div class="text-xs sm:text-lg font-medium text-zinc-400 tracking-wide truncate">${activeOfficer.en}</div>
@@ -2385,7 +2483,7 @@
         bodyEl.innerHTML = `
           <div class="space-y-8 max-w-3xl">
             <div class="space-y-2 sm:space-y-3">
-              <div class="text-xs font-black text-[#E85A19] tracking-wider">首頁 / 組織與團隊 / 聯絡我們</div>
+              <div class="text-xs font-black text-[#E85A19] tracking-wider">聯絡我們</div>
               <div class="text-xs sm:text-sm font-bold text-zinc-500 tracking-widest uppercase">有任何問題，都可以找我們</div>
               <h3 class="text-5xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase flex items-center gap-2.5 leading-none">
                 <span>CONTACT</span>
