@@ -155,6 +155,29 @@
       border-radius: 26px;
       position: relative;
       box-shadow: 0 10px 28px -12px rgba(24, 24, 27, 0.14);
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --glare-x: 50%;
+      --glare-y: 25%;
+      transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .officer-frame-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle at var(--glare-x) var(--glare-y),
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(255, 255, 255, 0.14) 32%,
+        transparent 65%
+      );
+      z-index: 20;
     }
     .officer-frame-tag {
       position: absolute;
@@ -201,11 +224,24 @@
         linear-gradient(to left, #C2597E 16px, transparent 16px) right bottom / 16px 4px no-repeat,
         linear-gradient(to top, #C2597E 16px, transparent 16px) right bottom / 4px 16px no-repeat;
     }
+    .officer-viewfinder img {
+      transform: translate3d(
+        calc(var(--tilt-y) * -0.9),
+        calc(var(--tilt-x) * 0.9),
+        0
+      ) scale(1.06);
+      transition: transform 0.14s ease-out;
+    }
     .officer-reticle {
       position: absolute;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(
+        calc(-50% + var(--tilt-y) * 1.4),
+        calc(var(--tilt-x) * -1.4),
+        0
+      );
+      transition: transform 0.14s ease-out;
       width: 34px;
       height: 34px;
       border-radius: 9999px;
@@ -226,6 +262,10 @@
     }
     .officer-tilt-active {
       transform: perspective(900px) rotateY(-5deg) rotateX(2deg);
+    }
+    .officer-tilt-active::after,
+    .officer-gyro-enabled .officer-frame-card::after {
+      opacity: 1;
     }
   </style>
 </head>
@@ -372,7 +412,7 @@
             <i class="fa-solid fa-rotate text-[#E85A19]"></i>
             <span>更新</span>
           </div>
-          <span class="text-[12px] font-black text-zinc-800 font-display-condensed tracking-wide">2026.12.17</span>
+          <span class="text-[12px] font-black text-zinc-800 font-display-condensed tracking-wide">2026.12.19</span>
         </div>
       </div>
 
@@ -393,7 +433,7 @@
 
         <div class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-xs font-black text-zinc-800 mb-1">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate text-[#E85A19]"></i> 最後更新時間</span>
-          <span class="font-display-condensed text-sm text-[#E85A19]">2026.12.17</span>
+          <span class="font-display-condensed text-sm text-[#E85A19]">2026.12.19</span>
         </div>
 
         <a href="#events-section" onclick="toggleMobileMenu(); navigateToHome('#events-section'); return false;" class="group py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors">
@@ -708,29 +748,29 @@
                   <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂陳英妹</div>
                   <div class="text-xs font-bold text-zinc-500 truncate">總經理</div>
                 </div>
-                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">LR</span>
+                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">GM</span>
               </div>
             </button>
 
             <button type="button" data-officer-btn="staff_2" onclick="openIndependentPage('officers', 'staff_2')" class="officer-card-btn officer-frame-card w-[66vw] sm:w-auto shrink-0 snap-start group p-3.5 sm:p-4 text-left transition-all cursor-pointer hover:-translate-y-1">
-  <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>LR</span></div>
-  <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
-    <img src="335104.jpg" alt="營運經理 呂佳寯" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.remove(); document.getElementById('staff2Fallback').classList.remove('hidden');">
-    <div id="staff2Fallback" class="hidden relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs font-black text-zinc-500/85 uppercase">
-      COMING<br>SOON
-    </div>
-    <div class="officer-reticle"></div>
-    <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 top-14 right-6 absolute"></span>
-    <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-12 left-6 absolute"></span>
-  </div>
-  <div class="pt-3 px-0.5 flex items-center justify-between gap-2">
-    <div class="min-w-0">
-      <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳寯</div>
-      <div class="text-xs font-bold text-zinc-500 truncate">營運經理</div>
-    </div>
-    <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">7EC9D1</span>
-  </div>
-</button>
+              <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>LR</span></div>
+              <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
+                <img src="335104.jpg" alt="營運經理 呂佳寯" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.remove(); document.getElementById('staff2Fallback').classList.remove('hidden');">
+                <div id="staff2Fallback" class="hidden relative z-10 text-center leading-relaxed tracking-[0.2em] text-xs font-black text-zinc-500/85 uppercase">
+                  COMING<br>SOON
+                </div>
+                <div class="officer-reticle"></div>
+                <span class="w-2.5 h-2.5 rounded-full border border-indigo-300/70 bg-white/40 top-14 right-6 absolute"></span>
+                <span class="w-3 h-3 rounded-full border border-indigo-300/70 bg-white/40 bottom-12 left-6 absolute"></span>
+              </div>
+              <div class="pt-3 px-0.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳寯</div>
+                  <div class="text-xs font-bold text-zinc-500 truncate">營運經理</div>
+                </div>
+                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">LR</span>
+              </div>
+            </button>
 
             <button type="button" data-officer-btn="staff_3" onclick="openIndependentPage('officers', 'staff_3')" class="officer-card-btn officer-frame-card w-[66vw] sm:w-auto shrink-0 snap-start group p-3.5 sm:p-4 text-left transition-all cursor-pointer hover:-translate-y-1">
               <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>DS</span></div>
@@ -747,7 +787,7 @@
                   <div class="text-base sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">呂佳芯</div>
                   <div class="text-xs font-bold text-zinc-500 truncate">設計副理</div>
                 </div>
-                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">LR</span>
+                <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">DS</span>
               </div>
             </button>
           </div>
@@ -1388,16 +1428,16 @@
         bio: '統籌團隊整體營運方針、重大決策核定與帶領團隊穩健發展。'
       },
       staff_2: {
-  id: 'staff_2',
-  name: '呂佳寯',
-  en: 'LU,JIA-JUN',
-  role: '營運經理',
-  year: '2025',
-  group: '隊職員',
-  tag: 'LR',
-  photo: '335104.jpg',
-  bio: '負責日常行政運作、活動專案執行、系統平台維護與團隊事務推展。'
-},
+        id: 'staff_2',
+        name: '呂佳寯',
+        en: 'LU,JIA-JUN',
+        role: '營運經理',
+        year: '2025',
+        group: '隊職員',
+        tag: 'LR',
+        photo: '335104.jpg',
+        bio: '負責日常行政運作、活動專案執行、系統平台維護與團隊事務推展。'
+      },
       staff_3: {
         id: 'staff_3',
         name: '呂佳芯',
@@ -2184,7 +2224,7 @@
             </div>
           </div>
         `;
-} else if (type === 'officers') {
+      } else if (type === 'officers') {
         const selectedId = OFFICER_PROFILES[subType] ? subType : 'staff_1';
         const activeOfficer = OFFICER_PROFILES[selectedId];
         const safePhoto = activeOfficer.photo ? String(activeOfficer.photo).replace(/"/g, '&quot;') : '';
@@ -2201,7 +2241,7 @@
               <div class="relative z-10">
                 <div class="flex items-center gap-2 text-[#E85A19] font-black text-xs tracking-widest uppercase mb-1">
                   <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
-                  <span>隊職幹部介紹</span>
+                  <span>隊職幹部獨立專區</span>
                 </div>
                 <h3 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">
                   TEAM <span class="text-[#E85A19]">OFFICERS</span>
@@ -2224,11 +2264,11 @@
               }).join('')}
             </div>
 
-            <!-- 主幹部詳細檔案卡片（方格取景框外觀 + 傾斜效果按鈕） -->
-            <div class="east-card east-card-accent rounded-2xl sm:rounded-[28px] p-4 sm:p-10 space-y-4 sm:space-y-6">
-              <div class="grid grid-cols-12 gap-3.5 sm:gap-8 items-center">
-                <div class="col-span-5 sm:col-span-5">
-                  <div id="officerDetailFrame" class="officer-frame-card p-3 sm:p-4 transition-transform duration-300">
+            <!-- 主幹部詳細檔案卡片：手機版圖片在上、文字在下；桌機版左右分欄 -->
+            <div class="east-card east-card-accent rounded-2xl sm:rounded-[28px] p-5 sm:p-10 space-y-6 sm:space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                  <div id="officerDetailFrame" class="officer-frame-card w-full max-w-[300px] sm:max-w-[340px] md:max-w-none p-3.5 sm:p-4 transition-transform duration-300">
                     <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>${activeOfficer.tag || 'LR'}</span></div>
                     <div class="officer-viewfinder aspect-[3/4] w-full mt-2 flex items-center justify-center select-none">
                       ${safePhoto
@@ -2242,18 +2282,18 @@
                       }
                       <div class="officer-reticle"></div>
                     </div>
-                    <button type="button" onclick="document.getElementById('officerDetailFrame').classList.toggle('officer-tilt-active')" class="mt-3 w-full py-1.5 rounded-lg bg-white/85 hover:bg-white text-zinc-800 text-[11px] font-black border border-purple-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                    <button type="button" id="officerTiltToggleBtn" onclick="toggleOfficerGyroAndTilt('officerDetailFrame')" class="mt-3 w-full py-2 rounded-lg bg-white/85 hover:bg-white text-zinc-800 text-xs font-black border border-purple-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
                       <i class="fa-solid fa-mobile-screen-button text-purple-700"></i>
-                      <span>開啟傾斜效果</span>
+                      <span id="officerTiltBtnLabel">開啟角度感應／傾斜效果</span>
                     </button>
                   </div>
                 </div>
 
-                <div class="col-span-7 sm:col-span-7 space-y-1.5 sm:space-y-4">
-                  <div class="text-[11px] sm:text-sm font-black text-[#E85A19] tracking-wider">${activeOfficer.group} · ${activeOfficer.role}</div>
-                  <h4 class="text-xl sm:text-5xl font-black text-zinc-900 tracking-tight">${activeOfficer.name}</h4>
-                  <div class="text-xs sm:text-lg font-medium text-zinc-400 tracking-wide truncate">${activeOfficer.en}</div>
-                  <p class="text-xs sm:text-base text-zinc-600 leading-relaxed pt-2 sm:pt-3 border-t border-[#E8E0D4]">
+                <div class="md:col-span-7 space-y-2.5 sm:space-y-4 text-center md:text-left">
+                  <div class="text-xs sm:text-sm font-black text-[#E85A19] tracking-wider">${activeOfficer.group} · ${activeOfficer.role}</div>
+                  <h4 class="text-3xl sm:text-5xl font-black text-zinc-900 tracking-tight">${activeOfficer.name}</h4>
+                  <div class="text-sm sm:text-lg font-medium text-zinc-400 tracking-wide">${activeOfficer.en}</div>
+                  <p class="text-sm sm:text-base text-zinc-600 leading-relaxed pt-3 sm:pt-4 border-t border-[#E8E0D4]">
                     ${activeOfficer.bio}
                   </p>
                 </div>
@@ -2276,6 +2316,7 @@
             </div>
           </div>
         `;
+        setTimeout(() => { bindMobileTouchParallax(); }, 0);
       } else if (type === 'roster') {
         const defaultRegion = subType || 'all';
         subTitleEl.innerText = "LU FAMILY PUBLIC MEMBERS ROSTER";
@@ -2745,8 +2786,140 @@
 
     document.addEventListener('DOMContentLoaded', () => { 
       renderMergedEventsTimeline();
-      fetchNoticesFromCloud(); 
+      fetchNoticesFromCloud();
+      bindMobileTouchParallax();
     });
+
+    // ==========================================
+    // 手機版角度感應（陀螺儀 + 觸控拖曳 3D 視差）
+    // ==========================================
+    let _officerGyroActive = false;
+    let _officerGyroBound = false;
+    let _officerBaseBeta = null;
+    let _officerBaseGamma = null;
+
+    function applyOfficerTilt(el, tiltX, tiltY, glareX = 50, glareY = 25) {
+      if (!el) return;
+      const clampedX = Math.max(-14, Math.min(14, tiltX));
+      const clampedY = Math.max(-16, Math.min(16, tiltY));
+      el.style.setProperty('--tilt-x', `${clampedX.toFixed(2)}deg`);
+      el.style.setProperty('--tilt-y', `${clampedY.toFixed(2)}deg`);
+      el.style.setProperty('--glare-x', `${Math.max(0, Math.min(100, glareX)).toFixed(1)}%`);
+      el.style.setProperty('--glare-y', `${Math.max(0, Math.min(100, glareY)).toFixed(1)}%`);
+    }
+
+    function resetOfficerTilt(el) {
+      if (!el) return;
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
+      el.style.setProperty('--glare-x', '50%');
+      el.style.setProperty('--glare-y', '25%');
+    }
+
+    function handleOfficerDeviceOrientation(event) {
+      if (!_officerGyroActive) return;
+      if (event.beta === null || event.gamma === null) return;
+
+      if (_officerBaseBeta === null) {
+        _officerBaseBeta = event.beta;
+        _officerBaseGamma = event.gamma;
+      }
+
+      const deltaBeta = event.beta - _officerBaseBeta;
+      const deltaGamma = event.gamma - _officerBaseGamma;
+
+      const targets = [
+        document.getElementById('officerDetailFrame'),
+        ...document.querySelectorAll('#staff-officers-section .officer-card-btn')
+      ].filter(Boolean);
+
+      targets.forEach((card) => {
+        applyOfficerTilt(
+          card,
+          -deltaBeta * 0.45,
+          deltaGamma * 0.55,
+          50 + deltaGamma * 1.4,
+          35 + deltaBeta * 1.2
+        );
+      });
+    }
+
+    async function toggleOfficerGyroAndTilt(frameId) {
+      const frame = document.getElementById(frameId);
+      const label = document.getElementById('officerTiltBtnLabel');
+      if (!frame) return;
+
+      const isMobile = window.matchMedia('(max-width: 767px)').matches || ('ontouchstart' in window);
+
+      if (!isMobile) {
+        frame.classList.toggle('officer-tilt-active');
+        if (!frame.classList.contains('officer-tilt-active')) resetOfficerTilt(frame);
+        return;
+      }
+
+      if (!_officerGyroActive) {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try {
+            const permission = await DeviceOrientationEvent.requestPermission();
+            if (permission !== 'granted') {
+              frame.classList.toggle('officer-tilt-active');
+              if (label) label.innerText = '已啟用觸控傾斜（未授權陀螺儀）';
+              return;
+            }
+          } catch (err) {
+            frame.classList.toggle('officer-tilt-active');
+            return;
+          }
+        }
+
+        _officerBaseBeta = null;
+        _officerBaseGamma = null;
+        _officerGyroActive = true;
+        document.body.classList.add('officer-gyro-enabled');
+        frame.classList.add('officer-tilt-active');
+
+        if (!_officerGyroBound) {
+          window.addEventListener('deviceorientation', handleOfficerDeviceOrientation, { passive: true });
+          _officerGyroBound = true;
+        }
+        if (label) label.innerText = '角度感應中（點擊關閉）';
+      } else {
+        _officerGyroActive = false;
+        document.body.classList.remove('officer-gyro-enabled');
+        frame.classList.remove('officer-tilt-active');
+        resetOfficerTilt(frame);
+        if (label) label.innerText = '開啟角度感應／傾斜效果';
+      }
+    }
+
+    function bindMobileTouchParallax() {
+      const bindCard = (card) => {
+        if (!card || card.dataset.touchParallaxBound) return;
+        card.dataset.touchParallaxBound = '1';
+
+        card.addEventListener('touchmove', (e) => {
+          if (!e.touches || !e.touches.length) return;
+          const rect = card.getBoundingClientRect();
+          const touch = e.touches[0];
+          const nx = (touch.clientX - rect.left) / rect.width - 0.5;
+          const ny = (touch.clientY - rect.top) / rect.height - 0.5;
+          card.classList.add('officer-tilt-active');
+          applyOfficerTilt(card, -ny * 24, nx * 26, (nx + 0.5) * 100, (ny + 0.5) * 100);
+        }, { passive: true });
+
+        const endTouch = () => {
+          if (_officerGyroActive) return;
+          card.classList.remove('officer-tilt-active');
+          resetOfficerTilt(card);
+        };
+        card.addEventListener('touchend', endTouch, { passive: true });
+        card.addEventListener('touchcancel', endTouch, { passive: true });
+      };
+
+      document.querySelectorAll('#staff-officers-section .officer-card-btn').forEach(bindCard);
+      const detailFrame = document.getElementById('officerDetailFrame');
+      if (detailFrame) bindCard(detailFrame);
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
