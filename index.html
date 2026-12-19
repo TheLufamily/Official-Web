@@ -350,6 +350,7 @@
           </div>
 
           <button type="button" onclick="openIndependentPage('officers', 'staff_1')" class="hover:text-[#E85A19] transition-colors py-2 cursor-pointer">隊職員幹部</button>
+          <a href="#mascot-section" onclick="navigateToHome('#mascot-section'); return false;" class="hover:text-[#E85A19] transition-colors py-2">吉祥物專區</a>
           
           <!-- 關於我們 -->
           <div class="relative group py-2">
@@ -502,6 +503,12 @@
           </span>
         </button>
 
+        <!-- 吉祥物獨立專區 -->
+        <button type="button" onclick="toggleMobileMenu(); openIndependentPage('mascot');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
+          <span class="font-black">吉祥物專區 · 吉米</span>
+          <i class="fa-solid fa-paw text-xs text-[#E85A19]"></i>
+        </button>
+
         <!-- 關於我們子選單 -->
         <div class="rounded-xl border border-[#E8E0D4] bg-white overflow-hidden">
           <button type="button" onclick="toggleMobileSubmenu('mobileAboutSubmenu', 'mobileAboutChevron')" class="w-full py-3 px-3.5 flex items-center justify-between text-zinc-900 hover:text-[#E85A19] transition-colors cursor-pointer">
@@ -559,7 +566,7 @@
       </button>
 
       <!-- 吉祥物圖片 -->
-      <img src="Gemini_Generated_Image_ca452b7bc6b38732.jpeg"
+      <img src="Gemini_Generated_Image_ca452b7bc6b38732_2.jpeg"
            alt="呂氏家庭吉祥物 吉米"
            class="w-full h-auto block object-cover select-none">
     </div>
@@ -790,6 +797,83 @@
                 <span class="text-[10px] font-black px-2 py-1 rounded-md bg-white/80 text-zinc-700 border border-purple-200 shrink-0">DS</span>
               </div>
             </button>
+          </div>
+        </section>
+
+        <!-- 3.5 官方吉祥物專區 -->
+        <section id="mascot-section" class="scroll-mt-24 pt-2 space-y-5 sm:space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between relative section-title-watermark gap-4">
+            <div class="watermark-text">MASCOT</div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 text-[#E85A19] font-black text-xs tracking-widest uppercase mb-1">
+                <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
+                <span>官方吉祥物專區</span>
+              </div>
+              <h2 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">
+                JIMMY <span class="text-[#E85A19]">#2 NINJA</span>
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">
+                呂氏家庭忍者柯基「吉米」・守護北桃中三區團圓與歡樂
+              </p>
+            </div>
+            <div class="relative z-10 shrink-0 flex items-center gap-2">
+              <button type="button" onclick="openIndependentPage('mascot')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
+                <span>完整設定檔</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="east-card east-card-accent rounded-[28px] p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div class="lg:col-span-5 flex justify-center">
+              <div id="mascotShowcaseFrame" class="officer-frame-card w-full max-w-[340px] p-3.5 cursor-pointer" onclick="openMascotPosterLightbox()">
+                <div class="officer-frame-tag px-3 py-1 text-xs rounded-tl-[22px] rounded-br-lg"><span>#2</span></div>
+                <div class="officer-viewfinder aspect-[3/4] w-full mt-2 overflow-hidden">
+                  <img src="Gemini_Generated_Image_ca452b7bc6b38732_2.jpeg" alt="呂氏家庭吉祥物 吉米 忍者海報" class="w-full h-full object-cover" loading="lazy">
+                  <div class="officer-reticle"></div>
+                </div>
+                <div class="mt-3 flex items-center justify-between px-1 text-xs font-black text-zinc-700">
+                  <span>吉米 · WELCOME</span>
+                  <span class="text-purple-700"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>放大海報</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="east-skew-badge px-3.5 py-1 rounded bg-[#E85A19] text-white text-xs font-black"><span>OFFICIAL MASCOT</span></span>
+                <span class="px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8E0D4] text-xs font-black text-zinc-700">背號 #2</span>
+                <span class="px-3 py-1 rounded-full bg-[#FFF4ED] border border-[#FFE4D3] text-xs font-black text-[#E85A19]">忍者柯基造型</span>
+              </div>
+
+              <h3 class="text-3xl sm:text-5xl font-black text-zinc-900 tracking-tight">吉米 Jimmy</h3>
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                以活潑柯基為原型結合忍者裝束、護額、苦無、手裡劍與秘傳卷軸的家族代表角色，負責迎接北、桃、中三區家人回家團聚。
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="bg-[#FAF7F2] border border-[#E8E0D4] rounded-2xl p-4">
+                  <div class="text-[11px] font-black text-[#E85A19] uppercase">角色定位</div>
+                  <div class="text-sm font-black text-zinc-900 mt-1">迎賓與活動大使</div>
+                </div>
+                <div class="bg-[#FAF7F2] border border-[#E8E0D4] rounded-2xl p-4">
+                  <div class="text-[11px] font-black text-[#E85A19] uppercase">代表裝備</div>
+                  <div class="text-sm font-black text-zinc-900 mt-1">苦無・卷軸・護額</div>
+                </div>
+                <div class="bg-[#FAF7F2] border border-[#E8E0D4] rounded-2xl p-4">
+                  <div class="text-[11px] font-black text-[#E85A19] uppercase">代表色系</div>
+                  <div class="text-sm font-black text-zinc-900 mt-1">伊斯特橘 × 墨黑</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" onclick="openIndependentPage('mascot')" class="px-6 py-3 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs sm:text-sm font-black transition-all cursor-pointer inline-flex items-center gap-2">
+                  <i class="fa-solid fa-paw"></i> 進入吉祥物獨立專區
+                </button>
+                <button type="button" onclick="copyMascotGreeting()" class="px-5 py-3 rounded-full bg-white hover:bg-[#FFF4ED] text-zinc-900 border border-[#E8E0D4] hover:border-[#E85A19] text-xs sm:text-sm font-black transition-all cursor-pointer inline-flex items-center gap-2">
+                  <i class="fa-regular fa-copy text-[#E85A19]"></i> 複製迎賓口號
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1294,6 +1378,26 @@
       overlay.classList.add('opacity-0', 'pointer-events-none');
       card.classList.remove('scale-100');
       card.classList.add('scale-95');
+    }
+
+    function openMascotPosterLightbox() {
+      window._currentNoticeImages = [{ url: 'Gemini_Generated_Image_ca452b7bc6b38732_2.jpeg', name: '吉米忍者海報' }];
+      openImageLightbox(0);
+    }
+
+    function copyMascotGreeting() {
+      const text = '歡迎來到呂氏家庭生活資訊網！#2 忍者吉米祝大家平安順心、團圓愉快！';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const container = document.getElementById('toast-container');
+      if (container) {
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-black shadow-lg border border-[#E85A19]/60';
+        toast.textContent = '已複製吉米迎賓口號';
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 2200);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -2170,7 +2274,48 @@
       const branchExtraHtml = '';
       const pageSize = 10;
 
-      if (type === 'highlights') {
+      if (type === 'mascot') {
+        subTitleEl.innerText = "LU FAMILY OFFICIAL MASCOT";
+        titleEl.innerText = "吉祥物專區 · 吉米（#2 忍者柯基）";
+        iconEl.innerHTML = '<i class="fa-solid fa-paw text-white"></i>';
+
+        bodyEl.innerHTML = `
+          <div class="space-y-6">
+            <div class="east-card east-card-accent rounded-[28px] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-5">
+                <div class="rounded-2xl overflow-hidden border border-[#E8E0D4] bg-[#FAF7F2]">
+                  <img src="Gemini_Generated_Image_ca452b7bc6b38732_2.jpeg" alt="吉米 #2 忍者海報" class="w-full h-auto block object-cover" loading="lazy">
+                </div>
+              </div>
+              <div class="md:col-span-7 space-y-4">
+                <span class="east-skew-badge px-3.5 py-1 rounded bg-[#E85A19] text-white text-xs font-black"><span>MASCOT PROFILE #2</span></span>
+                <h3 class="text-3xl sm:text-5xl font-black text-zinc-900">吉米 Jimmy</h3>
+                <p class="text-zinc-600 leading-relaxed">
+                  呂氏家庭專屬吉祥物，融合忍者行動力與柯基親和力，象徵在重要節慶與聚會中守護家人、傳遞歡迎。
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
+                  <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8E0D4]">
+                    <div class="text-zinc-400 font-bold">稱號</div>
+                    <div class="font-black text-zinc-900 mt-0.5">呂氏忍犬・吉米</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8E0D4]">
+                    <div class="text-zinc-400 font-bold">標語</div>
+                    <div class="font-black text-[#E85A19] mt-0.5">WELCOME #2</div>
+                  </div>
+                </div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button type="button" onclick="openMascotPosterLightbox()" class="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs sm:text-sm font-black cursor-pointer">
+                    放大檢視海報
+                  </button>
+                  <button type="button" onclick="copyMascotGreeting()" class="px-5 py-2.5 rounded-full bg-white hover:bg-[#FFF4ED] text-zinc-900 border border-[#E8E0D4] text-xs sm:text-sm font-black cursor-pointer">
+                    複製迎賓口號
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === 'highlights') {
         const groupKey = subType || 'birthday';
         const evt = MERGED_EVENTS_DATA.find(e => e.groupKey === groupKey) || MERGED_EVENTS_DATA.find(e => e.id === 'evt_2026_04');
         const photos = evt?.photos || [];
@@ -2830,7 +2975,8 @@
 
       const targets = [
         document.getElementById('officerDetailFrame'),
-        ...document.querySelectorAll('#staff-officers-section .officer-card-btn')
+        ...document.querySelectorAll('#staff-officers-section .officer-card-btn'),
+        document.getElementById('mascotShowcaseFrame')
       ].filter(Boolean);
 
       targets.forEach((card) => {
@@ -2919,6 +3065,8 @@
       document.querySelectorAll('#staff-officers-section .officer-card-btn').forEach(bindCard);
       const detailFrame = document.getElementById('officerDetailFrame');
       if (detailFrame) bindCard(detailFrame);
+      const mascotFrame = document.getElementById('mascotShowcaseFrame');
+      if (mascotFrame) bindCard(mascotFrame);
     }
 
     if ('serviceWorker' in navigator) {
