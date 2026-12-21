@@ -294,6 +294,20 @@
     .officer-gyro-enabled .officer-frame-card::after {
       opacity: 1;
     }
+
+    /* 修正日期選擇器圖示與配色，確保淺色背景清晰可點 */
+    input[type="date"].admin-date-input {
+      color-scheme: light;
+    }
+    input[type="date"].admin-date-input::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.78;
+      filter: invert(37%) sepia(87%) saturate(2256%) hue-rotate(4deg) brightness(95%) contrast(94%);
+      padding: 2px;
+    }
+    input[type="date"].admin-date-input::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
   </style>
 </head>
 
@@ -440,7 +454,7 @@
             <i class="fa-solid fa-rotate text-[#E85A19]"></i>
             <span>更新</span>
           </div>
-          <span class="text-[12px] font-black text-zinc-800 font-display-condensed tracking-wide">2026.12.19</span>
+          <span class="text-[12px] font-black text-zinc-800 font-display-condensed tracking-wide">2026.12.22</span>
         </div>
       </div>
 
@@ -461,7 +475,7 @@
 
         <div class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-xs font-black text-zinc-800 mb-1">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate text-[#E85A19]"></i> 最後更新時間</span>
-          <span class="font-display-condensed text-sm text-[#E85A19]">2026.12.19</span>
+          <span class="font-display-condensed text-sm text-[#E85A19]">2026.12.22</span>
         </div>
 
         <a href="#events-section" onclick="toggleMobileMenu(); navigateToHome('#events-section'); return false;" class="group py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors">
@@ -1158,62 +1172,60 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 視圖 5：管理員登入驗證 獨立新頁面視圖 -->
+  <!-- 視圖 5：管理員登入驗證 獨立新頁面視圖（暖米白配色） -->
   <!-- ========================================================================= -->
-  <div id="view-admin-login" class="hidden flex-grow flex flex-col justify-center w-full pt-20 pb-12 px-4 bg-[#161412] text-slate-100 page-view-enter">
-    <div class="max-w-md mx-auto w-full bg-[#1e1b18] rounded-[28px] p-6 sm:p-8 shadow-2xl border border-[#E85A19]/40 relative overflow-hidden">
-      <div class="absolute -top-12 -right-12 w-32 h-32 bg-[#E85A19]/10 rounded-full blur-2xl pointer-events-none"></div>
-
-      <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+  <div id="view-admin-login" class="hidden flex-grow flex flex-col justify-center w-full pt-24 pb-16 px-4 bg-[#FAF7F2] text-zinc-900 page-view-enter">
+    <div class="max-w-md mx-auto w-full east-card east-card-accent rounded-[28px] p-6 sm:p-8 shadow-xl">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#E8E0D4]">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-[#E85A19] text-white flex items-center justify-center text-lg shadow-lg">
+          <div class="w-11 h-11 rounded-2xl bg-[#E85A19] text-white flex items-center justify-center text-lg shadow-sm">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
           <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E85A19]/20 text-[#E85A19] text-[10px] font-black tracking-wider uppercase mb-0.5 border border-[#E85A19]/30">
-              <i class="fa-solid fa-lock text-[9px]"></i> 呂氏家庭生活資訊網・安全管制中樞
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFF4ED] text-[#E85A19] text-[10px] font-black tracking-wider uppercase mb-0.5 border border-[#FFE4D3]">
+              <i class="fa-solid fa-lock text-[9px]"></i> 安全管制中樞
             </div>
-            <h3 class="text-lg font-black tracking-tight text-white">呂氏家庭網站管制系統</h3>
+            <h3 class="text-lg font-black tracking-tight text-zinc-900">呂氏家庭網站管制系統</h3>
           </div>
         </div>
       </div>
 
-      <p class="text-xs text-slate-400 mb-6 leading-relaxed">
+      <p class="text-xs text-zinc-600 mb-6 leading-relaxed font-medium">
         本系統由管制官親自管理，請輸入授權帳號與安全通行密碼進入獨立管制台。
       </p>
 
       <form onsubmit="event.preventDefault(); verifyAdminLogin();" class="space-y-4">
         <div>
-          <label class="block text-[11px] font-black text-slate-300 uppercase tracking-wider mb-1.5">管制官帳號 (ACCOUNT)</label>
+          <label class="block text-[11px] font-black text-zinc-600 uppercase tracking-wider mb-1.5">管制官帳號 (ACCOUNT)</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#E85A19] pointer-events-none">
               <i class="fa-solid fa-user-shield text-xs"></i>
             </span>
-            <input type="text" id="adminAccountInput" placeholder="請輸入管理員帳號" class="w-full pl-10 pr-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19] transition-colors">
+            <input type="text" id="adminAccountInput" placeholder="請輸入管理員帳號" class="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white transition-colors">
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-black text-slate-300 uppercase tracking-wider mb-1.5">安全通行密碼 (PASSWORD)</label>
+          <label class="block text-[11px] font-black text-zinc-600 uppercase tracking-wider mb-1.5">安全通行密碼 (PASSWORD)</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#E85A19] pointer-events-none">
               <i class="fa-solid fa-key text-xs"></i>
             </span>
-            <input type="password" id="adminPasswordInput" placeholder="請輸入安全通行密碼" class="w-full pl-10 pr-10 py-3 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19] transition-colors">
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white cursor-pointer">
+            <input type="password" id="adminPasswordInput" placeholder="請輸入安全通行密碼" class="w-full pl-10 pr-10 py-3 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white transition-colors">
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-400 hover:text-[#E85A19] cursor-pointer">
               <i id="togglePwdIcon" class="fa-solid fa-eye text-xs"></i>
             </button>
           </div>
         </div>
 
         <div class="pt-2">
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
             <i class="fa-solid fa-right-to-bracket"></i> 驗證身分並進入管制台
           </button>
         </div>
       </form>
 
-      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+      <div class="mt-6 pt-4 border-t border-[#E8E0D4] flex items-center justify-between text-[11px] text-zinc-500 font-bold">
         <span>系統作業版本：v2.6.0</span>
         <button type="button" onclick="navigateToHome()" class="text-xs font-black text-[#E85A19] hover:underline transition-colors inline-flex items-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-arrow-left"></i> 返回資訊網首頁
@@ -1223,36 +1235,36 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 視圖 6：管理員管制系統控制台 獨立新頁面視圖 -->
+  <!-- 視圖 6：管理員管制系統控制台 獨立新頁面視圖（暖米白配色） -->
   <!-- ========================================================================= -->
-  <div id="view-admin-panel" class="hidden flex-grow flex flex-col w-full pt-16 sm:pt-20 bg-[#161412] text-slate-100 page-view-enter">
-    <div class="bg-black/90 text-white border-b border-white/10">
+  <div id="view-admin-panel" class="hidden flex-grow flex flex-col w-full pt-16 sm:pt-20 bg-[#FAF7F2] text-zinc-900 page-view-enter">
+    <div class="bg-white border-b border-[#E8E0D4]">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E85A19] text-white flex items-center justify-center text-sm sm:text-base font-black shadow-md shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E85A19] text-white flex items-center justify-center text-sm sm:text-base font-black shadow-sm shrink-0">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-[9px] sm:text-[10px] font-bold text-[#E85A19] uppercase tracking-widest block">LU FAMILY ADMIN CONSOLE</span>
-              <span class="px-2 py-0.5 rounded bg-[#E85A19]/20 text-orange-300 text-[9px] font-mono font-bold border border-[#E85A19]/30">作業版本 v2.6.0</span>
+              <span class="text-[9px] sm:text-[10px] font-black text-[#E85A19] uppercase tracking-widest block font-display-condensed">LU FAMILY ADMIN CONSOLE</span>
+              <span class="px-2 py-0.5 rounded bg-[#FFF4ED] text-[#E85A19] text-[9px] font-mono font-bold border border-[#FFE4D3]">v2.6.0</span>
             </div>
-            <h2 class="text-sm sm:text-lg font-black tracking-wide">呂氏家庭網站管制系統</h2>
+            <h2 class="text-sm sm:text-lg font-black tracking-wide text-zinc-900">呂氏家庭網站管制系統</h2>
           </div>
         </div>
         
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-black">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             管制官：RobinLu (呂佳寯)
           </div>
 
-          <button type="button" id="adminVoiceToggleBtn" onclick="toggleAdminVoice()" class="px-3 py-1.5 rounded-full bg-[#E85A19]/20 hover:bg-[#E85A19]/30 text-orange-300 border border-[#E85A19]/30 text-xs font-black transition-all cursor-pointer flex items-center gap-1.5">
+          <button type="button" id="adminVoiceToggleBtn" onclick="toggleAdminVoice()" class="px-3 py-1.5 rounded-full bg-[#FFF4ED] hover:bg-[#FFE4D3] text-[#E85A19] border border-[#FFE4D3] text-xs font-black transition-all cursor-pointer flex items-center gap-1.5">
             <i id="adminVoiceIcon" class="fa-solid fa-volume-high"></i>
             <span id="adminVoiceLabel">語音開啟</span>
           </button>
 
-          <button type="button" onclick="logoutAdminPanel()" class="px-3.5 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/30 text-xs font-black transition-all cursor-pointer flex items-center gap-1.5">
+          <button type="button" onclick="logoutAdminPanel()" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-black transition-all cursor-pointer flex items-center gap-1.5">
             <i class="fa-solid fa-lock"></i> 安全登出 / 返回首頁
           </button>
         </div>
@@ -1261,124 +1273,128 @@
 
     <div class="max-w-6xl mx-auto w-full px-4 sm:px-8 py-8 space-y-6 flex-grow">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="bg-[#1e1b18] rounded-3xl p-5 sm:p-6 border border-white/10 shadow-sm space-y-4 flex flex-col justify-between">
+        <div class="east-card rounded-3xl p-5 sm:p-6 space-y-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-black text-[#E85A19] uppercase tracking-widest">CURRENT MODULE</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black border border-emerald-500/30">連線正常</span>
+              <span class="text-[10px] font-black text-[#E85A19] uppercase tracking-widest font-display-condensed">CURRENT MODULE</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black border border-emerald-200">連線正常</span>
             </div>
-            <h5 class="text-lg font-black text-white mb-3">最新消息發布與維護</h5>
-            <div class="space-y-1.5 text-xs text-slate-300">
-              <div class="flex justify-between py-1 border-b border-white/5"><span>雲端資料庫狀態</span><span class="text-emerald-400 font-bold">Google Sheets 同步中</span></div>
-              <div class="flex justify-between py-1 border-b border-white/5"><span>管理權限等級</span><span class="text-[#E85A19] font-bold">最高管制官 (Level 1)</span></div>
-              <div class="flex justify-between py-1 border-b border-white/5"><span>總部管制據點</span><span class="text-white font-bold">新北市板橋區</span></div>
-              <div class="flex justify-between py-1"><span>系統作業版本</span><span class="text-orange-300 font-mono font-bold">v2.6.0 (2026.12.10)</span></div>
+            <h5 class="text-lg font-black text-zinc-900 mb-3">最新消息發布與維護</h5>
+            <div class="space-y-1.5 text-xs text-zinc-600 font-medium">
+              <div class="flex justify-between py-1.5 border-b border-[#F4EFE6]"><span>雲端資料庫狀態</span><span class="text-emerald-600 font-black">Google Sheets 同步中</span></div>
+              <div class="flex justify-between py-1.5 border-b border-[#F4EFE6]"><span>管理權限等級</span><span class="text-[#E85A19] font-black">最高管制官 (Level 1)</span></div>
+              <div class="flex justify-between py-1.5 border-b border-[#F4EFE6]"><span>總部管制據點</span><span class="text-zinc-900 font-black">新北市板橋區</span></div>
+              <div class="flex justify-between py-1.5"><span>系統作業版本</span><span class="text-[#E85A19] font-mono font-bold">v2.6.0 (2026.12.22)</span></div>
             </div>
           </div>
-          <button type="button" onclick="openNewNoticeForm()" class="w-full py-3 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white text-xs font-black shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+          <button type="button" onclick="openNewNoticeForm()" class="w-full py-3 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white text-xs font-black shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2">
             <i class="fa-solid fa-paper-plane"></i> 發布全新家族公告
           </button>
         </div>
 
         <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-[#1e1b18] rounded-3xl p-5 border border-white/10 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-black tracking-wide text-slate-300">累計公告總數</span>
+          <div class="east-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-zinc-500 mb-2">
+              <span class="text-xs font-black tracking-wide text-zinc-700">累計公告總數</span>
               <i class="fa-solid fa-bullhorn text-[#E85A19]"></i>
             </div>
             <div>
-              <div id="adminTotalNoticeCount" class="text-3xl font-black font-mono text-[#E85A19]">4</div>
-              <span class="text-[11px] text-slate-400">雲端與本地有效紀錄</span>
+              <div id="adminTotalNoticeCount" class="text-4xl font-black font-display-condensed text-[#E85A19]">4</div>
+              <span class="text-[11px] font-bold text-zinc-500">雲端與本地有效紀錄</span>
             </div>
           </div>
 
-          <div class="bg-[#1e1b18] rounded-3xl p-5 border border-white/10 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-black tracking-wide text-slate-300">首頁顯示中</span>
-              <i class="fa-solid fa-eye text-emerald-400"></i>
+          <div class="east-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-zinc-500 mb-2">
+              <span class="text-xs font-black tracking-wide text-zinc-700">首頁顯示中</span>
+              <i class="fa-solid fa-eye text-emerald-600"></i>
             </div>
             <div>
-              <div class="text-3xl font-black font-mono text-emerald-400">5</div>
-              <span class="text-[11px] text-slate-400">最新前 5 則展示</span>
+              <div class="text-4xl font-black font-display-condensed text-emerald-600">5</div>
+              <span class="text-[11px] font-bold text-zinc-500">最新前 5 則展示</span>
             </div>
           </div>
 
-          <div class="bg-[#1e1b18] rounded-3xl p-5 border border-white/10 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-slate-400 mb-2">
-              <span class="text-xs font-black tracking-wide text-slate-300">家族成員總數</span>
-              <i class="fa-solid fa-users text-amber-400"></i>
+          <div class="east-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-zinc-500 mb-2">
+              <span class="text-xs font-black tracking-wide text-zinc-700">家族成員總數</span>
+              <i class="fa-solid fa-users text-amber-500"></i>
             </div>
             <div>
-              <div class="text-3xl font-black font-mono text-amber-400">17</div>
-              <span class="text-[11px] text-slate-400">北桃中三區據點</span>
+              <div class="text-4xl font-black font-display-condensed text-amber-600">17</div>
+              <span class="text-[11px] font-bold text-zinc-500">北桃中三區據點</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="adminNewNoticeFormArea" class="hidden bg-[#1e1b18] rounded-3xl p-6 border border-[#E85A19]/40 shadow-xl space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h5 class="text-base font-black text-white flex items-center gap-2">
+      <!-- 發布全新公告表單 -->
+      <div id="adminNewNoticeFormArea" class="hidden east-card east-card-accent rounded-3xl p-6 space-y-4 shadow-md">
+        <div class="flex items-center justify-between border-b border-[#E8E0D4] pb-3">
+          <h5 class="text-base font-black text-zinc-900 flex items-center gap-2">
             <i class="fa-solid fa-pen-to-square text-[#E85A19]"></i> 發布最新家族公告
           </h5>
-          <button type="button" onclick="closeNewNoticeForm()" class="text-slate-400 hover:text-white text-xs cursor-pointer"><i class="fa-solid fa-xmark text-base"></i></button>
+          <button type="button" onclick="closeNewNoticeForm()" class="w-8 h-8 rounded-full hover:bg-[#FAF7F2] text-zinc-500 hover:text-zinc-900 flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
         </div>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-black text-slate-300 mb-1">公告標題 *</label>
-            <input type="text" id="adminNoticeTitle" placeholder="請輸入公告標題..." class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19]">
+            <label for="adminNoticeTitle" class="block text-xs font-black text-zinc-700 mb-1">公告標題 *</label>
+            <input type="text" id="adminNoticeTitle" placeholder="請輸入公告標題..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white">
           </div>
           <div>
-            <label class="block text-xs font-black text-slate-300 mb-1">發布日期 *</label>
-            <input type="date" id="adminNoticeDate" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19]">
+            <label for="adminNoticeDate" class="block text-xs font-black text-zinc-700 mb-1">發布日期 *</label>
+            <input type="date" id="adminNoticeDate" onclick="if (this.showPicker) { try { this.showPicker(); } catch(e){} }" class="admin-date-input w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white cursor-pointer">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-black text-slate-300 mb-1">公告內文 *</label>
-          <textarea id="adminNoticeContent" rows="4" placeholder="請輸入詳細內容..." class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19]"></textarea>
+          <label for="adminNoticeContent" class="block text-xs font-black text-zinc-700 mb-1">公告內文 *</label>
+          <textarea id="adminNoticeContent" rows="4" placeholder="請輸入詳細內容..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-black text-slate-300 mb-1">相關連結網址 (選填)</label>
-            <input type="url" id="adminNoticeLink" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19]">
+            <label for="adminNoticeLink" class="block text-xs font-black text-zinc-700 mb-1">相關連結網址 (選填)</label>
+            <input type="url" id="adminNoticeLink" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white">
           </div>
           <div>
-            <label class="block text-xs font-black text-slate-300 mb-1">連結按鈕文字 (選填)</label>
-            <input type="text" id="adminNoticeLinkName" placeholder="例如：開啟活動相簿" class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:outline-none focus:border-[#E85A19]">
+            <label for="adminNoticeLinkName" class="block text-xs font-black text-zinc-700 mb-1">連結按鈕文字 (選填)</label>
+            <input type="text" id="adminNoticeLinkName" placeholder="例如：開啟活動相簿" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-sm focus:outline-none focus:border-[#E85A19] focus:bg-white">
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-black text-[#E85A19] mb-1"><i class="fa-solid fa-paperclip mr-1"></i> 新增附件與圖片檔 / PDF (可多選)</label>
-          <input type="file" id="adminNoticeFilesInput" multiple class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-[#E85A19] file:text-white hover:file:bg-[#D44B0E] cursor-pointer">
-          <span class="text-[10px] text-slate-400 mt-1 block">支援上傳圖片（將自動產生預覽圖）或一般文件、PDF 檔案供家族成員下載。</span>
+          <input type="file" id="adminNoticeFilesInput" multiple class="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-700 text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-[#E85A19] file:text-white hover:file:bg-[#D44B0E] cursor-pointer">
+          <span class="text-[11px] text-zinc-500 mt-1 block font-medium">圖片將自動最佳化壓縮，並同步備份至本地快取，防止重整後遺失。</span>
         </div>
 
         <div class="pt-2 flex justify-end gap-3">
-          <button type="button" onclick="closeNewNoticeForm()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black transition-all cursor-pointer">取消</button>
-          <button type="button" id="adminSubmitBtn" onclick="submitNewNotice()" class="px-6 py-2.5 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white text-xs sm:text-sm font-black shadow-md transition-all cursor-pointer flex items-center gap-2">
+          <button type="button" onclick="closeNewNoticeForm()" class="px-5 py-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D4] text-zinc-700 text-xs font-black transition-all cursor-pointer">取消</button>
+          <button type="button" id="adminSubmitBtn" onclick="submitNewNotice()" class="px-6 py-2.5 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white text-xs sm:text-sm font-black shadow-sm transition-all cursor-pointer flex items-center gap-2">
             <i class="fa-solid fa-paper-plane"></i> 確認發布公告
           </button>
         </div>
       </div>
 
-      <div class="bg-[#1e1b18] rounded-3xl p-5 sm:p-6 border border-white/10 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
-          <h5 class="text-base font-black text-white flex items-center gap-2">
+      <!-- 最新消息即時管制名單 -->
+      <div class="east-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8E0D4] pb-4">
+          <h5 class="text-base font-black text-zinc-900 flex items-center gap-2">
             <i class="fa-solid fa-list-check text-[#E85A19]"></i> 最新消息即時管制名單
           </h5>
-          <span class="text-xs text-slate-400">管制官可親自執行管理</span>
+          <span class="text-xs font-bold text-zinc-500">管制官可親自執行管理</span>
         </div>
 
         <div class="relative">
-          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
-          <input type="text" id="adminSearchInput" oninput="renderAdminNoticeList()" placeholder="搜尋公告標題、日期或內文關鍵字..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-xs focus:outline-none focus:border-[#E85A19]">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-400 pointer-events-none"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
+          <input type="text" id="adminSearchInput" oninput="renderAdminNoticeList()" placeholder="搜尋公告標題、日期或內文關鍵字..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E8E0D4] text-zinc-900 text-xs focus:outline-none focus:border-[#E85A19] focus:bg-white">
         </div>
 
-        <div id="adminNoticeManageList" class="divide-y divide-white/5 pt-2"></div>
+        <div id="adminNoticeManageList" class="divide-y divide-[#F4EFE6] pt-2"></div>
       </div>
     </div>
   </div>
@@ -1388,7 +1404,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
       <div class="space-y-1">
         <p class="text-xs sm:text-sm font-bold text-zinc-700">&copy; 2026 呂氏家庭生活資訊網 版權所有 All Rights Reserved.</p>
-        <p class="text-[11px] font-bold text-zinc-400 font-mono">系統作業版本：v2.6.0 (Build 2026.12.10)</p>
+        <p class="text-[11px] font-bold text-zinc-400 font-mono">系統作業版本：v2.6.0 (Build 2026.12.22)</p>
       </div>
       
       <div class="flex flex-wrap items-center justify-center gap-2.5">
@@ -2171,7 +2187,7 @@
       updateHighlightLightboxView();
     }
 
-   const API_URL = "https://script.google.com/macros/s/AKfycbyMt2W-khlCo5wMc2JgBv9FLpq2c5OatgIcAPrC6wqx5JebLdLF4RgiciWOSwuLR1jTuA/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyMt2W-khlCo5wMc2JgBv9FLpq2c5OatgIcAPrC6wqx5JebLdLF4RgiciWOSwuLR1jTuA/exec";
     
     const DEFAULT_NOTICES = {
       "default_roster": {
@@ -2214,6 +2230,70 @@
 
     let noticeData = { ...DEFAULT_NOTICES };
 
+    // ==========================================
+    // 本地公告附件備份（解決重整後圖片遺失問題）
+    // ==========================================
+    const LOCAL_NOTICE_CACHE_KEY = 'lu_family_notice_files_cache_v1';
+
+    function getLocalFilesCache() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_NOTICE_CACHE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalFilesCache(id, files) {
+      if (!id || !Array.isArray(files) || files.length === 0) return;
+      try {
+        const cache = getLocalFilesCache();
+        cache[id] = files;
+        localStorage.setItem(LOCAL_NOTICE_CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {
+        console.warn('Local cache full:', e);
+      }
+    }
+
+    function removeLocalFilesCache(id) {
+      try {
+        const cache = getLocalFilesCache();
+        if (cache[id]) {
+          delete cache[id];
+          localStorage.setItem(LOCAL_NOTICE_CACHE_KEY, JSON.stringify(cache));
+        }
+      } catch (e) {}
+    }
+
+    function compressImageFile(file, maxDim = 1000, quality = 0.65) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     function formatRocDate(d) {
       if (!d) return '';
       const cleanDate = String(d).includes('T') ? String(d).split('T')[0] : String(d);
@@ -2227,6 +2307,7 @@
 
     async function fetchNoticesFromCloud() {
       renderNotices();
+      const localCache = getLocalFilesCache();
 
       try {
         const controller = new AbortController();
@@ -2247,6 +2328,10 @@
                   filesArr = typeof item.files === 'string' ? JSON.parse(item.files) : item.files;
                 }
               } catch(e) { filesArr = []; }
+
+              if ((!filesArr || filesArr.length === 0) && localCache[item.id]) {
+                filesArr = localCache[item.id];
+              }
 
               noticeData[item.id] = {
                 title: item.title,
@@ -2544,7 +2629,7 @@
               }).join('')}
             </div>
 
-            <!-- 主幹部詳細檔案卡片：手機版圖片在上、文字在下；桌機版左右分欄 -->
+            <!-- 主幹部詳細檔案卡片 -->
             <div class="east-card east-card-accent rounded-2xl sm:rounded-[28px] p-5 sm:p-10 space-y-6 sm:space-y-8">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
                 <div class="md:col-span-5 flex justify-center">
@@ -2870,13 +2955,13 @@
       const label = document.getElementById("adminVoiceLabel");
 
       if (isAdminVoiceEnabled) {
-        btn.className = "px-3 py-1.5 rounded-full bg-[#E85A19]/20 hover:bg-[#E85A19]/30 text-orange-300 border border-[#E85A19]/30 text-xs font-black transition-all cursor-pointer flex items-center gap-1.5";
+        btn.className = "px-3 py-1.5 rounded-full bg-[#FFF4ED] hover:bg-[#FFE4D3] text-[#E85A19] border border-[#FFE4D3] text-xs font-black transition-all cursor-pointer flex items-center gap-1.5";
         icon.className = "fa-solid fa-volume-high";
         label.innerText = "語音開啟";
         speakAdminMessage("語音播報已開啟");
       } else {
         window.speechSynthesis.cancel();
-        btn.className = "px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-400 border border-white/10 text-xs font-black transition-all cursor-pointer flex items-center gap-1.5";
+        btn.className = "px-3 py-1.5 rounded-full bg-[#F4EFE6] hover:bg-[#E8E0D4] text-zinc-500 border border-[#E8E0D4] text-xs font-black transition-all cursor-pointer flex items-center gap-1.5";
         icon.className = "fa-solid fa-volume-xmark";
         label.innerText = "語音靜音";
       }
@@ -2961,22 +3046,24 @@
       });
 
       if (filteredKeys.length === 0) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">查無符合條件的公告紀錄</p>';
+        listEl.innerHTML = '<p class="text-xs text-zinc-400 py-6 text-center font-bold">查無符合條件的公告紀錄</p>';
         return;
       }
 
       listEl.innerHTML = filteredKeys.map(id => {
         const item = noticeData[id];
+        const fileCount = Array.isArray(item.files) ? item.files.length : 0;
         return `
-          <div class="py-3.5 flex items-center justify-between gap-3">
-            <div class="min-w-0 flex items-center gap-3">
-              <span class="text-xs font-mono text-[#E85A19] font-bold shrink-0">${formatRocDate(item.date)}</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0 border border-emerald-500/30">已發布</span>
-              <div class="text-xs sm:text-sm font-black text-slate-200 truncate">${item.title}</div>
+          <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-[#FAF7F2] px-2 rounded-xl transition-colors">
+            <div class="min-w-0 flex items-center gap-2.5 sm:gap-3">
+              <span class="text-xs font-display-condensed text-[#E85A19] font-black shrink-0">${formatRocDate(item.date)}</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-black shrink-0 border border-emerald-200">已發布</span>
+              <div class="text-xs sm:text-sm font-black text-zinc-900 truncate">${item.title}</div>
+              ${fileCount > 0 ? `<span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF4ED] text-[#E85A19] text-[10px] font-black shrink-0"><i class="fa-solid fa-paperclip"></i>${fileCount}</span>` : ''}
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="openNoticePage('${id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-black transition-all cursor-pointer">預覽</button>
-              <button type="button" onclick="deleteAdminNotice('${id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-400 hover:text-white text-xs font-black transition-all cursor-pointer">刪除</button>
+              <button type="button" onclick="openNoticePage('${id}')" class="px-3 py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-zinc-900 text-zinc-700 hover:text-white text-xs font-black transition-all cursor-pointer">預覽</button>
+              <button type="button" onclick="deleteAdminNotice('${id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-black border border-rose-200 transition-all cursor-pointer">刪除</button>
             </div>
           </div>
         `;
@@ -3004,14 +3091,17 @@
       if (filesInput && filesInput.files && filesInput.files.length > 0) {
         for (let i = 0; i < filesInput.files.length; i++) {
           const file = filesInput.files[i];
-          const base64Url = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (e) => resolve(e.target.result);
-            reader.readAsDataURL(file);
-          });
+          const isImg = file.type && file.type.startsWith('image/');
+          const base64Url = isImg
+            ? await compressImageFile(file, 1000, 0.65)
+            : await new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.readAsDataURL(file);
+              });
           filesArray.push({
             name: file.name,
-            type: file.type,
+            type: isImg ? 'image/jpeg' : file.type,
             url: base64Url
           });
         }
@@ -3028,6 +3118,7 @@
           body: JSON.stringify(payload)
         });
         noticeData[newId] = { title, tag: "最新消息", date, content, link, linkName, files: filesArray };
+        saveLocalFilesCache(newId, filesArray);
         renderNotices();
         renderAdminNoticeList();
         document.getElementById("adminNoticeTitle").value = "";
@@ -3037,7 +3128,7 @@
         if(filesInput) filesInput.value = "";
         closeNewNoticeForm();
         speakAdminMessage("公告與附件已成功發布至雲端。");
-        alert("公告與附件已成功發布至雲端！");
+        alert("公告與附件已成功發布！");
       } catch (err) {
         alert("發布時發生錯誤，請稍後再試。");
       } finally {
@@ -3056,6 +3147,7 @@
           body: JSON.stringify({ action: "delete", id })
         });
         delete noticeData[id];
+        removeLocalFilesCache(id);
         renderNotices();
         renderAdminNoticeList();
         speakAdminMessage("已刪除該則公告紀錄。");
