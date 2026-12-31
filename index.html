@@ -308,8 +308,8 @@
             </div>
           </div>
 
-<!-- 桌機版導覽列 -->
-<button type="button" onclick="openIndependentPage('officers', 'staff_2')" class="hover:text-[#E85A19] transition-colors py-2 cursor-pointer">行政團隊</button>
+          <!-- 桌機版導覽列 -->
+          <button type="button" onclick="openIndependentPage('officers', 'staff_2')" class="hover:text-[#E85A19] transition-colors py-2 cursor-pointer">行政團隊</button>
           
           <div class="relative group py-2">
             <button type="button" class="inline-flex items-center gap-1.5 hover:text-[#E85A19] transition-colors cursor-pointer">
@@ -366,7 +366,7 @@
           <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-900 text-white text-[9px] font-black tracking-widest uppercase">
             <i class="fa-solid fa-rotate text-[#E85A19]"></i><span>更新</span>
           </div>
-          <span class="text-[12px] font-black text-zinc-800 font-display-condensed tracking-wide">2026.12.31</span>
+          <span class="text-[12px] font-black text-zinc-800 font-display-condensed tracking-wide">2027.01.01</span>
         </div>
       </div>
 
@@ -385,7 +385,7 @@
       <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-2 text-sm">
         <div class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-xs font-black text-zinc-800 mb-1">
           <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate text-[#E85A19]"></i> 最後更新時間</span>
-          <span class="font-display-condensed text-sm text-[#E85A19]">2026.12.31</span>
+          <span class="font-display-condensed text-sm text-[#E85A19]">2027.01.01</span>
         </div>
 
         <a href="#events-section" onclick="toggleMobileMenu(); navigateToHome('#events-section'); return false;" class="py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors">
@@ -439,12 +439,11 @@
         </div>
 
         <!-- 手機版選單 -->
-<button type="button" onclick="toggleMobileMenu(); openIndependentPage('officers', 'staff_2');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
-  <span class="font-black">行政團隊</span>
-  <i class="fa-solid fa-arrow-right text-xs text-[#E85A19]"></i>
-</button>
+        <button type="button" onclick="toggleMobileMenu(); openIndependentPage('officers', 'staff_2');" class="w-full py-3 px-3.5 rounded-xl bg-white border border-[#E8E0D4] flex items-center justify-between text-zinc-900 hover:border-[#E85A19] transition-colors cursor-pointer text-left">
+          <span class="font-black">行政團隊</span>
+          <i class="fa-solid fa-arrow-right text-xs text-[#E85A19]"></i>
+        </button>
 
-      
         <div class="rounded-xl border border-[#E8E0D4] bg-white overflow-hidden">
           <button type="button" onclick="toggleMobileSubmenu('mobileAboutSubmenu', 'mobileAboutChevron')" class="w-full py-3 px-3.5 flex items-center justify-between text-zinc-900 hover:text-[#E85A19] transition-colors cursor-pointer">
             <span class="font-black">關於我們</span>
@@ -473,123 +472,115 @@
   <!-- 視圖 1：首頁主視圖 -->
   <!-- ========================================================================= -->
   <div id="view-home" class="flex-grow flex flex-col w-full">
-    <header id="home" class="max-w-7xl mx-auto w-full z-10 relative pt-24 pb-6 sm:pt-32 sm:pb-10 px-4 sm:px-6 lg:px-8">
+    <header id="home" class="max-w-7xl mx-auto w-full z-10 relative pt-24 pb-6 sm:pt-32 sm:pb-10 px-4 sm:px-6 lg:px-8 space-y-5">
       <div class="flex items-center justify-center gap-2 text-xs sm:text-sm font-black text-[#E85A19] tracking-widest mb-4">
         <span>呂氏家庭</span><span>•</span><span>生活資訊網</span>
       </div>
 
-      <!-- 結合後的單一主視覺卡片（左側歡迎區 + 右側 2027 跨年倒數） -->
+      <!-- 主視覺歡迎卡片 -->
       <div class="hero-unified-card rounded-[28px] p-6 sm:p-9 lg:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-          <!-- 左側歡迎區 -->
-          <div class="lg:col-span-7 flex flex-col justify-between lg:pr-8 lg:border-r lg:border-dashed lg:border-[#E8E0D4]">
-            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
-              <div class="relative shrink-0">
-                <div class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center rounded-3xl bg-white border border-[#E8E0D4] p-2.5 shadow-xs">
-                  <img src="2025呂氏家庭新版隊徽-正式永久版.png" class="w-full h-full object-contain" alt="呂氏家庭隊徽" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="hidden w-full h-full rounded-2xl bg-zinc-900 text-white items-center justify-center text-4xl">
-                    <i class="fa-solid fa-house-chimney text-[#E85A19]"></i>
-                  </div>
+        <div class="flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
+            <div class="relative shrink-0">
+              <div class="w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center rounded-3xl bg-white border border-[#E8E0D4] p-2.5 shadow-xs">
+                <img src="2025呂氏家庭新版隊徽-正式永久版.png" class="w-full h-full object-contain" alt="呂氏家庭隊徽" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-full h-full rounded-2xl bg-zinc-900 text-white items-center justify-center text-4xl">
+                  <i class="fa-solid fa-house-chimney text-[#E85A19]"></i>
                 </div>
-                <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-[#E85A19] text-white text-[10px] font-black font-display-condensed tracking-widest uppercase shadow-xs whitespace-nowrap">
-                  LU FAMILY HQ
-                </span>
               </div>
-
-              <div class="flex-1 text-center sm:text-left space-y-2 pt-1">
-                <span class="inline-block px-3 py-1 rounded-full bg-[#FFF4ED] text-[#E85A19] border border-[#FFE4D3] text-[10px] sm:text-xs font-black tracking-widest uppercase font-display-condensed">
-                  LU FAMILY OFFICIAL PORTAL
-                </span>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight leading-tight">
-                  歡迎蒞臨 <span class="text-[#E85A19]">呂氏家庭</span>
-                </h1>
-                <p class="text-xs sm:text-sm font-black text-zinc-500 tracking-[0.2em] uppercase">
-                  凝聚家族情感・共創美好未來
-                </p>
-              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-[#E85A19] text-white text-[10px] font-black font-display-condensed tracking-widest uppercase shadow-xs whitespace-nowrap">
+                LU FAMILY HQ
+              </span>
             </div>
 
-            <div class="w-full pt-5 mt-6 border-t border-[#E8E0D4] grid grid-cols-3 divide-x divide-[#E8E0D4] text-center">
-              <div class="px-2">
-                <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-location-dot text-[#E85A19]"></i> 服務據點
-                </div>
-                <div class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 mt-0.5">
-                  3 <span class="text-xs font-sans font-bold text-zinc-500">區</span>
-                </div>
-              </div>
-              <div class="px-2">
-                <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-users text-[#E85A19]"></i> 家族成員
-                </div>
-                <div class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 mt-0.5">
-                  17 <span class="text-xs font-sans font-bold text-zinc-500">位</span>
-                </div>
-              </div>
-              <div class="px-2">
-                <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-calendar-check text-[#E85A19]"></i> 年度活動
-                </div>
-                <div class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 mt-0.5">
-                  4 <span class="text-xs font-sans font-bold text-zinc-500">場</span>
-                </div>
-              </div>
+            <div class="flex-1 text-center sm:text-left space-y-2 pt-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#FFF4ED] text-[#E85A19] border border-[#FFE4D3] text-[10px] sm:text-xs font-black tracking-widest uppercase font-display-condensed">
+                LU FAMILY OFFICIAL PORTAL
+              </span>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tight leading-tight">
+                歡迎蒞臨 <span class="text-[#E85A19]">呂氏家庭</span>
+              </h1>
+              <p class="text-xs sm:text-sm font-black text-zinc-500 tracking-[0.2em] uppercase">
+                凝聚家族情感・共創美好未來
+              </p>
             </div>
           </div>
 
-          <!-- 右側 2027 跨年倒數區 -->
-          <div class="lg:col-span-5 flex flex-col justify-between pt-6 border-t border-dashed border-[#E8E0D4] lg:pt-0 lg:border-t-0">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4ED] text-[#E85A19] border border-[#FFE4D3] text-[10px] font-black tracking-widest uppercase font-display-condensed">
-                  <i class="fa-solid fa-champagne-glasses"></i> COUNTDOWN TO 2027
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-black text-zinc-900 tracking-tight mt-2">
-                  迎接 <span class="text-[#E85A19] font-display-condensed">2027</span> 新年倒數
-                </h2>
-                <p class="text-xs font-bold text-zinc-500 mt-0.5">2027.01.01 00:00 (GMT+8)</p>
+          <div class="w-full pt-5 mt-6 border-t border-[#E8E0D4] grid grid-cols-3 divide-x divide-[#E8E0D4] text-center">
+            <div class="px-2">
+              <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-location-dot text-[#E85A19]"></i> 服務據點
               </div>
-              <div class="w-11 h-11 rounded-2xl bg-[#E85A19] text-white flex items-center justify-center text-lg shrink-0 shadow-xs">
-                <i class="fa-regular fa-hourglass-half"></i>
+              <div class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 mt-0.5">
+                3 <span class="text-xs font-sans font-bold text-zinc-500">區</span>
               </div>
             </div>
-
-            <div id="countdown2027Units" class="grid grid-cols-4 gap-2 sm:gap-3 my-5">
-              <div class="bg-white border border-[#E8E0D4] rounded-2xl py-3 px-2 text-center">
-                <div id="cd2027Days" class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 leading-none">00</div>
-                <div class="text-[10px] font-black text-zinc-400 tracking-wider uppercase mt-1">DAYS</div>
+            <div class="px-2">
+              <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-users text-[#E85A19]"></i> 家族成員
               </div>
-              <div class="bg-white border border-[#E8E0D4] rounded-2xl py-3 px-2 text-center">
-                <div id="cd2027Hours" class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 leading-none">00</div>
-                <div class="text-[10px] font-black text-zinc-400 tracking-wider uppercase mt-1">HRS</div>
-              </div>
-              <div class="bg-white border border-[#E8E0D4] rounded-2xl py-3 px-2 text-center">
-                <div id="cd2027Minutes" class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 leading-none">00</div>
-                <div class="text-[10px] font-black text-zinc-400 tracking-wider uppercase mt-1">MIN</div>
-              </div>
-              <div class="bg-[#FFF4ED] border border-[#FFE4D3] rounded-2xl py-3 px-2 text-center">
-                <div id="cd2027Seconds" class="text-2xl sm:text-3xl font-black font-display-condensed text-[#E85A19] leading-none">00</div>
-                <div class="text-[10px] font-black text-[#E85A19]/80 tracking-wider uppercase mt-1">SEC</div>
+              <div class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 mt-0.5">
+                17 <span class="text-xs font-sans font-bold text-zinc-500">位</span>
               </div>
             </div>
-
-            <div id="countdown2027Done" class="hidden my-5 py-5 rounded-2xl bg-[#FFF4ED] border border-[#E85A19]/40 text-center">
-              <div class="text-2xl sm:text-3xl font-black font-display-condensed text-[#E85A19] tracking-wider">HAPPY NEW YEAR 2027!</div>
-              <div class="text-xs font-bold text-zinc-600 mt-1">祝呂氏家族新年快樂、平安順心</div>
-            </div>
-
-            <div class="space-y-2">
-              <div class="flex items-center justify-between text-[11px] font-bold text-zinc-500">
-                <span>2026.12.01</span>
-                <span class="text-[#E85A19] font-black">距離 2027 跨年進度</span>
-                <span>2027.01.01</span>
+            <div class="px-2">
+              <div class="text-[11px] font-bold text-zinc-500 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-calendar-check text-[#E85A19]"></i> 年度活動
               </div>
-              <div class="w-full h-2 rounded-full bg-[#E8E0D4] relative overflow-visible">
-                <div id="cd2027TrackFill" class="h-full rounded-full bg-[#E85A19] transition-all duration-500" style="width: 60%;"></div>
-                <div id="cd2027TrackNode" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-zinc-900 border-2 border-white shadow transition-all duration-500 pointer-events-none" style="left: 60%;"></div>
+              <div class="text-2xl sm:text-3xl font-black font-display-condensed text-zinc-900 mt-0.5">
+                4 <span class="text-xs font-sans font-bold text-zinc-500">場</span>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 2027 跨年／年度活動倒數卡片 -->
+      <div class="east-card east-card-accent rounded-[24px] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 text-[11px] font-black text-[#E85A19] uppercase tracking-widest font-display-condensed">
+              <span>2027 NEW YEAR &amp; NEXT EVENT</span>
+            </div>
+            <h2 id="cd2027Heading" class="text-lg sm:text-xl font-black text-zinc-900 mt-0.5">
+              2027 跨年倒數已圓滿達成・下一場：2027 新年團圓圍爐
+            </h2>
+          </div>
+          <span id="cd2027StatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black shrink-0">
+            <i class="fa-solid fa-champagne-glasses"></i> 已跨入 2027
+          </span>
+        </div>
+
+        <div id="countdown2027Units" class="hidden grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+          <div class="rounded-2xl bg-zinc-950 text-white py-3">
+            <div id="cd2027Days" class="text-2xl sm:text-3xl font-black font-display-condensed leading-none">00</div>
+            <div class="text-[10px] text-zinc-400 tracking-widest mt-1">DAYS</div>
+          </div>
+          <div class="rounded-2xl bg-zinc-950 text-white py-3">
+            <div id="cd2027Hours" class="text-2xl sm:text-3xl font-black font-display-condensed leading-none">00</div>
+            <div class="text-[10px] text-zinc-400 tracking-widest mt-1">HOURS</div>
+          </div>
+          <div class="rounded-2xl bg-zinc-950 text-white py-3">
+            <div id="cd2027Minutes" class="text-2xl sm:text-3xl font-black font-display-condensed leading-none">00</div>
+            <div class="text-[10px] text-zinc-400 tracking-widest mt-1">MIN</div>
+          </div>
+          <div class="rounded-2xl bg-[#E85A19] text-white py-3">
+            <div id="cd2027Seconds" class="text-2xl sm:text-3xl font-black font-display-condensed leading-none">00</div>
+            <div class="text-[10px] text-orange-100 tracking-widest mt-1">SEC</div>
+          </div>
+        </div>
+
+        <div id="countdown2027Done" class="rounded-2xl bg-[#FFF4ED] border border-[#FFE4D3] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-black text-zinc-900">
+            <i class="fa-solid fa-sparkles text-[#E85A19] mr-1.5"></i>
+            2027 新年快樂！目前正倒數下一場家族活動：<span id="cd2027NextEventLabel" class="text-[#E85A19]">新年團圓圍爐（2027.02.06）</span>
+          </div>
+          <div id="cd2027NextEventCountdown" class="text-xs font-black font-display-condensed text-zinc-800 tracking-wider">計算中...</div>
+        </div>
+
+        <div class="relative w-full h-2.5 rounded-full bg-[#F4EFE6] border border-[#E8E0D4]">
+          <div id="cd2027TrackFill" class="h-full rounded-full bg-[#E85A19] transition-all duration-500" style="width: 100%;"></div>
+          <div id="cd2027TrackNode" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-zinc-900 border-2 border-white shadow transition-all duration-500" style="left: 100%;"></div>
         </div>
       </div>
     </header>
@@ -659,26 +650,26 @@
           </div>
         </section>
          
-<!-- 3. 隊職員幹部介紹 -->
-       <section id="staff-officers-section" class="scroll-mt-24 pt-2 space-y-5 sm:space-y-8">
-  <div class="flex flex-col lg:flex-row lg:items-end justify-between relative section-title-watermark gap-4">
-    <div class="watermark-text">LEADER</div>
-    <div class="relative z-10">
-      <div class="flex items-center gap-2 text-[#E85A19] font-black text-xs tracking-widest uppercase mb-1">
-        <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
-        <span>行政團隊</span>
-      </div>
-      <h2 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">
-         <span class="text-[#E85A19]">administrative team</span>
-      </h2>
-      <p class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">點擊卡片查看完整介紹</p>
-    </div>
-    <div class="relative z-10 shrink-0">
-      <button type="button" onclick="openIndependentPage('officers', 'staff_2')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
-        <span>負責人介紹</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
-      </button>
-    </div>
-  </div>
+        <!-- 3. 隊職員幹部介紹 -->
+        <section id="staff-officers-section" class="scroll-mt-24 pt-2 space-y-5 sm:space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between relative section-title-watermark gap-4">
+            <div class="watermark-text">LEADER</div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 text-[#E85A19] font-black text-xs tracking-widest uppercase mb-1">
+                <span class="w-2.5 h-2.5 bg-[#E85A19] inline-block"></span>
+                <span>行政團隊</span>
+              </div>
+              <h2 class="text-4xl sm:text-6xl font-black font-display-condensed text-zinc-900 tracking-tight uppercase leading-none">
+                 <span class="text-[#E85A19]">administrative team</span>
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-zinc-500 tracking-wider mt-1.5">點擊卡片查看完整介紹</p>
+            </div>
+            <div class="relative z-10 shrink-0">
+              <button type="button" onclick="openIndependentPage('officers', 'staff_2')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-zinc-800 hover:text-[#E85A19] transition-colors group py-2 px-3.5 rounded-full bg-white border border-[#E8E0D4] cursor-pointer">
+                <span>負責人介紹</span> <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+          </div>
 
           <div class="flex justify-center">
             <button type="button" onclick="openIndependentPage('officers', 'staff_2')" class="group w-full max-w-sm bg-white rounded-[24px] border border-[#E8E0D4] hover:border-[#E85A19] p-3 sm:p-3.5 text-left transition-all cursor-pointer shadow-[0_6px_24px_-8px_rgba(24,24,27,0.08)] hover:shadow-md flex flex-col">
@@ -694,7 +685,6 @@
           </div>
         </section>
 
-       
         <!-- 5. 聯絡我們與三區據點專區 -->
         <section id="contact-branches-section" class="scroll-mt-24 pt-2 pb-6 space-y-5 sm:space-y-8">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 w-full relative z-10 section-title-watermark">
@@ -917,7 +907,7 @@
         </div>
       </form>
       <div class="mt-6 pt-4 border-t border-[#E8E0D4] flex items-center justify-between text-[11px] text-zinc-500 font-bold">
-        <span>系統作業版本：v2.6.0</span>
+        <span>系統作業版本：v2.6.1</span>
         <button type="button" onclick="navigateToHome()" class="text-xs font-black text-[#E85A19] hover:underline inline-flex items-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-arrow-left"></i> 返回資訊網首頁
         </button>
@@ -938,7 +928,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-[9px] sm:text-[10px] font-black text-[#E85A19] uppercase tracking-widest block font-display-condensed">LU FAMILY ADMIN CONSOLE</span>
-              <span class="px-2 py-0.5 rounded bg-[#FFF4ED] text-[#E85A19] text-[9px] font-mono font-bold border border-[#FFE4D3]">v2.6.0</span>
+              <span class="px-2 py-0.5 rounded bg-[#FFF4ED] text-[#E85A19] text-[9px] font-mono font-bold border border-[#FFE4D3]">v2.6.1</span>
             </div>
             <h2 class="text-sm sm:text-lg font-black tracking-wide text-zinc-900">呂氏家庭網站管制系統</h2>
           </div>
@@ -971,7 +961,7 @@
               <div class="flex justify-between py-1.5 border-b border-[#F4EFE6]"><span>雲端資料庫狀態</span><span class="text-emerald-600 font-black">Google Sheets 同步中</span></div>
               <div class="flex justify-between py-1.5 border-b border-[#F4EFE6]"><span>管理權限等級</span><span class="text-[#E85A19] font-black">最高管制官 (Level 1)</span></div>
               <div class="flex justify-between py-1.5 border-b border-[#F4EFE6]"><span>總部管制據點</span><span class="text-zinc-900 font-black">新北市板橋區</span></div>
-              <div class="flex justify-between py-1.5"><span>系統作業版本</span><span class="text-[#E85A19] font-mono font-bold">v2.6.0 (2026.12.24)</span></div>
+              <div class="flex justify-between py-1.5"><span>系統作業版本</span><span class="text-[#E85A19] font-mono font-bold">v2.6.1 (2027.01.01)</span></div>
             </div>
           </div>
           <button type="button" onclick="openNewNoticeForm()" class="w-full py-3 rounded-xl bg-[#E85A19] hover:bg-[#D44B0E] text-white text-xs font-black shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2">
@@ -1073,8 +1063,8 @@
   <footer class="bg-[#F4EFE6] text-zinc-600 py-8 sm:py-10 border-t border-[#E8E0D4] mt-auto w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
       <div class="space-y-1">
-        <p class="text-xs sm:text-sm font-bold text-zinc-700">&copy; 2026 呂氏家庭生活資訊網 版權所有 All Rights Reserved.</p>
-        <p class="text-[11px] font-bold text-zinc-400 font-mono">系統作業版本：v2.6.0 (Build 2026.12.24)</p>
+        <p class="text-xs sm:text-sm font-bold text-zinc-700">&copy; 2027 呂氏家庭生活資訊網 版權所有 All Rights Reserved.</p>
+        <p class="text-[11px] font-bold text-zinc-400 font-mono">系統作業版本：v2.6.1 (Build 2027.01.01)</p>
       </div>
       <button type="button" onclick="openAdminLoginPage()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#E85A19] text-white text-xs font-black transition-all cursor-pointer">
         <i class="fa-solid fa-lock text-[#E85A19]"></i><span>管理員後台登入</span>
@@ -1126,7 +1116,156 @@
       if (chevron) chevron.classList.toggle('rotate-180');
     }
 
-    // 合併更新：導覽列時鐘 + 2027 跨年倒數
+    const MERGED_EVENTS_DATA = [
+      { id: 'evt_2026_01', year: '2026', date: '2026.02.16', startAt: '2026-02-16T18:00:00+08:00', countdown: false, location: '新北市板橋區 (總部)', category: '115年度春季 · 已結束', title: '新年團圓圍爐', summary: '家族成員齊聚板橋總部，共度溫馨團圓除夕圍爐夜。', badgeText: '已結束', icon: 'fa-solid fa-utensils', iconColor: 'text-amber-600', badgeBg: 'bg-amber-50 border-amber-200/90', dateStyle: 'bg-amber-50 text-amber-700', photos: [] },
+      { id: 'evt_2026_02', year: '2026', date: '2026.05.10', startAt: '2026-05-10T18:00:00+08:00', countdown: false, location: '新北市板橋區 (總部)', category: '115年度春季 · 已結束', title: '母親節慶祝大會', summary: '感謝母親一年來的辛勞付出，獻上溫馨祝福與聚餐。', badgeText: '已結束', icon: 'fa-solid fa-heart', iconColor: 'text-rose-600', badgeBg: 'bg-rose-50 border-rose-200/90', dateStyle: 'bg-rose-50 text-rose-600', photos: [] },
+      { id: 'evt_2026_03', year: '2026', date: '2026.09.25', startAt: '2026-09-25T18:00:00+08:00', countdown: false, location: '桃園市平鎮區 (分部)', category: '115年度秋季 · 已結束', title: '中秋烤肉同樂晚會', summary: '月圓人團圓，於平鎮分部舉辦中秋烤肉饗宴與賞月。', badgeText: '已結束', icon: 'fa-solid fa-moon', iconColor: 'text-indigo-600', badgeBg: 'bg-[#F7F4FA] border-indigo-200/80', dateStyle: 'bg-[#F7F4FA] text-indigo-600', photos: [] },
+      { id: 'evt_2026_04', year: '2026', date: '11/15', startAt: '2026-11-15T18:00:00+08:00', countdown: false, location: '新北市板橋區 (總部)', category: '我們的老大 · 慶生會', title: '阿英生日慶祝大會', summary: '為我們的老大阿英慶生同歡，北桃中三區齊聚板橋獻上祝福與歡樂時刻。', badgeText: '已結束', icon: 'fa-solid fa-crown', iconColor: 'text-[#E85A19]', badgeBg: 'bg-orange-50 border-orange-200/90', dateStyle: 'bg-[#E85A19] text-white', groupKey: 'birthday', photos: [] },
+      { id: 'evt_2027_01', year: '2027', date: '2027.02.06', startAt: '2027-02-06T18:00:00+08:00', countdown: true, location: '新北市板橋區 (總部)', category: '116年度春季 · 籌備中', title: '新年團圓圍爐', summary: '迎接新春佳節，家族成員齊聚板橋總部共溫圍爐時光。', badgeText: '籌備中', icon: 'fa-solid fa-utensils', iconColor: 'text-[#E85A19]', badgeBg: 'bg-orange-50 border-orange-200/90', dateStyle: 'bg-orange-50 text-[#E85A19]', photos: [] },
+      { id: 'evt_2027_02', year: '2027', date: '2027.05.09', startAt: '2027-05-09T18:00:00+08:00', countdown: true, location: '新北市板橋區 (總部)', category: '116年度春季 · 籌備中', title: '母親節慶祝大會', summary: '感恩母親的辛勞付出，獻上最誠摯的祝福與溫馨慶祝。', badgeText: '籌備中', icon: 'fa-solid fa-heart', iconColor: 'text-rose-600', badgeBg: 'bg-rose-50 border-rose-200/90', dateStyle: 'bg-rose-50 text-rose-600', photos: [] },
+      { id: 'evt_2027_03', year: '2027', date: '2027.09.15', startAt: '2027-09-15T18:00:00+08:00', countdown: true, location: '桃園市平鎮區 (分部)', category: '116年度秋季 · 籌備中', title: '中秋烤肉同樂晚會', summary: '月圓人團圓，於平鎮分部舉辦中秋烤肉饗宴與賞月同樂。', badgeText: '籌備中', icon: 'fa-solid fa-moon', iconColor: 'text-amber-600', badgeBg: 'bg-amber-50 border-amber-200/90', dateStyle: 'bg-amber-50 text-amber-700', photos: [] }
+    ];
+
+    function getEventTargetMs(evt) {
+      if (evt.startAt) return Date.parse(evt.startAt);
+      const clean = (evt.date || '').replace(/\./g, '-');
+      return /^\d{4}-\d{2}-\d{2}$/.test(clean) ? Date.parse(`${clean}T18:00:00+08:00`) : NaN;
+    }
+
+    function formatCountdownParts(diffMs) {
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+      return {
+        days: pad2(Math.floor(totalSec / 86400)),
+        hours: pad2(Math.floor((totalSec % 86400) / 3600)),
+        minutes: pad2(Math.floor((totalSec % 3600) / 60)),
+        seconds: pad2(totalSec % 60)
+      };
+    }
+
+    function renderEventCountdownBlocks(evt) {
+      if (!evt || !evt.countdown) return '';
+      const targetMs = getEventTargetMs(evt);
+      if (isNaN(targetMs) || targetMs <= Date.now()) {
+        return `
+          <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-600 text-[11px] font-black">
+            <i class="fa-solid fa-check-circle text-emerald-600"></i> 活動已展開或結束
+          </div>
+        `;
+      }
+      return `
+        <div class="mt-3 flex flex-wrap items-center gap-2" data-countdown-id="${evt.id}">
+          <span class="px-2 py-0.5 rounded-md border border-zinc-900 bg-white text-zinc-900 text-[10px] font-black tracking-wider">
+            ${evt.location.includes('平鎮') ? 'BRANCH 分部' : 'HQ 總部'}
+          </span>
+          <span class="font-display text-xs font-black text-[#E85A19] tracking-widest uppercase">NEXT EVENT</span>
+          <div class="flex items-center gap-1.5 font-display">
+            <div class="w-11 py-1 rounded-lg bg-zinc-950 text-white text-center">
+              <div class="cd-days text-sm font-black leading-none">00</div>
+              <div class="text-[8px] text-zinc-400 tracking-wider">DAYS</div>
+            </div>
+            <div class="w-11 py-1 rounded-lg bg-zinc-950 text-white text-center">
+              <div class="cd-hrs text-sm font-black leading-none">00</div>
+              <div class="text-[8px] text-zinc-400 tracking-wider">HRS</div>
+            </div>
+            <div class="w-11 py-1 rounded-lg bg-zinc-950 text-white text-center">
+              <div class="cd-min text-sm font-black leading-none">00</div>
+              <div class="text-[8px] text-zinc-400 tracking-wider">MIN</div>
+            </div>
+            <div class="w-11 py-1 rounded-lg bg-[#E85A19] text-white text-center">
+              <div class="cd-sec text-sm font-black leading-none">00</div>
+              <div class="text-[8px] text-orange-100 tracking-wider">SEC</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateEventCountdowns(nowMs = Date.now()) {
+      MERGED_EVENTS_DATA.forEach((evt) => {
+        if (!evt.countdown) return;
+        const box = document.querySelector(`[data-countdown-id="${evt.id}"]`);
+        if (!box) return;
+        const targetMs = getEventTargetMs(evt);
+        const diffMs = targetMs - nowMs;
+        if (diffMs <= 0) {
+          box.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-600 text-[11px] font-black"><i class="fa-solid fa-check-circle text-emerald-600"></i> 活動已展開或結束</span>`;
+          return;
+        }
+        const parts = formatCountdownParts(diffMs);
+        const d = box.querySelector('.cd-days');
+        const h = box.querySelector('.cd-hrs');
+        const m = box.querySelector('.cd-min');
+        const s = box.querySelector('.cd-sec');
+        if (d) d.textContent = parts.days;
+        if (h) h.textContent = parts.hours;
+        if (m) m.textContent = parts.minutes;
+        if (s) s.textContent = parts.seconds;
+      });
+    }
+
+    function update2027CountdownCard(nowMs = Date.now()) {
+      const targetMs = Date.parse('2027-01-01T00:00:00+08:00');
+      const startMs = Date.parse('2026-12-01T00:00:00+08:00');
+      const diffMs = targetMs - nowMs;
+
+      const unitsEl = document.getElementById('countdown2027Units');
+      const doneEl = document.getElementById('countdown2027Done');
+      const fillEl = document.getElementById('cd2027TrackFill');
+      const nodeEl = document.getElementById('cd2027TrackNode');
+      const badgeEl = document.getElementById('cd2027StatusBadge');
+      const nextLabelEl = document.getElementById('cd2027NextEventLabel');
+      const nextCdEl = document.getElementById('cd2027NextEventCountdown');
+
+      const upcomingEvents = MERGED_EVENTS_DATA
+        .filter((e) => e.countdown && getEventTargetMs(e) > nowMs)
+        .sort((a, b) => getEventTargetMs(a) - getEventTargetMs(b));
+
+      if (upcomingEvents.length > 0 && nextLabelEl && nextCdEl) {
+        const nextEvt = upcomingEvents[0];
+        const nextParts = formatCountdownParts(getEventTargetMs(nextEvt) - nowMs);
+        nextLabelEl.textContent = `${nextEvt.title}（${nextEvt.date}）`;
+        nextCdEl.textContent = `${nextParts.days}D : ${nextParts.hours}H : ${nextParts.minutes}M : ${nextParts.seconds}S`;
+      } else if (nextLabelEl && nextCdEl) {
+        nextLabelEl.textContent = '本年度排程已全部完成';
+        nextCdEl.textContent = 'COMPLETED';
+      }
+
+      if (diffMs <= 0) {
+        if (unitsEl) unitsEl.classList.add('hidden');
+        if (doneEl) doneEl.classList.remove('hidden');
+        if (badgeEl) {
+          badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black shrink-0';
+          badgeEl.innerHTML = '<i class="fa-solid fa-champagne-glasses"></i> 已跨入 2027';
+        }
+        if (fillEl) fillEl.style.width = '100%';
+        if (nodeEl) nodeEl.style.left = '100%';
+        return;
+      }
+
+      if (unitsEl) unitsEl.classList.remove('hidden');
+      if (doneEl) doneEl.classList.add('hidden');
+      if (badgeEl) {
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4ED] text-[#E85A19] border border-[#FFE4D3] text-xs font-black shrink-0';
+        badgeEl.innerHTML = '<i class="fa-solid fa-hourglass-half"></i> 跨年倒數中';
+      }
+
+      const parts = formatCountdownParts(diffMs);
+      const dEl = document.getElementById('cd2027Days');
+      const hEl = document.getElementById('cd2027Hours');
+      const mEl = document.getElementById('cd2027Minutes');
+      const sEl = document.getElementById('cd2027Seconds');
+      if (dEl) dEl.innerText = parts.days;
+      if (hEl) hEl.innerText = parts.hours;
+      if (mEl) mEl.innerText = parts.minutes;
+      if (sEl) sEl.innerText = parts.seconds;
+
+      const progress = Math.max(4, Math.min(98, ((nowMs - startMs) / Math.max(1, targetMs - startMs)) * 100));
+      if (fillEl) fillEl.style.width = `${progress.toFixed(1)}%`;
+      if (nodeEl) nodeEl.style.left = `${progress.toFixed(1)}%`;
+    }
+
+    // 合併更新：導覽列時鐘 + 2027 跨年/下一場活動倒數 + 時間軸活動倒數
     function tickClockAndCountdown() {
       const now = new Date();
       const dateString = now.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Taipei' });
@@ -1138,37 +1277,8 @@
       if (navDateEl) navDateEl.innerText = dateString;
       if (navTimeEl) navTimeEl.innerText = timeString;
 
-      const targetMs = Date.parse('2027-01-01T00:00:00+08:00');
-      const startMs = Date.parse('2026-12-01T00:00:00+08:00');
-      const diffMs = targetMs - now.getTime();
-
-      const unitsEl = document.getElementById('countdown2027Units');
-      const doneEl = document.getElementById('countdown2027Done');
-      const fillEl = document.getElementById('cd2027TrackFill');
-      const nodeEl = document.getElementById('cd2027TrackNode');
-
-      if (diffMs <= 0) {
-        if (unitsEl) unitsEl.classList.add('hidden');
-        if (doneEl) doneEl.classList.remove('hidden');
-        if (fillEl) fillEl.style.width = '100%';
-        if (nodeEl) nodeEl.style.left = '100%';
-        return;
-      }
-
-      const totalSec = Math.floor(diffMs / 1000);
-      const dEl = document.getElementById('cd2027Days');
-      const hEl = document.getElementById('cd2027Hours');
-      const mEl = document.getElementById('cd2027Minutes');
-      const sEl = document.getElementById('cd2027Seconds');
-
-      if (dEl) dEl.innerText = pad2(Math.floor(totalSec / 86400));
-      if (hEl) hEl.innerText = pad2(Math.floor((totalSec % 86400) / 3600));
-      if (mEl) mEl.innerText = pad2(Math.floor((totalSec % 3600) / 60));
-      if (sEl) sEl.innerText = pad2(totalSec % 60);
-
-      const progress = Math.max(4, Math.min(98, ((now.getTime() - startMs) / Math.max(1, targetMs - startMs)) * 100));
-      if (fillEl) fillEl.style.width = `${progress.toFixed(1)}%`;
-      if (nodeEl) nodeEl.style.left = `${progress.toFixed(1)}%`;
+      update2027CountdownCard(now.getTime());
+      updateEventCountdowns(now.getTime());
     }
 
     function openMascotPosterLightbox() {
@@ -1191,19 +1301,9 @@
       }
     }
 
-    const MERGED_EVENTS_DATA = [
-      { id: 'evt_2026_01', year: '2026', date: '2026.02.16', location: '新北市板橋區 (總部)', category: '115年度春季 · 已結束', title: '新年團圓圍爐', summary: '家族成員齊聚板橋總部，共度溫馨團圓除夕圍爐夜。', badgeText: '已結束', icon: 'fa-solid fa-utensils', iconColor: 'text-amber-600', badgeBg: 'bg-amber-50 border-amber-200/90', dateStyle: 'bg-amber-50 text-amber-700', photos: [] },
-      { id: 'evt_2026_02', year: '2026', date: '2026.05.10', location: '新北市板橋區 (總部)', category: '115年度春季 · 已結束', title: '母親節慶祝大會', summary: '感謝母親一年來的辛勞付出，獻上溫馨祝福與聚餐。', badgeText: '已結束', icon: 'fa-solid fa-heart', iconColor: 'text-rose-600', badgeBg: 'bg-rose-50 border-rose-200/90', dateStyle: 'bg-rose-50 text-rose-600', photos: [] },
-      { id: 'evt_2026_03', year: '2026', date: '2026.09.25', location: '桃園市平鎮區 (分部)', category: '115年度秋季 · 已結束', title: '中秋烤肉同樂晚會', summary: '月圓人團圓，於平鎮分部舉辦中秋烤肉饗宴與賞月。', badgeText: '已結束', icon: 'fa-solid fa-moon', iconColor: 'text-indigo-600', badgeBg: 'bg-[#F7F4FA] border-indigo-200/80', dateStyle: 'bg-[#F7F4FA] text-indigo-600', photos: [] },
-      { id: 'evt_2026_04', year: '2026', date: '11/15', location: '新北市板橋區 (總部)', category: '我們的老大 · 慶生會', title: '阿英生日慶祝大會', summary: '為我們的老大阿英慶生同歡，北桃中三區齊聚板橋獻上祝福與歡樂時刻。', badgeText: '已結束', icon: 'fa-solid fa-crown', iconColor: 'text-[#E85A19]', badgeBg: 'bg-orange-50 border-orange-200/90', dateStyle: 'bg-[#E85A19] text-white', groupKey: 'birthday', photos: [] },
-      { id: 'evt_2027_01', year: '2027', date: '2027.02.06', location: '新北市板橋區 (總部)', category: '116年度春季 · 籌備中', title: '新年團圓圍爐', summary: '迎接新春佳節，家族成員齊聚板橋總部共溫圍爐時光。', badgeText: '籌備中', icon: 'fa-solid fa-utensils', iconColor: 'text-[#E85A19]', badgeBg: 'bg-orange-50 border-orange-200/90', dateStyle: 'bg-orange-50 text-[#E85A19]', photos: [] },
-      { id: 'evt_2027_02', year: '2027', date: '2027.05.09', location: '新北市板橋區 (總部)', category: '116年度春季 · 籌備中', title: '母親節慶祝大會', summary: '感恩母親的辛勞付出，獻上最誠摯的祝福與溫馨慶祝。', badgeText: '籌備中', icon: 'fa-solid fa-heart', iconColor: 'text-rose-600', badgeBg: 'bg-rose-50 border-rose-200/90', dateStyle: 'bg-rose-50 text-rose-600', photos: [] },
-      { id: 'evt_2027_03', year: '2027', date: '2027.09.15', location: '桃園市平鎮區 (分部)', category: '116年度秋季 · 籌備中', title: '中秋烤肉同樂晚會', summary: '月圓人團圓，於平鎮分部舉辦中秋烤肉饗宴與賞月同樂。', badgeText: '籌備中', icon: 'fa-solid fa-moon', iconColor: 'text-amber-600', badgeBg: 'bg-amber-50 border-amber-200/90', dateStyle: 'bg-amber-50 text-amber-700', photos: [] }
-    ];
-
     const highlightDatasets = { birthday: MERGED_EVENTS_DATA.find(e => e.id === 'evt_2026_04')?.photos || [] };
 
- const OFFICER_PROFILES = {
+    const OFFICER_PROFILES = {
       staff_2: {
         id: 'staff_2',
         name: '呂佳寯',
@@ -1269,6 +1369,8 @@
             </div>`
           : `<span class="hidden sm:inline-flex shrink-0 items-center px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8E0D4] text-[11px] font-black text-zinc-600">${evt.badgeText}</span>`;
 
+        const countdownHtml = renderEventCountdownBlocks(evt);
+
         const galleryDrawerHtml = isExpanded
           ? `<div class="mt-3 pt-3 border-t border-dashed border-[#E8E0D4] space-y-2.5">
               <div id="highlightsContainerBirthday" onscroll="updateHighlightsProgress()" class="flex gap-2.5 sm:gap-4 overflow-x-auto pb-1.5 no-scrollbar snap-x snap-mandatory">
@@ -1296,7 +1398,7 @@
 
         return `
           <article class="group relative bg-white hover:border-[#E85A19] rounded-2xl sm:rounded-3xl p-3 sm:px-5 sm:py-4 border ${hasPhotos ? 'border-orange-200/90' : 'border-[#E8E0D4]'} transition-all shadow-2xs">
-            <div class="flex items-center gap-3 sm:gap-4 ${hasPhotos ? 'cursor-pointer' : ''}" ${hasPhotos ? `onclick="toggleEventGallery('${evt.id}')"` : ''}>
+            <div class="flex items-start sm:items-center gap-3 sm:gap-4 ${hasPhotos ? 'cursor-pointer' : ''}" ${hasPhotos ? `onclick="toggleEventGallery('${evt.id}')"` : ''}>
               <div class="${mediaWrapperClass}">${mediaHtml}</div>
               <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4">
                 <div class="min-w-0 space-y-0.5">
@@ -1307,6 +1409,7 @@
                   </div>
                   <h3 class="text-sm sm:text-lg font-black text-zinc-900 group-hover:text-[#E85A19] transition-colors truncate">${evt.title}</h3>
                   <p class="text-[11px] sm:text-xs text-zinc-600 line-clamp-1 sm:truncate">${evt.summary}</p>
+                  ${countdownHtml}
                 </div>
                 <div onclick="event.stopPropagation()">${rightBadgeHtml}</div>
               </div>
@@ -1316,6 +1419,7 @@
         `;
       }).join('');
       if (expandedPhotoEventId) updateHighlightsProgress();
+      updateEventCountdowns(Date.now());
     }
 
     const FAMILY_ROSTER_MEMBERS = [
@@ -1426,7 +1530,6 @@
       if (_currentViewId !== 'view-home') switchActiveView('view-home');
     });
 
-    // PWA 安裝
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1761,7 +1864,7 @@
             </div>
           </div>`;
       } else if (type === 'officers') {
-        const selectedId = OFFICER_PROFILES[subType] ? subType : 'staff_1';
+        const selectedId = OFFICER_PROFILES[subType] ? subType : 'staff_2';
         const activeOfficer = OFFICER_PROFILES[selectedId];
         subTitleEl.innerText = "LU FAMILY TEAM OFFICERS";
         titleEl.innerText = `行政團隊· ${activeOfficer.name}（${activeOfficer.role}）`;
@@ -2070,9 +2173,9 @@
 
     // 單一啟動入口
     document.addEventListener('DOMContentLoaded', () => {
+      renderMergedEventsTimeline();
       tickClockAndCountdown();
       setInterval(tickClockAndCountdown, 1000);
-      renderMergedEventsTimeline();
       fetchNoticesFromCloud();
       bindMascotTouchParallax();
     });
